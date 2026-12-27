@@ -272,19 +272,19 @@ msgctxt "Documents|"
 msgid "%1 (previous)"
 msgstr "%1 (previous)"
 
-#: ../src/import_export/added_shortcuts.cpp:173
-#: ../src/import_export/added_shortcuts.cpp:290
+#: ../src/import_export/added_shortcuts.cpp:175
+#: ../src/import_export/added_shortcuts.cpp:292
 msgctxt "Import|"
 msgid "its key isn't known to Chrono Text"
 msgstr "its key isn't known to Chrono Text"
 
-#: ../src/import_export/merged_keys.cpp:93
+#: ../src/import_export/merged_keys.cpp:94
 #, qt-format
 msgctxt "Import|"
 msgid "%1 is reserved"
 msgstr "%1 is reserved"
 
-#: ../src/import_export/merged_keys.cpp:100
+#: ../src/import_export/merged_keys.cpp:101
 #, qt-format
 msgctxt "Import|"
 msgid "%1 is already used by %2"
@@ -317,30 +317,30 @@ msgctxt "Import|"
 msgid "and %1 more"
 msgstr "and %1 more"
 
-#: ../src/import_export/added_shortcuts.cpp:276
+#: ../src/import_export/added_shortcuts.cpp:278
 msgctxt "Import|"
 msgid "Macro"
 msgstr "Macro"
 
-#: ../src/import_export/added_shortcuts.cpp:278
+#: ../src/import_export/added_shortcuts.cpp:280
 msgctxt "Import|"
 msgid "it has no step that Chrono Text can do"
 msgstr "it has no step that Chrono Text can do"
 
-#: ../src/import_export/added_shortcuts.cpp:296
-#: ../src/import_export/keybindings_file.cpp:163
+#: ../src/import_export/added_shortcuts.cpp:298
+#: ../src/import_export/keybindings_file.cpp:166
 #, qt-format
 msgctxt "Import|"
 msgid "Commands that Chrono Text doesn't have: %1."
 msgstr "Commands that Chrono Text doesn't have: %1."
 
-#: ../src/import_export/added_shortcuts.cpp:297
+#: ../src/import_export/added_shortcuts.cpp:299
 #, qt-format
 msgctxt "Import|"
 msgid "Commands of plugins: %1."
 msgstr "Commands of plugins: %1."
 
-#: ../src/import_export/added_shortcuts.cpp:298
+#: ../src/import_export/added_shortcuts.cpp:300
 #, qt-format
 msgctxt "Import|"
 msgid "Own commands: %1."
@@ -351,59 +351,59 @@ msgctxt "Import|"
 msgid "Also not taken over:"
 msgstr "Also not taken over:"
 
-#: ../src/import_export/chrono_text_parts.cpp:193
+#: ../src/import_export/chrono_text_parts.cpp:260
 msgctxt "Import|"
 msgid "Import"
 msgstr "Import"
 
-#: ../src/import_export/chrono_text_parts.cpp:113
+#: ../src/import_export/chrono_text_parts.cpp:127
 #, qt-format
 msgctxt "Import|"
 msgid "Not exported, because their theme files are damaged: %1."
 msgstr "Not exported, because their theme files are damaged: %1."
 
-#: ../src/import_export/chrono_text_parts.cpp:254
+#: ../src/import_export/chrono_text_parts.cpp:365
 #, qt-format
 msgctxt "Import|"
 msgid "Theme \"%1\": the file %2 can't be written"
 msgstr "Theme \"%1\": the file %2 can't be written"
 
-#: ../src/import_export/keybindings_file.cpp:130
+#: ../src/import_export/keybindings_file.cpp:133
 #, qt-format
 msgctxt "Import|"
 msgid "%1 works only under a condition in that program"
 msgstr "%1 works only under a condition in that program"
 
-#: ../src/import_export/keybindings_file.cpp:132
+#: ../src/import_export/keybindings_file.cpp:135
 #, qt-format
 msgctxt "Import|"
 msgid "%1 gives the command arguments"
 msgstr "%1 gives the command arguments"
 
-#: ../src/import_export/keybindings_file.cpp:141
+#: ../src/import_export/keybindings_file.cpp:144
 #, qt-format
 msgctxt "Import|"
 msgid "%1 has more than two keys"
 msgstr "%1 has more than two keys"
 
-#: ../src/import_export/keybindings_file.cpp:143
+#: ../src/import_export/keybindings_file.cpp:146
 #, qt-format
 msgctxt "Import|"
 msgid "the key %1 isn't known to Chrono Text"
 msgstr "the key %1 isn't known to Chrono Text"
 
-#: ../src/import_export/keybindings_file.cpp:165
+#: ../src/import_export/keybindings_file.cpp:168
 #, qt-format
 msgctxt "Import|"
 msgid "Lines that aren't a shortcut: %1."
 msgstr "Lines that aren't a shortcut: %1."
 
-#: ../src/import_export/keybindings_file.cpp:216
+#: ../src/import_export/keybindings_file.cpp:230
 msgctxt "Import|"
 msgid "Import Keyboard Shortcuts"
 msgstr "Import Keyboard Shortcuts"
 
-#: ../src/import_export/keybindings_file.cpp:217
+#: ../src/import_export/keybindings_file.cpp:231
 msgctxt "Import|"
 msgid ""
 "This file holds only the shortcuts that were changed. Load the default "
@@ -412,44 +412,44 @@ msgstr ""
 "This file holds only the shortcuts that were changed. Load the default "
 "shortcuts of that program first?"
 
-#: ../src/import_export/added_macros.cpp:95
+#: ../src/import_export/added_macros.cpp:96
 #, qt-format
 msgctxt "Import|"
 msgid "menu command %1"
 msgstr "menu command %1"
 
-#: ../src/import_export/added_macros.cpp:141
+#: ../src/import_export/added_macros.cpp:143
 msgctxt "Import|"
 msgid "go to a line"
 msgstr "go to a line"
 
-#: ../src/import_export/added_macros.cpp:142
+#: ../src/import_export/added_macros.cpp:144
 msgctxt "Import|"
 msgid "insert text at another place"
 msgstr "insert text at another place"
 
-#: ../src/import_export/added_macros.cpp:143
+#: ../src/import_export/added_macros.cpp:145
 msgctxt "Import|"
 msgid "add text at the end of the file"
 msgstr "add text at the end of the file"
 
-#: ../src/import_export/added_macros.cpp:145
+#: ../src/import_export/added_macros.cpp:147
 #, qt-format
 msgctxt "Import|"
 msgid "text command %1"
 msgstr "text command %1"
 
-#: ../src/import_export/added_macros.cpp:256
+#: ../src/import_export/added_macros.cpp:258
 msgctxt "Import|"
 msgid "Find in Projects"
 msgstr "Find in Projects"
 
-#: ../src/import_export/added_macros.cpp:256
+#: ../src/import_export/added_macros.cpp:258
 msgctxt "Import|"
 msgid "Replace in Projects"
 msgstr "Replace in Projects"
 
-#: ../src/import_export/added_macros.cpp:258
+#: ../src/import_export/added_macros.cpp:260
 #, qt-format
 msgctxt "Import|"
 msgid "search command %1"
@@ -468,23 +468,23 @@ msgid ""
 msgstr ""
 "Can't insert this text: the encoding %1 doesn't have the character \"%2\"."
 
-#: ../src/main_window.cpp:373
+#: ../src/main_window.cpp:374
 msgctxt "MainWindow|"
 msgid "Start or Stop Recording"
 msgstr "Start or Stop Recording"
 
-#: ../src/main_window.cpp:1035
+#: ../src/main_window.cpp:1037
 #, qt-format
 msgctxt "MainWindow|"
 msgid "Line %1 has no number. Nothing was sorted."
 msgstr "Line %1 has no number. Nothing was sorted."
 
-#: ../src/main_window.cpp:1048
+#: ../src/main_window.cpp:1050
 msgctxt "MainWindow|"
 msgid "Clear Change History"
 msgstr "Clear Change History"
 
-#: ../src/main_window.cpp:1049
+#: ../src/main_window.cpp:1051
 msgctxt "MainWindow|"
 msgid ""
 "The marks of changed lines go, and Undo can't go back any more. The text "
@@ -493,13 +493,13 @@ msgstr ""
 "The marks of changed lines go, and Undo can't go back any more. The text "
 "stays as it is."
 
-#: ../src/main_window.cpp:1088
+#: ../src/main_window.cpp:1090
 #, qt-format
 msgctxt "MainWindow|"
 msgid "%1 was pressed. Waiting for the second key..."
 msgstr "%1 was pressed. Waiting for the second key..."
 
-#: ../src/main_window.cpp:1093
+#: ../src/main_window.cpp:1095
 #, qt-format
 msgctxt "MainWindow|"
 msgid "%1 is no shortcut"
@@ -11204,7 +11204,7 @@ msgctxt "chrono_text::EncodingCommands|"
 msgid "Cannot open file \"%1\"."
 msgstr "Cannot open file \"%1\"."
 
-#: ../src/import_export/chrono_text_parts.cpp:193
+#: ../src/import_export/chrono_text_parts.cpp:260
 #: ../src/theme_editor/existing_theme_dialog.cpp:62
 msgctxt "chrono_text::ExistingThemeDialog|"
 msgid "Import Theme"
@@ -12445,83 +12445,83 @@ msgctxt "chrono_text::KeyRows|"
 msgid "no key"
 msgstr "no key"
 
-#: ../src/keyboard_commands.cpp:172
+#: ../src/keyboard_commands.cpp:174
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Search settings"
 msgstr "Search settings"
 
-#: ../src/keyboard_commands.cpp:173
+#: ../src/keyboard_commands.cpp:175
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Previous section"
 msgstr "Previous section"
 
-#: ../src/keyboard_commands.cpp:174
+#: ../src/keyboard_commands.cpp:176
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Next section"
 msgstr "Next section"
 
-#: ../src/keyboard_commands.cpp:277 ../src/keyboard_commands.cpp:303
+#: ../src/keyboard_commands.cpp:279 ../src/keyboard_commands.cpp:305
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings"
 msgstr "Settings"
 
-#: ../src/keyboard_commands.cpp:277
+#: ../src/keyboard_commands.cpp:279
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings windows"
 msgstr "Settings windows"
 
-#: ../src/import_export/shortcuts_file.cpp:245
-#: ../src/keyboard_commands.cpp:282 ../src/keyboard_commands.cpp:399
+#: ../src/import_export/shortcuts_file.cpp:246
+#: ../src/keyboard_commands.cpp:284 ../src/keyboard_commands.cpp:401
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom"
 msgstr "Custom"
 
-#: ../src/import_export/merged_macros.cpp:66 ../src/keyboard_commands.cpp:287
+#: ../src/import_export/merged_macros.cpp:66 ../src/keyboard_commands.cpp:289
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Macro"
 msgstr "Macro"
 
-#: ../src/keyboard_commands.cpp:292 ../src/keyboard_commands.cpp:305
+#: ../src/keyboard_commands.cpp:294 ../src/keyboard_commands.cpp:307
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Other"
 msgstr "Other"
 
-#: ../src/keyboard_commands.cpp:292
+#: ../src/keyboard_commands.cpp:294
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "User-interface scaling"
 msgstr "User-interface scaling"
 
-#: ../src/keyboard_commands.cpp:293
+#: ../src/keyboard_commands.cpp:295
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Text area"
 msgstr "Text area"
 
-#: ../src/keyboard_commands.cpp:303
+#: ../src/keyboard_commands.cpp:305
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings menu"
 msgstr "Settings menu"
 
-#: ../src/keyboard_commands.cpp:399
+#: ../src/keyboard_commands.cpp:401
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Add Shortcut"
 msgstr "Add Shortcut"
 
-#: ../src/keyboard_commands.cpp:399
+#: ../src/keyboard_commands.cpp:401
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom text"
 msgstr "Custom text"
 
-#: ../src/keyboard_commands.cpp:399
+#: ../src/keyboard_commands.cpp:401
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Change this text"
 msgstr "Change this text"
 
-#: ../src/keyboard_commands.cpp:399
+#: ../src/keyboard_commands.cpp:401
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Delete this text"
 msgstr "Delete this text"
 
-#: ../src/keyboard_commands.cpp:475
+#: ../src/keyboard_commands.cpp:477
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Keyboard Shortcuts"
 msgstr "Keyboard Shortcuts"
@@ -12630,12 +12630,12 @@ msgctxt "chrono_text::ParameterBox|"
 msgid "%1 of %2"
 msgstr "%1 of %2"
 
-#: ../src/preferences.cpp:216
+#: ../src/preferences.cpp:221
 msgctxt "chrono_text::Preferences|"
 msgid "Imported settings"
 msgstr "Imported settings"
 
-#: ../src/preferences.cpp:216
+#: ../src/preferences.cpp:221
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "You imported settings that are not saved yet. Save them before the Theme "
@@ -12644,12 +12644,12 @@ msgstr ""
 "You imported settings that are not saved yet. Save them before the Theme "
 "Editor opens?"
 
-#: ../src/preferences.cpp:215
+#: ../src/preferences.cpp:220
 msgctxt "chrono_text::Preferences|"
 msgid "Save"
 msgstr "Save"
 
-#: ../src/preferences.cpp:515
+#: ../src/preferences.cpp:520
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "Every setting will be deleted, your keyboard shortcuts, custom texts, "
@@ -13231,34 +13231,28 @@ msgctxt "chrono_text::ThemeChoicePage|"
 msgid "Theme in high-contrast dark"
 msgstr "Theme in high-contrast dark"
 
-#: ../src/theme_editor/theme_editor_window.cpp:100
+#: ../src/theme_editor/theme_editor_window.cpp:107
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Chrono Text theme (*.json)"
 msgstr "Chrono Text theme (*.json)"
 
-#: ../src/theme_editor/theme_editor_window.cpp:101
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid "Theme for other programs (*.xml)"
-msgstr "Theme for other programs (*.xml)"
-
-#: ../src/theme_editor/theme_editor_window.cpp:103
+#: ../src/theme_editor/theme_editor_window.cpp:106
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "VS Code theme (*.json)"
 msgstr "VS Code theme (*.json)"
 
-#: ../src/theme_editor/theme_editor_window.cpp:102
-#: ../src/theme_editor/theme_editor_window.cpp:410
+#: ../src/theme_editor/theme_editor_window.cpp:399
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Export Theme"
 msgstr "Export Theme"
 
-#: ../src/theme_editor/theme_editor_window.cpp:298
+#: ../src/theme_editor/theme_editor_window.cpp:281
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Theme Editor"
 msgstr "Theme Editor"
 
-#: ../src/theme_editor/theme_editor_window.cpp:298
-#: ../src/theme_editor/theme_editor_window.cpp:351
+#: ../src/theme_editor/theme_editor_window.cpp:281
+#: ../src/theme_editor/theme_editor_window.cpp:334
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -13270,18 +13264,18 @@ msgstr ""
 "\n"
 "%1"
 
-#: ../src/theme_editor/theme_editor_window.cpp:320
-#: ../src/theme_editor/theme_editor_window.cpp:329
+#: ../src/theme_editor/theme_editor_window.cpp:303
+#: ../src/theme_editor/theme_editor_window.cpp:312
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Rename Theme"
 msgstr "Rename Theme"
 
-#: ../src/theme_editor/theme_editor_window.cpp:320
+#: ../src/theme_editor/theme_editor_window.cpp:303
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Rename"
 msgstr "Rename"
 
-#: ../src/theme_editor/theme_editor_window.cpp:329
+#: ../src/theme_editor/theme_editor_window.cpp:312
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -13293,20 +13287,20 @@ msgstr ""
 "\n"
 "%1"
 
-#: ../src/theme_editor/theme_editor_window.cpp:338
-#: ../src/theme_editor/theme_editor_window.cpp:349
-#: ../src/theme_editor/theme_editor_window.cpp:351
+#: ../src/theme_editor/theme_editor_window.cpp:321
+#: ../src/theme_editor/theme_editor_window.cpp:332
+#: ../src/theme_editor/theme_editor_window.cpp:334
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "New Theme"
 msgstr "New Theme"
 
-#: ../src/theme_editor/theme_editor_window.cpp:338
+#: ../src/theme_editor/theme_editor_window.cpp:321
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Create"
 msgstr "Create"
 
-#: ../src/theme_editor/theme_editor_window.cpp:349
-#: ../src/theme_editor/theme_editor_window.cpp:410
+#: ../src/theme_editor/theme_editor_window.cpp:332
+#: ../src/theme_editor/theme_editor_window.cpp:399
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -13318,36 +13312,36 @@ msgstr ""
 "\n"
 "%1"
 
-#: ../src/theme_editor/theme_editor_window.cpp:368
+#: ../src/theme_editor/theme_editor_window.cpp:351
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete the theme \"%1\"? This can't be undone."
 msgstr "Delete the theme \"%1\"? This can't be undone."
 
-#: ../src/theme_editor/theme_editor_window.cpp:370
+#: ../src/theme_editor/theme_editor_window.cpp:353
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "It is the theme in light mode. That becomes \"%1\" again."
 msgstr "It is the theme in light mode. That becomes \"%1\" again."
 
-#: ../src/theme_editor/theme_editor_window.cpp:372
+#: ../src/theme_editor/theme_editor_window.cpp:355
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "It is the theme in dark mode. That becomes \"%1\" again."
 msgstr "It is the theme in dark mode. That becomes \"%1\" again."
 
-#: ../src/theme_editor/theme_editor_window.cpp:377
+#: ../src/theme_editor/theme_editor_window.cpp:360
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete Theme"
 msgstr "Delete Theme"
 
-#: ../src/theme_editor/theme_editor_window.cpp:378
-#: ../src/theme_editor/theme_editor_window.cpp:382
+#: ../src/theme_editor/theme_editor_window.cpp:361
+#: ../src/theme_editor/theme_editor_window.cpp:365
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete theme"
 msgstr "Delete theme"
 
-#: ../src/theme_editor/theme_editor_window.cpp:382
+#: ../src/theme_editor/theme_editor_window.cpp:365
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -13359,51 +13353,62 @@ msgstr ""
 "\n"
 "%1"
 
-#: ../src/theme_editor/theme_editor_window.cpp:374
+#: ../src/theme_editor/theme_editor_window.cpp:357
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "It is the theme in high-contrast light. That becomes \"%1\" again."
 msgstr "It is the theme in high-contrast light. That becomes \"%1\" again."
 
-#: ../src/theme_editor/theme_editor_window.cpp:376
+#: ../src/theme_editor/theme_editor_window.cpp:104
+msgctxt "chrono_text::ThemeEditorWindow|"
+msgid "Export to..."
+msgstr "Export to..."
+
+#: ../src/theme_editor/theme_editor_window.cpp:105
+#, qt-format
+msgctxt "chrono_text::ThemeEditorWindow|"
+msgid "%1 theme (*.xml)"
+msgstr "%1 theme (*.xml)"
+
+#: ../src/theme_editor/theme_editor_window.cpp:359
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "It is the theme in high-contrast dark. That becomes \"%1\" again."
 msgstr "It is the theme in high-contrast dark. That becomes \"%1\" again."
 
-#: ../src/theme_editor/theme_editor_window.cpp:417
+#: ../src/theme_editor/theme_editor_window.cpp:406
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Discard"
 msgstr "Discard"
 
-#: ../src/theme_editor/theme_editor_window.cpp:418
+#: ../src/theme_editor/theme_editor_window.cpp:407
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Save"
 msgstr "Save"
 
-#: ../src/theme_editor/theme_editor_window.cpp:420
+#: ../src/theme_editor/theme_editor_window.cpp:409
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Unsaved changes"
 msgstr "Unsaved changes"
 
-#: ../src/theme_editor/theme_editor_window.cpp:420
+#: ../src/theme_editor/theme_editor_window.cpp:409
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Save the changes you made to the theme \"%1\"?"
 msgstr "Save the changes you made to the theme \"%1\"?"
 
-#: ../src/theme_editor/theme_editor_window.cpp:432
-#: ../src/theme_editor/theme_editor_window.cpp:484
+#: ../src/theme_editor/theme_editor_window.cpp:421
+#: ../src/theme_editor/theme_editor_window.cpp:473
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Restore Defaults"
 msgstr "Restore Defaults"
 
-#: ../src/theme_editor/theme_editor_window.cpp:433
+#: ../src/theme_editor/theme_editor_window.cpp:422
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Restore defaults"
 msgstr "Restore defaults"
 
-#: ../src/theme_editor/theme_editor_window.cpp:434
+#: ../src/theme_editor/theme_editor_window.cpp:423
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -13413,68 +13418,68 @@ msgstr ""
 "Restore the theme \"%1\"? All your changes to it go: its colours, fonts, "
 "own keywords and extensions."
 
-#: ../src/theme_editor/theme_editor_window.cpp:482
+#: ../src/theme_editor/theme_editor_window.cpp:471
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Chrono Text - Theme Editor"
 msgstr "Chrono Text - Theme Editor"
 
-#: ../src/theme_editor/theme_editor_window.cpp:483
+#: ../src/theme_editor/theme_editor_window.cpp:472
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Theme:"
 msgstr "Theme:"
 
-#: ../src/theme_editor/theme_editor_window.cpp:485
+#: ../src/theme_editor/theme_editor_window.cpp:474
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Import..."
 msgstr "Import..."
 
-#: ../src/theme_editor/theme_editor_window.cpp:486
+#: ../src/theme_editor/theme_editor_window.cpp:475
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Export..."
 msgstr "Export..."
 
-#: ../src/theme_editor/theme_editor_window.cpp:487
+#: ../src/theme_editor/theme_editor_window.cpp:476
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "To use this theme, choose it in Preferences > Text area > Theme."
 msgstr "To use this theme, choose it in Preferences > Text area > Theme."
 
-#: ../src/theme_editor/theme_editor_window.cpp:488
+#: ../src/theme_editor/theme_editor_window.cpp:477
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "All languages"
 msgstr "All languages"
 
-#: ../src/theme_editor/theme_editor_window.cpp:501
+#: ../src/theme_editor/theme_editor_window.cpp:490
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "%1 (in use now)"
 msgstr "%1 (in use now)"
 
-#: ../src/theme_editor/theme_editor_window.cpp:523
+#: ../src/theme_editor/theme_editor_window.cpp:512
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "New theme"
 msgstr "New theme"
 
-#: ../src/theme_editor/theme_editor_window.cpp:523
+#: ../src/theme_editor/theme_editor_window.cpp:512
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "A damaged theme can't be copied"
 msgstr "A damaged theme can't be copied"
 
-#: ../src/theme_editor/theme_editor_window.cpp:524
+#: ../src/theme_editor/theme_editor_window.cpp:513
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Rename the theme"
 msgstr "Rename the theme"
 
-#: ../src/theme_editor/theme_editor_window.cpp:524
+#: ../src/theme_editor/theme_editor_window.cpp:513
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "This theme came with Chrono Text and can't be renamed"
 msgstr "This theme came with Chrono Text and can't be renamed"
 
-#: ../src/theme_editor/theme_editor_window.cpp:525
+#: ../src/theme_editor/theme_editor_window.cpp:514
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete the theme"
 msgstr "Delete the theme"
 
-#: ../src/theme_editor/theme_editor_window.cpp:525
+#: ../src/theme_editor/theme_editor_window.cpp:514
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "This theme came with Chrono Text and can't be deleted"
 msgstr "This theme came with Chrono Text and can't be deleted"
@@ -13552,6 +13557,21 @@ msgstr "There is already a theme with this name."
 msgctxt "chrono_text::ThemeSample|"
 msgid "This belongs to %1"
 msgstr "This belongs to %1"
+
+#: ../src/theme_editor/theme_target_dialog.cpp:44
+msgctxt "chrono_text::ThemeTargetDialog|"
+msgid "Export Theme"
+msgstr "Export Theme"
+
+#: ../src/theme_editor/theme_target_dialog.cpp:47
+msgctxt "chrono_text::ThemeTargetDialog|"
+msgid "Export this theme for:"
+msgstr "Export this theme for:"
+
+#: ../src/theme_editor/theme_target_dialog.cpp:55
+msgctxt "chrono_text::ThemeTargetDialog|"
+msgid "Export..."
+msgstr "Export..."
 
 #: ../src/toolbar/toolbar.cpp:130
 msgctxt "chrono_text::Toolbar|"

@@ -29,9 +29,10 @@
 #include <functional>
 #include <vector>
 // --- Version ------------------------------------------------------------
-// test_vs_code_themes.cpp 2.0.189
+// test_vs_code_themes.cpp 2.0.196
 
 // --- Version history ----------------------------------------------------
+// v2.0.196: The Theme Editor asks first for which program a theme is exported
 // v2.0.189: Activate theme after import in File > Import...; library 7.1.105
 // v2.0.188: Preview in File > Import...; library 7.1.104
 // v2.0.187: One import and one export for every Chrono program
@@ -1125,7 +1126,7 @@ void TestVsCodeThemes::importInTheMenuFile()
 
 void TestVsCodeThemes::exportInTheThemeEditor()
 {
-    window()->setFileDialogs({[this](QWidget *, const QString &) { return ThemeExport(at("One.json"), ThemeExport::Kind::VsCode); }});
+    window()->setFileDialogs({[](QWidget *) { return std::optional(ThemeTarget::VsCode); }, [this](QWidget *, const QString &, ThemeTarget) { return at("One.json"); }});
     window()->exportButton()->click();
     const QJsonObject light = QJsonDocument::fromJson(read(at("One.json"))).object();
     QCOMPARE(light.keys(), QStringList({"colors", "tokenColors", "type"}));

@@ -38,15 +38,16 @@
 #include "view/summary_window.h"
 
 #include "theme_editor/existing_theme_dialog.h"
-
+#include "theme_editor/theme_target_dialog.h"
 #include <QClipboard>
 #include <QLabel>
 #include <QPlainTextEdit>
 
 // --- Version ------------------------------------------------------------
-// test_dialog_boxes.cpp 2.0.187
+// test_dialog_boxes.cpp 2.0.196
 
 // --- Version history ----------------------------------------------------
+// v2.0.196: The Theme Editor asks first for which program a theme is exported
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.160: Files with clear names and places
@@ -229,6 +230,8 @@ CDialog *TestDialogBoxes::made(const QString &kind) const
         return new ReplaceTextsWindow({}, window());
     if (kind == "theme name")
         return new ThemeNameDialog("New Theme", "Create", "Mine", window());
+    if (kind == "theme target")
+        return new ThemeTargetDialog(window());
     if (kind == "existing theme")
         return new ExistingThemeDialog("Mine", {"Mine.json"}, window());
     const QList<CPartsDialog::Part> parts{{chrono::FilePart::Settings, "Settings", true}};
@@ -253,6 +256,7 @@ void TestDialogBoxes::eachWindowIsOfItsKind_data()
     QTest::newRow("save macro") << "Save Macro" << QStringList{"OK", "Cancel"} << withFields;
     QTest::newRow("change text") << "Change Text" << QStringList{"OK", "Cancel"} << withFields;
     QTest::newRow("theme name") << "New Theme" << QStringList{"Create", "Cancel"} << withFields;
+    QTest::newRow("theme target") << "Export Theme" << QStringList{"Export...", "Cancel"} << withFields;
     QTest::newRow("existing theme") << "Import Theme" << QStringList{"Overwrite", "Rename", "Cancel"} << withFields;
     QTest::newRow("import") << "Import" << QStringList{"Import", "Cancel"} << withFields;
     QTest::newRow("export") << "Export" << QStringList{"Export...", "Cancel"} << withFields;

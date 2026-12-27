@@ -575,8 +575,9 @@ to 4), and the owner's decisions.
           a field "Name:" and the buttons Overwrite, Rename and Cancel (decision 701), wherever themes are imported. Rename can be used once the name is new and not empty, Overwrite only while a theme has it; Enter never overwrites; Cancel leaves that theme out. Overwriting a shipped theme makes a changed copy, and Restore Defaults brings it back. An imported theme is the one that is edited then, the last one of several,
           after the question about unsaved changes, with the same sentence under the row. It isn't saved before Apply or OK; while imported themes wait, New and Delete ask about them first, as another theme from the list does. A file that can't be read or is no theme is not
           imported, and a message names it. A theme holds only colors, fonts and words: it can make nothing run or open.
-      15. "Export..." writes the theme as the window shows it, with the changes that are not saved yet, to a file, as one of three kinds: "Chrono Text theme (*.json)", the first, "VS Code theme (*.json)" (item 17.5), or "Theme for
-          other programs (*.xml)", in which every part of every language has its colors, whatever layer they come from. Markdown, Dart, Zig and F# are in it only when the theme has something of its own for them, such as a color or bold.
+      15. "Export..." writes the theme as the window shows it, with the changes that are not saved yet, to a file. First a small window "Export Theme" asks "Export this theme for:", with one choice of three: Chrono Text, chosen at first every time, the reference program by its real name, and VS Code,
+          and the buttons Export... and Cancel (decision 727). Then the window for saving opens with only that kind and with the right end of the file name: "Chrono Text theme (*.json)", "<real name> theme (*.xml)" or "VS Code theme (*.json)" (item 17.5). Cancel in either window writes nothing.
+          In the XML kind every part of every language has its colors, whatever layer they come from. Markdown, Dart, Zig and F# are in it only when the theme has something of its own for them, such as a color or bold.
           An exported JSON theme is always whole, also a changed copy, so it looks the same on another computer. A damaged theme can't be exported or saved as new.
       16. A theme that comes or goes is at once in the lists of the page Theme and of this window.
       17. Grey in the list: global styles that Chrono Text doesn't use: the messages of Find, the current tab and the other tabs, which have the colors of the UI theme.
@@ -783,11 +784,12 @@ One import and one export, the same in every Chrono program; they come from the 
    6. Themes are added: own themes and changes that the file doesn't have stay. One with the name of a theme that exists is asked about, as in the Theme Editor, and settings from the same file that choose it follow a new name.
    7. When a part can't be written, the others still count and a message names it; a part is taken over completely or not at all, and of the editor themes each one by itself.
 3. Export: "Choose what you want to export:" with the same tick boxes, and the buttons Export... and Cancel, from File › Export..., Preferences and Keyboard Shortcuts, with the values as the windows show them, saved or not. Only parts that there are: User-interface theme when Custom has colors, Editor themes when the user made or changed one.
-   Ticked at first as in 2.2. Export... opens the window for saving with the name filled in. A theme file that is damaged is left out and named.
+   Ticked at first as in 2.2. Export... opens the window for saving, "Export to...", with the name filled in. A theme file that is damaged is left out and named.
    1. When the chosen file exists, a window says what it holds and what is exported, with Overwrite, Merge, Rename and Cancel in that order. Merge replaces the ticked parts and adds those that aren't there yet: settings, shortcuts and UI theme each as a whole, editor themes one by one, by name.
       What isn't ticked, and what is of other programs, stays exactly as it was. Merge is there only for a file of a Chrono program that can be read, and is what Enter does then; Enter never overwrites. Rename goes back to the window for saving.
    2. A write that fails, such as on a full disk, gives a message and leaves the old file whole.
-4. The Theme Editor has an export of its own, of the one theme it shows; only there the kinds for VS Code and for other programs are made.
+4. The Theme Editor has an export of its own, of the one theme it shows; only there the kinds for VS Code and for the reference program are made. It asks first for which program (Theme Editor, "Export...").
+   The windows where files are chosen have the titles "Import from..." behind every import button, and "Export to..." behind every export button, that of the Theme Editor included (decision 726).
 5. Delete All Settings has "Export First...", which opens the export with everything ticked and comes back to the question. Nothing is deleted before its button is pressed.
 6. Keyboard shortcuts in a file:
    1. A command in the file gets the keys of the file, none when the file says so, and every other command that has one of them loses it, also as the first of two keys. Commands that aren't in the file keep their keys.

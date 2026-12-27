@@ -941,3 +941,7 @@ Start or Stop Recording has Ctrl+Shift+R as its default key, in the program and 
 ## 2.0.195 (27 December 2026)
 
 The files with shortcuts of VS Code and of the reference program have the formats of those programs (D-010), so the Import window names the program they are of. The keys are the same as in 2.0.194: `test_shortcut_sets` compares each import with the former files, now in `tests/data/shortcut-sets/`. The import knows the macro commands of the reference program and the other order of the two keys of Cut, Copy and Paste. A file with the full set of VS Code brings no question first.
+
+## 2.0.196 (27 December 2026)
+
+Export... in the Theme Editor asks first for which program the theme is, in a window of its own (`ThemeTargetDialog`, D-011), and the window for saving then has only that kind. It is called "Export to...", as in the other exports, and the windows for files to import "Import from..." (library 7.1.111). The code that changed the end of the file name along with the kind is gone.

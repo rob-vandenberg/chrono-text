@@ -33,6 +33,7 @@
 #include "chrono/sections_window/c_settings_buttons.h"
 #include "chrono/sections_window/c_window_look.h"
 #include "files_on_disk/shown_path.h"
+#include "import_export/reference_program.h"
 #include "theme_editor/theme_name_dialog.h"
 #include "theme_editor/theme_page.h"
 #include "view/kept_window_places.h"
@@ -54,9 +55,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_editor_window.cpp 2.0.187
+// theme_editor_window.cpp 2.0.196
 
 // --- Version history ----------------------------------------------------
+// v2.0.196: The Theme Editor asks first for which program a theme is exported
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.186: VS Code themes can be imported and exported; a theme whose name exists is overwritten or renamed
 // v1.3.180: This kind of window opens at the size and place where it was left
@@ -97,36 +99,16 @@ const QString folderKey = QStringLiteral("theme-editor/last-used-folder");
 ThemeFileDialogs standardDialogs()
 {
     ThemeFileDialogs dialogs;
-    dialogs.chooseExport = [](QWidget *parent, const QString &proposed) {
-        const QString ours = ThemeEditorWindow::tr("Chrono Text theme (*.json)");
-        const QString forOthers = ThemeEditorWindow::tr("Theme for other programs (*.xml)");
-        CSaveFileDialog dialog(parent, ThemeEditorWindow::tr("Export Theme"));
-        const QString forVsCode = ThemeEditorWindow::tr("VS Code theme (*.json)");
-        dialog.setNameFilters({ours, forOthers, forVsCode});
-        const auto suffixOf = [forOthers](const QString &filter) { return filter == forOthers ? QStringLiteral("xml") : QStringLiteral("json"); };
-        dialog.setDefaultSuffix(suffixOf(ours));
-        // The name in the field goes along with the kind.
-        QObject::connect(&dialog, &QFileDialog::filterSelected, &dialog, [&dialog, suffixOf](const QString &filter) {
-            dialog.setDefaultSuffix(suffixOf(filter));
-            const QString file = dialog.selectedFiles().value(0);
-            const QString other = suffixOf(filter) == QLatin1String("json") ? QStringLiteral(".xml") : QStringLiteral(".json");
-            if (file.endsWith(other, Qt::CaseInsensitive))
-                dialog.selectFile(file.chopped(other.size()) + QLatin1Char('.') + suffixOf(filter));
-        });
+    dialogs.chooseTarget = &ThemeTargetDialog::ask;
+    dialogs.chooseExport = [](QWidget *parent, const QString &proposed, ThemeTarget target) {
+        CSaveFileDialog dialog(parent, ThemeEditorWindow::tr("Export to..."));
+        dialog.setNameFilter(target == ThemeTarget::ReferenceProgram ? ThemeEditorWindow::tr("%1 theme (*.xml)").arg(reference_program::name)
+                             : target == ThemeTarget::VsCode         ? ThemeEditorWindow::tr("VS Code theme (*.json)")
+                                                                     : ThemeEditorWindow::tr("Chrono Text theme (*.json)"));
+        dialog.setDefaultSuffix(QFileInfo(proposed).suffix());
         dialog.selectFile(proposed);
         kept_window_places::keep(&dialog, QStringLiteral("export-theme"));
-        if (CWindowBlocker::ask(&dialog) != QDialog::Accepted)
-            return ThemeExport();
-        // The end of the name goes before the kind that is chosen.
-        using Kind = ThemeExport::Kind;
-        ThemeExport chosen(dialog.selectedFiles().value(0));
-        if (chosen.kind == Kind::ForOthers)
-            return chosen;
-        if (dialog.selectedNameFilter() == forVsCode)
-            chosen.kind = Kind::VsCode;
-        else if (dialog.selectedNameFilter() == forOthers && !chosen.path.endsWith(QLatin1String(".json"), Qt::CaseInsensitive))
-            chosen.kind = Kind::ForOthers;
-        return chosen;
+        return CWindowBlocker::ask(&dialog) == QDialog::Accepted ? dialog.selectedFiles().value(0) : QString();
     };
     return dialogs;
 }
@@ -402,13 +384,19 @@ void ThemeEditorWindow::showImported(const std::vector<std::pair<QString, Layere
 
 void ThemeEditorWindow::exportTheme()
 {
-    const ThemeExport chosen = m_dialogs.chooseExport(this, lastFolder() + QLatin1Char('/') + theme_folder::fileOf(text_themes::shownName(m_edited.name())));
-    if (chosen.path.isEmpty())
+    const std::optional<ThemeTarget> target = m_dialogs.chooseTarget(this);
+    if (!target)
         return;
-    m_settings.setValue(folderKey, QFileInfo(chosen.path).absolutePath());
+    const QString file = QFileInfo(theme_folder::fileOf(text_themes::shownName(m_edited.name()))).completeBaseName();
+    const QString suffix = *target == ThemeTarget::ReferenceProgram ? QStringLiteral(".xml") : QStringLiteral(".json");
+    const QString path = m_dialogs.chooseExport(this, lastFolder() + QLatin1Char('/') + file + suffix, *target);
+    if (path.isEmpty())
+        return;
+    m_settings.setValue(folderKey, QFileInfo(path).absolutePath());
     const LayeredTheme &theme = m_edited.layers();
-    if (!theme_folder::write(chosen.path, chosen.kind == ThemeExport::Kind::ForOthers ? theme_export::text(theme) : chosen.kind == ThemeExport::Kind::VsCode ? vs_code_export::text(theme) : theme_json::write(theme)))
-        tell(tr("Export Theme"), tr("The theme file can't be written.\n\n%1").arg(shownPath(chosen.path)));
+    const QByteArray text = *target == ThemeTarget::ReferenceProgram ? theme_export::text(theme) : *target == ThemeTarget::VsCode ? vs_code_export::text(theme) : theme_json::write(theme);
+    if (!theme_folder::write(path, text))
+        tell(tr("Export Theme"), tr("The theme file can't be written.\n\n%1").arg(shownPath(path)));
 }
 
 bool ThemeEditorWindow::settleChanges()

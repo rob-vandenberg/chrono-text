@@ -23,9 +23,10 @@
 
 #include <QCheckBox>
 // --- Version ------------------------------------------------------------
-// theme_editor_fixture.cpp 2.0.187
+// theme_editor_fixture.cpp 2.0.196
 
 // --- Version history ----------------------------------------------------
+// v2.0.196: The Theme Editor asks first for which program a theme is exported
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.186: High contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.2.172: Also runs on Windows
@@ -127,11 +128,35 @@ QPoint ThemeEditorFixture::placeOf(const QByteArray &word) const
     return first < 0 ? QPoint(-1, -1) : QPoint((x(first) + x(first + word.size())) / 2, y + static_cast<int>(sample->send(SCI_TEXTHEIGHT, 0)) / 2);
 }
 
+void ThemeEditorFixture::during(const std::vector<std::function<void(QWidget *asked)>> &steps, const std::function<void()> &action)
+{
+    std::size_t done = 0;
+    QList<QPointer<QWidget>> seen;
+    QObject running;  // ends the looking
+    // A timer of its own for each look: a step can open the next window, and a timer never runs inside itself.
+    const std::function<void()> look = [&] {
+        QTimer::singleShot(1, &running, look);
+        QWidget *asked = CWindowBlocker::current();
+        if (asked == nullptr || !asked->isVisible() || seen.contains(asked))
+            return;
+        seen.append(asked);
+        if (done < steps.size()) {
+            steps[done++](asked);
+            return;
+        }
+        QTest::qFail(qPrintable("not expected: " + asked->windowTitle()), __FILE__, __LINE__);
+        asked->close();
+    };
+    look();
+    action();
+    QCOMPARE(done, steps.size());
+}
+
 void ThemeEditorFixture::choosesFiles(const QStringList &imports, const QString &exported) const
 {
     m_preferences->importExport().setFileDialogs({[imports](QWidget *, const QString &) { return imports; }, {}});
     if (window() != nullptr)
-        window()->setFileDialogs({[exported](QWidget *, const QString &) { return exported; }});
+        window()->setFileDialogs({[](QWidget *) { return std::optional(ThemeTarget::ChronoText); }, [exported](QWidget *, const QString &, ThemeTarget) { return exported; }});
 }
 
 QString ThemeEditorFixture::imports(const QList<chrono::FilePart> &parts, const QStringList &answers, QAbstractButton *button) const

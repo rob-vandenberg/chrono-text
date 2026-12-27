@@ -19,8 +19,9 @@
 
 #include "chrono/sections_window/c_sections_window.h"
 #include "theme_editor/edited_theme.h"
-
+#include "theme_editor/theme_target_dialog.h"
 #include <functional>
+#include <optional>
 #include <utility>
 #include <vector>
 
@@ -29,9 +30,10 @@ class QPushButton;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// theme_editor_window.h 2.0.187
+// theme_editor_window.h 2.0.196
 
 // --- Version history ----------------------------------------------------
+// v2.0.196: The Theme Editor asks first for which program a theme is exported
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.186: VS Code themes can be imported and exported; a theme whose name exists is overwritten or renamed
 // v1.2.159: ThemeEditorWindow, before this c_theme_editor.h
@@ -50,18 +52,10 @@ namespace chrono_text {
 
 class ThemePage;
 
-// Where a theme goes, and in which format; an empty path: cancelled.
-struct ThemeExport {
-    enum class Kind { Own, ForOthers, VsCode };
-    ThemeExport(const QString &file = {}) : path(file), kind(file.endsWith(QLatin1String(".xml"), Qt::CaseInsensitive) ? Kind::ForOthers : Kind::Own) {}
-    ThemeExport(const QString &file, Kind format) : path(file), kind(format) {}
-    QString path;
-    Kind kind;
-};
-
-// The window that asks for a file. The tests put their own in its place.
+// The windows that ask for which program a theme is exported, and for its file. The tests put their own in their place.
 struct ThemeFileDialogs {
-    std::function<ThemeExport(QWidget *parent, const QString &proposed)> chooseExport;
+    std::function<std::optional<ThemeTarget>(QWidget *parent)> chooseTarget;  // none: cancelled
+    std::function<QString(QWidget *parent, const QString &proposed, ThemeTarget target)> chooseExport;  // empty: cancelled
 };
 
 // Settings › Theme Editor...: makes and changes themes. The languages stand in the sidebar, "All languages" first; the theme to

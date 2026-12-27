@@ -275,19 +275,19 @@ msgctxt "Documents|"
 msgid "%1 (previous)"
 msgstr "%1 (edellinen)"
 
-#: ../src/import_export/added_shortcuts.cpp:173
-#: ../src/import_export/added_shortcuts.cpp:290
+#: ../src/import_export/added_shortcuts.cpp:175
+#: ../src/import_export/added_shortcuts.cpp:292
 msgctxt "Import|"
 msgid "its key isn't known to Chrono Text"
 msgstr "Chrono Text ei tunne sen näppäintä"
 
-#: ../src/import_export/merged_keys.cpp:93
+#: ../src/import_export/merged_keys.cpp:94
 #, qt-format
 msgctxt "Import|"
 msgid "%1 is reserved"
 msgstr "%1 on varattu"
 
-#: ../src/import_export/merged_keys.cpp:100
+#: ../src/import_export/merged_keys.cpp:101
 #, qt-format
 msgctxt "Import|"
 msgid "%1 is already used by %2"
@@ -320,30 +320,30 @@ msgctxt "Import|"
 msgid "and %1 more"
 msgstr "ja %1 muuta"
 
-#: ../src/import_export/added_shortcuts.cpp:276
+#: ../src/import_export/added_shortcuts.cpp:278
 msgctxt "Import|"
 msgid "Macro"
 msgstr "Makro"
 
-#: ../src/import_export/added_shortcuts.cpp:278
+#: ../src/import_export/added_shortcuts.cpp:280
 msgctxt "Import|"
 msgid "it has no step that Chrono Text can do"
 msgstr "siinä ei ole yhtään vaihetta, jonka Chrono Text osaa tehdä"
 
-#: ../src/import_export/added_shortcuts.cpp:296
-#: ../src/import_export/keybindings_file.cpp:163
+#: ../src/import_export/added_shortcuts.cpp:298
+#: ../src/import_export/keybindings_file.cpp:166
 #, qt-format
 msgctxt "Import|"
 msgid "Commands that Chrono Text doesn't have: %1."
 msgstr "Komennot, joita Chrono Textissä ei ole: %1."
 
-#: ../src/import_export/added_shortcuts.cpp:297
+#: ../src/import_export/added_shortcuts.cpp:299
 #, qt-format
 msgctxt "Import|"
 msgid "Commands of plugins: %1."
 msgstr "Lisäosien komennot: %1."
 
-#: ../src/import_export/added_shortcuts.cpp:298
+#: ../src/import_export/added_shortcuts.cpp:300
 #, qt-format
 msgctxt "Import|"
 msgid "Own commands: %1."
@@ -354,59 +354,59 @@ msgctxt "Import|"
 msgid "Also not taken over:"
 msgstr "Tuomatta jäivät myös:"
 
-#: ../src/import_export/chrono_text_parts.cpp:193
+#: ../src/import_export/chrono_text_parts.cpp:260
 msgctxt "Import|"
 msgid "Import"
 msgstr "Tuo"
 
-#: ../src/import_export/chrono_text_parts.cpp:113
+#: ../src/import_export/chrono_text_parts.cpp:127
 #, qt-format
 msgctxt "Import|"
 msgid "Not exported, because their theme files are damaged: %1."
 msgstr "Viemättä jäivät, koska teematiedostot ovat vioittuneet: %1."
 
-#: ../src/import_export/chrono_text_parts.cpp:254
+#: ../src/import_export/chrono_text_parts.cpp:365
 #, qt-format
 msgctxt "Import|"
 msgid "Theme \"%1\": the file %2 can't be written"
 msgstr "Teema \"%1\": tiedostoa %2 ei voi kirjoittaa"
 
-#: ../src/import_export/keybindings_file.cpp:130
+#: ../src/import_export/keybindings_file.cpp:133
 #, qt-format
 msgctxt "Import|"
 msgid "%1 works only under a condition in that program"
 msgstr "%1 toimii siinä ohjelmassa vain tietyllä ehdolla"
 
-#: ../src/import_export/keybindings_file.cpp:132
+#: ../src/import_export/keybindings_file.cpp:135
 #, qt-format
 msgctxt "Import|"
 msgid "%1 gives the command arguments"
 msgstr "%1 antaa komennolle argumentteja"
 
-#: ../src/import_export/keybindings_file.cpp:141
+#: ../src/import_export/keybindings_file.cpp:144
 #, qt-format
 msgctxt "Import|"
 msgid "%1 has more than two keys"
 msgstr "%1 sisältää yli kaksi näppäintä"
 
-#: ../src/import_export/keybindings_file.cpp:143
+#: ../src/import_export/keybindings_file.cpp:146
 #, qt-format
 msgctxt "Import|"
 msgid "the key %1 isn't known to Chrono Text"
 msgstr "Chrono Text ei tunne näppäintä %1"
 
-#: ../src/import_export/keybindings_file.cpp:165
+#: ../src/import_export/keybindings_file.cpp:168
 #, qt-format
 msgctxt "Import|"
 msgid "Lines that aren't a shortcut: %1."
 msgstr "Rivit, jotka eivät ole pikanäppäimiä: %1."
 
-#: ../src/import_export/keybindings_file.cpp:216
+#: ../src/import_export/keybindings_file.cpp:230
 msgctxt "Import|"
 msgid "Import Keyboard Shortcuts"
 msgstr "Tuo pikanäppäimet"
 
-#: ../src/import_export/keybindings_file.cpp:217
+#: ../src/import_export/keybindings_file.cpp:231
 msgctxt "Import|"
 msgid ""
 "This file holds only the shortcuts that were changed. Load the default "
@@ -415,44 +415,44 @@ msgstr ""
 "Tässä tiedostossa ovat vain muutetut pikanäppäimet. Ladataanko ensin sen "
 "ohjelman oletuspikanäppäimet?"
 
-#: ../src/import_export/added_macros.cpp:95
+#: ../src/import_export/added_macros.cpp:96
 #, qt-format
 msgctxt "Import|"
 msgid "menu command %1"
 msgstr "valikkokomento %1"
 
-#: ../src/import_export/added_macros.cpp:141
+#: ../src/import_export/added_macros.cpp:143
 msgctxt "Import|"
 msgid "go to a line"
 msgstr "siirtyminen riville"
 
-#: ../src/import_export/added_macros.cpp:142
+#: ../src/import_export/added_macros.cpp:144
 msgctxt "Import|"
 msgid "insert text at another place"
 msgstr "tekstin lisääminen toiseen kohtaan"
 
-#: ../src/import_export/added_macros.cpp:143
+#: ../src/import_export/added_macros.cpp:145
 msgctxt "Import|"
 msgid "add text at the end of the file"
 msgstr "tekstin lisääminen tiedoston loppuun"
 
-#: ../src/import_export/added_macros.cpp:145
+#: ../src/import_export/added_macros.cpp:147
 #, qt-format
 msgctxt "Import|"
 msgid "text command %1"
 msgstr "tekstikomento %1"
 
-#: ../src/import_export/added_macros.cpp:256
+#: ../src/import_export/added_macros.cpp:258
 msgctxt "Import|"
 msgid "Find in Projects"
 msgstr "Etsi projekteista"
 
-#: ../src/import_export/added_macros.cpp:256
+#: ../src/import_export/added_macros.cpp:258
 msgctxt "Import|"
 msgid "Replace in Projects"
 msgstr "Korvaa projekteissa"
 
-#: ../src/import_export/added_macros.cpp:258
+#: ../src/import_export/added_macros.cpp:260
 #, qt-format
 msgctxt "Import|"
 msgid "search command %1"
@@ -470,23 +470,23 @@ msgid ""
 "Can't insert this text: the encoding %1 doesn't have the character \"%2\"."
 msgstr "Tätä tekstiä ei voi lisätä: koodauksessa %1 ei ole merkkiä \"%2\"."
 
-#: ../src/main_window.cpp:373
+#: ../src/main_window.cpp:374
 msgctxt "MainWindow|"
 msgid "Start or Stop Recording"
 msgstr "Aloita tai lopeta nauhoitus"
 
-#: ../src/main_window.cpp:1035
+#: ../src/main_window.cpp:1037
 #, qt-format
 msgctxt "MainWindow|"
 msgid "Line %1 has no number. Nothing was sorted."
 msgstr "Rivillä %1 ei ole lukua. Mitään ei lajiteltu."
 
-#: ../src/main_window.cpp:1048
+#: ../src/main_window.cpp:1050
 msgctxt "MainWindow|"
 msgid "Clear Change History"
 msgstr "Tyhjennä muutoshistoria"
 
-#: ../src/main_window.cpp:1049
+#: ../src/main_window.cpp:1051
 msgctxt "MainWindow|"
 msgid ""
 "The marks of changed lines go, and Undo can't go back any more. The text "
@@ -495,13 +495,13 @@ msgstr ""
 "Muutettujen rivien merkit katoavat, eikä Kumoa voi enää palata taaksepäin. "
 "Teksti pysyy ennallaan."
 
-#: ../src/main_window.cpp:1088
+#: ../src/main_window.cpp:1090
 #, qt-format
 msgctxt "MainWindow|"
 msgid "%1 was pressed. Waiting for the second key..."
 msgstr "%1 painettiin. Odotetaan toista näppäintä..."
 
-#: ../src/main_window.cpp:1093
+#: ../src/main_window.cpp:1095
 #, qt-format
 msgctxt "MainWindow|"
 msgid "%1 is no shortcut"
@@ -11205,7 +11205,7 @@ msgctxt "chrono_text::EncodingCommands|"
 msgid "Cannot open file \"%1\"."
 msgstr "Tiedostoa \"%1\" ei voi avata."
 
-#: ../src/import_export/chrono_text_parts.cpp:193
+#: ../src/import_export/chrono_text_parts.cpp:260
 #: ../src/theme_editor/existing_theme_dialog.cpp:62
 msgctxt "chrono_text::ExistingThemeDialog|"
 msgid "Import Theme"
@@ -12459,83 +12459,83 @@ msgctxt "chrono_text::KeyRows|"
 msgid "no key"
 msgstr "ei näppäintä"
 
-#: ../src/keyboard_commands.cpp:172
+#: ../src/keyboard_commands.cpp:174
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Search settings"
 msgstr "Hae asetuksista"
 
-#: ../src/keyboard_commands.cpp:173
+#: ../src/keyboard_commands.cpp:175
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Previous section"
 msgstr "Edellinen osio"
 
-#: ../src/keyboard_commands.cpp:174
+#: ../src/keyboard_commands.cpp:176
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Next section"
 msgstr "Seuraava osio"
 
-#: ../src/keyboard_commands.cpp:277 ../src/keyboard_commands.cpp:303
+#: ../src/keyboard_commands.cpp:279 ../src/keyboard_commands.cpp:305
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings"
 msgstr "Asetukset"
 
-#: ../src/keyboard_commands.cpp:277
+#: ../src/keyboard_commands.cpp:279
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings windows"
 msgstr "Asetusikkunat"
 
-#: ../src/import_export/shortcuts_file.cpp:245
-#: ../src/keyboard_commands.cpp:282 ../src/keyboard_commands.cpp:399
+#: ../src/import_export/shortcuts_file.cpp:246
+#: ../src/keyboard_commands.cpp:284 ../src/keyboard_commands.cpp:401
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom"
 msgstr "Mukautettu"
 
-#: ../src/import_export/merged_macros.cpp:66 ../src/keyboard_commands.cpp:287
+#: ../src/import_export/merged_macros.cpp:66 ../src/keyboard_commands.cpp:289
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Macro"
 msgstr "Makro"
 
-#: ../src/keyboard_commands.cpp:292 ../src/keyboard_commands.cpp:305
+#: ../src/keyboard_commands.cpp:294 ../src/keyboard_commands.cpp:307
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Other"
 msgstr "Muu"
 
-#: ../src/keyboard_commands.cpp:292
+#: ../src/keyboard_commands.cpp:294
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "User-interface scaling"
 msgstr "Käyttöliittymän skaalaus"
 
-#: ../src/keyboard_commands.cpp:293
+#: ../src/keyboard_commands.cpp:295
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Text area"
 msgstr "Tekstialue"
 
-#: ../src/keyboard_commands.cpp:303
+#: ../src/keyboard_commands.cpp:305
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings menu"
 msgstr "Asetukset-valikko"
 
-#: ../src/keyboard_commands.cpp:399
+#: ../src/keyboard_commands.cpp:401
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Add Shortcut"
 msgstr "Lisää pikanäppäin"
 
-#: ../src/keyboard_commands.cpp:399
+#: ../src/keyboard_commands.cpp:401
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom text"
 msgstr "Mukautettu teksti"
 
-#: ../src/keyboard_commands.cpp:399
+#: ../src/keyboard_commands.cpp:401
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Change this text"
 msgstr "Muuta tätä tekstiä"
 
-#: ../src/keyboard_commands.cpp:399
+#: ../src/keyboard_commands.cpp:401
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Delete this text"
 msgstr "Poista tämä teksti"
 
-#: ../src/keyboard_commands.cpp:475
+#: ../src/keyboard_commands.cpp:477
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Keyboard Shortcuts"
 msgstr "Pikanäppäimet"
@@ -12644,12 +12644,12 @@ msgctxt "chrono_text::ParameterBox|"
 msgid "%1 of %2"
 msgstr "%1 / %2"
 
-#: ../src/preferences.cpp:216
+#: ../src/preferences.cpp:221
 msgctxt "chrono_text::Preferences|"
 msgid "Imported settings"
 msgstr "Tuodut asetukset"
 
-#: ../src/preferences.cpp:216
+#: ../src/preferences.cpp:221
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "You imported settings that are not saved yet. Save them before the Theme "
@@ -12658,12 +12658,12 @@ msgstr ""
 "Olet tuonut asetuksia, joita ei ole vielä tallennettu. Tallennetaanko ne "
 "ennen Teemaeditorin avaamista?"
 
-#: ../src/preferences.cpp:215
+#: ../src/preferences.cpp:220
 msgctxt "chrono_text::Preferences|"
 msgid "Save"
 msgstr "Tallenna"
 
-#: ../src/preferences.cpp:515
+#: ../src/preferences.cpp:520
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "Every setting will be deleted, your keyboard shortcuts, custom texts, "
@@ -13249,34 +13249,28 @@ msgctxt "chrono_text::ThemeChoicePage|"
 msgid "Theme in high-contrast dark"
 msgstr "Suurikontrastisen tumman tilan teema"
 
-#: ../src/theme_editor/theme_editor_window.cpp:100
+#: ../src/theme_editor/theme_editor_window.cpp:107
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Chrono Text theme (*.json)"
 msgstr "Chrono Text -teema (*.json)"
 
-#: ../src/theme_editor/theme_editor_window.cpp:101
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid "Theme for other programs (*.xml)"
-msgstr "Teema muille ohjelmille (*.xml)"
-
-#: ../src/theme_editor/theme_editor_window.cpp:103
+#: ../src/theme_editor/theme_editor_window.cpp:106
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "VS Code theme (*.json)"
 msgstr "VS Code -teema (*.json)"
 
-#: ../src/theme_editor/theme_editor_window.cpp:102
-#: ../src/theme_editor/theme_editor_window.cpp:410
+#: ../src/theme_editor/theme_editor_window.cpp:399
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Export Theme"
 msgstr "Vie teema"
 
-#: ../src/theme_editor/theme_editor_window.cpp:298
+#: ../src/theme_editor/theme_editor_window.cpp:281
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Theme Editor"
 msgstr "Teemaeditori"
 
-#: ../src/theme_editor/theme_editor_window.cpp:298
-#: ../src/theme_editor/theme_editor_window.cpp:351
+#: ../src/theme_editor/theme_editor_window.cpp:281
+#: ../src/theme_editor/theme_editor_window.cpp:334
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -13288,18 +13282,18 @@ msgstr ""
 "\n"
 "%1"
 
-#: ../src/theme_editor/theme_editor_window.cpp:320
-#: ../src/theme_editor/theme_editor_window.cpp:329
+#: ../src/theme_editor/theme_editor_window.cpp:303
+#: ../src/theme_editor/theme_editor_window.cpp:312
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Rename Theme"
 msgstr "Nimeä teema uudelleen"
 
-#: ../src/theme_editor/theme_editor_window.cpp:320
+#: ../src/theme_editor/theme_editor_window.cpp:303
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Rename"
 msgstr "Nimeä uudelleen"
 
-#: ../src/theme_editor/theme_editor_window.cpp:329
+#: ../src/theme_editor/theme_editor_window.cpp:312
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -13311,20 +13305,20 @@ msgstr ""
 "\n"
 "%1"
 
-#: ../src/theme_editor/theme_editor_window.cpp:338
-#: ../src/theme_editor/theme_editor_window.cpp:349
-#: ../src/theme_editor/theme_editor_window.cpp:351
+#: ../src/theme_editor/theme_editor_window.cpp:321
+#: ../src/theme_editor/theme_editor_window.cpp:332
+#: ../src/theme_editor/theme_editor_window.cpp:334
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "New Theme"
 msgstr "Uusi teema"
 
-#: ../src/theme_editor/theme_editor_window.cpp:338
+#: ../src/theme_editor/theme_editor_window.cpp:321
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Create"
 msgstr "Luo"
 
-#: ../src/theme_editor/theme_editor_window.cpp:349
-#: ../src/theme_editor/theme_editor_window.cpp:410
+#: ../src/theme_editor/theme_editor_window.cpp:332
+#: ../src/theme_editor/theme_editor_window.cpp:399
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -13336,36 +13330,36 @@ msgstr ""
 "\n"
 "%1"
 
-#: ../src/theme_editor/theme_editor_window.cpp:368
+#: ../src/theme_editor/theme_editor_window.cpp:351
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete the theme \"%1\"? This can't be undone."
 msgstr "Poistetaanko teema \"%1\"? Tätä ei voi kumota."
 
-#: ../src/theme_editor/theme_editor_window.cpp:370
+#: ../src/theme_editor/theme_editor_window.cpp:353
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "It is the theme in light mode. That becomes \"%1\" again."
 msgstr "Se on vaalean tilan teema. Tilan teemaksi palautuu \"%1\"."
 
-#: ../src/theme_editor/theme_editor_window.cpp:372
+#: ../src/theme_editor/theme_editor_window.cpp:355
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "It is the theme in dark mode. That becomes \"%1\" again."
 msgstr "Se on tumman tilan teema. Tilan teemaksi palautuu \"%1\"."
 
-#: ../src/theme_editor/theme_editor_window.cpp:377
+#: ../src/theme_editor/theme_editor_window.cpp:360
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete Theme"
 msgstr "Poista teema"
 
-#: ../src/theme_editor/theme_editor_window.cpp:378
-#: ../src/theme_editor/theme_editor_window.cpp:382
+#: ../src/theme_editor/theme_editor_window.cpp:361
+#: ../src/theme_editor/theme_editor_window.cpp:365
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete theme"
 msgstr "Poista teema"
 
-#: ../src/theme_editor/theme_editor_window.cpp:382
+#: ../src/theme_editor/theme_editor_window.cpp:365
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -13377,51 +13371,62 @@ msgstr ""
 "\n"
 "%1"
 
-#: ../src/theme_editor/theme_editor_window.cpp:374
+#: ../src/theme_editor/theme_editor_window.cpp:357
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "It is the theme in high-contrast light. That becomes \"%1\" again."
 msgstr "Se on suurikontrastisen vaalean tilan teema. Tilan teemaksi palautuu \"%1\"."
 
-#: ../src/theme_editor/theme_editor_window.cpp:376
+#: ../src/theme_editor/theme_editor_window.cpp:104
+msgctxt "chrono_text::ThemeEditorWindow|"
+msgid "Export to..."
+msgstr "Vie kohteeseen..."
+
+#: ../src/theme_editor/theme_editor_window.cpp:105
+#, qt-format
+msgctxt "chrono_text::ThemeEditorWindow|"
+msgid "%1 theme (*.xml)"
+msgstr "%1 -teema (*.xml)"
+
+#: ../src/theme_editor/theme_editor_window.cpp:359
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "It is the theme in high-contrast dark. That becomes \"%1\" again."
 msgstr "Se on suurikontrastisen tumman tilan teema. Tilan teemaksi palautuu \"%1\"."
 
-#: ../src/theme_editor/theme_editor_window.cpp:417
+#: ../src/theme_editor/theme_editor_window.cpp:406
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Discard"
 msgstr "Hylkää"
 
-#: ../src/theme_editor/theme_editor_window.cpp:418
+#: ../src/theme_editor/theme_editor_window.cpp:407
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Save"
 msgstr "Tallenna"
 
-#: ../src/theme_editor/theme_editor_window.cpp:420
+#: ../src/theme_editor/theme_editor_window.cpp:409
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Unsaved changes"
 msgstr "Tallentamattomat muutokset"
 
-#: ../src/theme_editor/theme_editor_window.cpp:420
+#: ../src/theme_editor/theme_editor_window.cpp:409
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Save the changes you made to the theme \"%1\"?"
 msgstr "Tallennetaanko muutokset, jotka teit teemaan \"%1\"?"
 
-#: ../src/theme_editor/theme_editor_window.cpp:432
-#: ../src/theme_editor/theme_editor_window.cpp:484
+#: ../src/theme_editor/theme_editor_window.cpp:421
+#: ../src/theme_editor/theme_editor_window.cpp:473
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Restore Defaults"
 msgstr "Palauta oletukset"
 
-#: ../src/theme_editor/theme_editor_window.cpp:433
+#: ../src/theme_editor/theme_editor_window.cpp:422
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Restore defaults"
 msgstr "Palauta oletukset"
 
-#: ../src/theme_editor/theme_editor_window.cpp:434
+#: ../src/theme_editor/theme_editor_window.cpp:423
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -13431,68 +13436,68 @@ msgstr ""
 "Palautetaanko teema \"%1\"? Kaikki siihen tekemäsi muutokset katoavat: "
 "värit, fontit, omat avainsanat ja tiedostopäätteet."
 
-#: ../src/theme_editor/theme_editor_window.cpp:482
+#: ../src/theme_editor/theme_editor_window.cpp:471
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Chrono Text - Theme Editor"
 msgstr "Chrono Text - Teemaeditori"
 
-#: ../src/theme_editor/theme_editor_window.cpp:483
+#: ../src/theme_editor/theme_editor_window.cpp:472
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Theme:"
 msgstr "Teema:"
 
-#: ../src/theme_editor/theme_editor_window.cpp:485
+#: ../src/theme_editor/theme_editor_window.cpp:474
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Import..."
 msgstr "Tuo..."
 
-#: ../src/theme_editor/theme_editor_window.cpp:486
+#: ../src/theme_editor/theme_editor_window.cpp:475
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Export..."
 msgstr "Vie..."
 
-#: ../src/theme_editor/theme_editor_window.cpp:487
+#: ../src/theme_editor/theme_editor_window.cpp:476
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "To use this theme, choose it in Preferences > Text area > Theme."
 msgstr "Ota tämä teema käyttöön kohdassa Asetukset > Tekstialue > Teema."
 
-#: ../src/theme_editor/theme_editor_window.cpp:488
+#: ../src/theme_editor/theme_editor_window.cpp:477
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "All languages"
 msgstr "Kaikki kielet"
 
-#: ../src/theme_editor/theme_editor_window.cpp:501
+#: ../src/theme_editor/theme_editor_window.cpp:490
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "%1 (in use now)"
 msgstr "%1 (nyt käytössä)"
 
-#: ../src/theme_editor/theme_editor_window.cpp:523
+#: ../src/theme_editor/theme_editor_window.cpp:512
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "New theme"
 msgstr "Uusi teema"
 
-#: ../src/theme_editor/theme_editor_window.cpp:523
+#: ../src/theme_editor/theme_editor_window.cpp:512
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "A damaged theme can't be copied"
 msgstr "Vioittunutta teemaa ei voi kopioida"
 
-#: ../src/theme_editor/theme_editor_window.cpp:524
+#: ../src/theme_editor/theme_editor_window.cpp:513
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Rename the theme"
 msgstr "Nimeä teema uudelleen"
 
-#: ../src/theme_editor/theme_editor_window.cpp:524
+#: ../src/theme_editor/theme_editor_window.cpp:513
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "This theme came with Chrono Text and can't be renamed"
 msgstr "Tämä teema kuuluu Chrono Textiin, eikä sitä voi nimetä uudelleen"
 
-#: ../src/theme_editor/theme_editor_window.cpp:525
+#: ../src/theme_editor/theme_editor_window.cpp:514
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete the theme"
 msgstr "Poista teema"
 
-#: ../src/theme_editor/theme_editor_window.cpp:525
+#: ../src/theme_editor/theme_editor_window.cpp:514
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "This theme came with Chrono Text and can't be deleted"
 msgstr "Tämä teema kuuluu Chrono Textiin, eikä sitä voi poistaa"
@@ -13570,6 +13575,21 @@ msgstr "Tämänniminen teema on jo olemassa."
 msgctxt "chrono_text::ThemeSample|"
 msgid "This belongs to %1"
 msgstr "Tämä kuuluu kohteeseen %1"
+
+#: ../src/theme_editor/theme_target_dialog.cpp:44
+msgctxt "chrono_text::ThemeTargetDialog|"
+msgid "Export Theme"
+msgstr "Vie teema"
+
+#: ../src/theme_editor/theme_target_dialog.cpp:47
+msgctxt "chrono_text::ThemeTargetDialog|"
+msgid "Export this theme for:"
+msgstr "Vie tämä teema ohjelmalle:"
+
+#: ../src/theme_editor/theme_target_dialog.cpp:55
+msgctxt "chrono_text::ThemeTargetDialog|"
+msgid "Export..."
+msgstr "Vie..."
 
 #: ../src/toolbar/toolbar.cpp:130
 msgctxt "chrono_text::Toolbar|"

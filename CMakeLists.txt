@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 2.0.195 LANGUAGES CXX)
+project(chrono-text VERSION 2.0.196 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 2.0.195
+# CMakeLists.txt 2.0.196
 
 # --- Version history ----------------------------------------------------
+# v2.0.196: The Theme Editor asks for which program a theme is exported: theme_target_dialog; library 7.1.111
 # v2.0.195: The files with shortcuts of the two other programs have the formats of those programs
 # v2.0.194: Ctrl+Shift+R starts and stops recording, the Import window names the program; library 7.1.110
 # v2.0.193: Three files with shortcuts for Import... in Keyboard Shortcuts, test_shortcut_sets; library 7.1.109
@@ -241,8 +242,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.110.tar.gz
-    URL_HASH SHA256=bf0df8b577fb6fe30522809107da922e6fd53e386d19dd2581bf42a4a115997c)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.111.tar.gz
+    URL_HASH SHA256=7454b5fe32f7329d22cae5b18cffca450db5914610a1566c12d078d4dc680872)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()
@@ -375,6 +376,7 @@ add_library(chrono_text_core STATIC
     src/theme_editor/style_names.cpp
     src/theme_editor/existing_theme_dialog.cpp
     src/theme_editor/theme_name_dialog.cpp
+    src/theme_editor/theme_target_dialog.cpp
     src/theme_editor/theme_page.cpp
     src/theme_editor/theme_sample.cpp
     src/theme_editor/sample_marks.cpp

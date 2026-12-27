@@ -72,11 +72,12 @@
 
 #include <functional>
 #include <memory>
-
+#include <vector>
 // --- Version ------------------------------------------------------------
-// theme_editor_fixture.h 2.0.187
+// theme_editor_fixture.h 2.0.196
 
 // --- Version history ----------------------------------------------------
+// v2.0.196: The Theme Editor asks first for which program a theme is exported
 // v2.0.187: One import and one export for every Chrono program
 // v1.2.172: Also runs on Windows
 // v1.2.160: Files with clear names and places
@@ -106,6 +107,8 @@ protected:
     ScintillaEditBase *area() const { return m_window->documentTabs()->current()->textArea(); }
     int styled(int message, int style) const { return static_cast<int>(area()->send(message, static_cast<Scintilla::uptr_t>(style))); }
     void open();
+    // Runs `action` while each step answers the window that comes next; no other window may come.
+    static void during(const std::vector<std::function<void(QWidget *asked)>> &steps, const std::function<void()> &action);
     // Chooses a part in the list, by its plain name.
     void choose(const QString &part) const;
     void press(const QPoint &place) const;

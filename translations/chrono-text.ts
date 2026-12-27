@@ -245,13 +245,13 @@ Open it?</source>
 <context>
     <name>Import</name>
     <message>
-        <location filename="../src/import_export/added_shortcuts.cpp" line="+173"/>
+        <location filename="../src/import_export/added_shortcuts.cpp" line="+175"/>
         <location line="+117"/>
         <source>its key isn&apos;t known to Chrono Text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/merged_keys.cpp" line="+93"/>
+        <location filename="../src/import_export/merged_keys.cpp" line="+94"/>
         <source>%1 is reserved</source>
         <translation type="unfinished"></translation>
     </message>
@@ -297,7 +297,7 @@ Open it?</source>
     </message>
     <message>
         <location line="+18"/>
-        <location filename="../src/import_export/keybindings_file.cpp" line="+163"/>
+        <location filename="../src/import_export/keybindings_file.cpp" line="+166"/>
         <source>Commands that Chrono Text doesn&apos;t have: %1.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -317,17 +317,17 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/chrono_text_parts.cpp" line="+193"/>
+        <location filename="../src/import_export/chrono_text_parts.cpp" line="+260"/>
         <source>Import</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-80"/>
+        <location line="-133"/>
         <source>Not exported, because their theme files are damaged: %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+141"/>
+        <location line="+238"/>
         <source>Theme &quot;%1&quot;: the file %2 can&apos;t be written</source>
         <translation type="unfinished"></translation>
     </message>
@@ -357,7 +357,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+62"/>
         <source>Import Keyboard Shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
@@ -367,12 +367,12 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/added_macros.cpp" line="+95"/>
+        <location filename="../src/import_export/added_macros.cpp" line="+96"/>
         <source>menu command %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="+47"/>
         <source>go to a line</source>
         <translation type="unfinished"></translation>
     </message>
@@ -426,12 +426,12 @@ Open it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+373"/>
+        <location filename="../src/main_window.cpp" line="+374"/>
         <source>Start or Stop Recording</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+662"/>
+        <location line="+663"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11269,7 +11269,7 @@ Continue?</source>
 <context>
     <name>chrono_text::ExistingThemeDialog</name>
     <message>
-        <location filename="../src/import_export/chrono_text_parts.cpp" line="-61"/>
+        <location filename="../src/import_export/chrono_text_parts.cpp" line="-105"/>
         <location filename="../src/theme_editor/existing_theme_dialog.cpp" line="+62"/>
         <source>Import Theme</source>
         <translation type="unfinished"></translation>
@@ -12410,7 +12410,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::KeyboardCommands</name>
     <message>
-        <location filename="../src/keyboard_commands.cpp" line="+172"/>
+        <location filename="../src/keyboard_commands.cpp" line="+174"/>
         <source>Search settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12436,7 +12436,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/shortcuts_file.cpp" line="+245"/>
+        <location filename="../src/import_export/shortcuts_file.cpp" line="+246"/>
         <location filename="../src/keyboard_commands.cpp" line="+5"/>
         <location line="+117"/>
         <source>Custom</source>
@@ -12609,7 +12609,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+216"/>
+        <location filename="../src/preferences.cpp" line="+221"/>
         <source>Imported settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13219,28 +13219,22 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::ThemeEditorWindow</name>
     <message>
-        <location filename="../src/theme_editor/theme_editor_window.cpp" line="+100"/>
+        <location filename="../src/theme_editor/theme_editor_window.cpp" line="+107"/>
         <source>Chrono Text theme (*.json)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Theme for other programs (*.xml)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+2"/>
+        <location line="-1"/>
         <source>VS Code theme (*.json)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1"/>
-        <location line="+308"/>
+        <location line="+293"/>
         <source>Export Theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-112"/>
+        <location line="-118"/>
         <source>Theme Editor</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13284,14 +13278,14 @@ The settings of now would replace those in the folder.</source>
     </message>
     <message>
         <location line="+11"/>
-        <location line="+61"/>
+        <location line="+67"/>
         <source>The theme file can&apos;t be written.
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-42"/>
+        <location line="-48"/>
         <source>Delete the theme &quot;%1&quot;? This can&apos;t be undone.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13329,12 +13323,22 @@ The settings of now would replace those in the folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-253"/>
+        <source>Export to...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 theme (*.xml)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+254"/>
         <source>It is the theme in high-contrast dark. That becomes &quot;%1&quot; again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+47"/>
         <source>Discard</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13510,6 +13514,24 @@ The settings of now would replace those in the folder.</source>
     <message>
         <location filename="../src/theme_editor/theme_sample.cpp" line="+667"/>
         <source>This belongs to %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::ThemeTargetDialog</name>
+    <message>
+        <location filename="../src/theme_editor/theme_target_dialog.cpp" line="+44"/>
+        <source>Export Theme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Export this theme for:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Export...</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

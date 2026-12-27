@@ -18,10 +18,12 @@
 #include "files_on_disk/shown_path.h"
 #include "settings/settings_folder.h"
 #include "chrono/dialog/c_window_blocker.h"
+#include "chrono/import_export/c_import_export.h"
 #include "theme_editor_fixture.h"
 
+#include "import_export/reference_program.h"
 #include "theme_editor/existing_theme_dialog.h"
-
+#include "theme_editor/theme_target_dialog.h"
 #include "documents/text_font.h"
 #include "printing/print_settings.h"
 
@@ -35,9 +37,10 @@
 #include <QScrollBar>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor_parts.cpp 2.0.187
+// test_theme_editor_parts.cpp 2.0.196
 
 // --- Version history ----------------------------------------------------
+// v2.0.196: The Theme Editor asks first for which program a theme is exported
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Every part of the text area can differ per language
 // v1.3.177: The two default themes name Cascadia Mono
@@ -118,7 +121,9 @@ private slots:
     void everyPartCanBeOfOneLanguage();
     void aThemeCanGiveSelectedTextItsColor();
     void theFontOfMsDosStyleComesFromTheProgramsTheme();
-    void theFileNameGoesAlongWithTheKind();
+    void eachProgramGetsItsFile_data();
+    void eachProgramGetsItsFile();
+    void cancelInTheExportWritesNothing();
     void deletingATheme();
     void deletingADamagedTheme();
 };
@@ -1299,36 +1304,90 @@ void TestThemeEditorParts::theFontOfMsDosStyleComesFromTheProgramsTheme()
     QCOMPARE(QString::fromUtf8(font), availableFont("Lucida Console"));
 }
 
-void TestThemeEditorParts::theFileNameGoesAlongWithTheKind()
+void TestThemeEditorParts::eachProgramGetsItsFile_data()
+{
+    QTest::addColumn<int>("place");
+    QTest::addColumn<QString>("kind");
+    QTest::addColumn<QString>("name");
+    QTest::addColumn<QString>("start");
+    QTest::addColumn<QString>("sentence");
+    const QString other = reference_program::name;
+    QTest::newRow("Chrono Text") << 0 << "Chrono Text theme (*.json)" << "Chrono Light.json" << "{" << "This file was made by Chrono Text. ";
+    QTest::newRow("the reference program") << 1 << other + " theme (*.xml)" << "Chrono Light.xml" << "<?xml" << QString("This is a theme for %1. ").arg(other);
+    QTest::newRow("VS Code") << 2 << "VS Code theme (*.json)" << "Chrono Light.json" << "{" << "This is a theme for VS Code. ";
+}
+
+// With the keyboard alone in the first window; the import recognizes what comes out.
+void TestThemeEditorParts::eachProgramGetsItsFile()
+{
+    QFETCH(const int, place);
+    QFETCH(const QString, kind);
+    QFETCH(const QString, name);
+    QFETCH(const QString, start);
+    QFETCH(const QString, sentence);
+    m_settings->setValue("theme-editor/last-used-folder", m_folder->path());
+    QStringList titles;
+    during({[&](QWidget *asked) {
+                titles << asked->windowTitle();
+                auto *dialog = qobject_cast<ThemeTargetDialog *>(asked);
+                QVERIFY(dialog != nullptr);
+                QStringList programs;
+                for (const QRadioButton *each : dialog->findChildren<QRadioButton *>())
+                    programs << each->text();
+                QCOMPARE(programs, QStringList({"Chrono Text", reference_program::name, "VS Code"}));
+                QCOMPARE(dialog->findChild<QLabel *>()->text(), QString("Export this theme for:"));
+                QCOMPARE(dialog->target(), ThemeTarget::ChronoText);
+                dialog->activateWindow();
+                QVERIFY(QTest::qWaitForWindowActive(dialog));
+                for (int step = 0; step < place; ++step)
+                    QTest::keyClick(dialog->focusWidget(), Qt::Key_Down);
+                QCOMPARE(static_cast<int>(dialog->target()), place);
+                QTest::keyClick(dialog->focusWidget(), Qt::Key_Return);
+            },
+            [&](QWidget *asked) {
+                titles << asked->windowTitle();
+                auto *kinds = asked->findChild<QComboBox *>("fileTypeCombo");
+                QCOMPARE(kinds->count(), 1);
+                QCOMPARE(kinds->itemText(0), kind);
+                QCOMPARE(asked->findChild<QLineEdit *>("fileNameEdit")->text(), name);
+                asked->findChild<QDialogButtonBox *>()->button(QDialogButtonBox::Save)->click();
+            }},
+           [this] { window()->exportButton()->click(); });
+    QCOMPARE(titles, QStringList({"Export Theme", "Export to..."}));
+    const QByteArray written = read(m_folder->filePath(name));
+    QVERIFY(written.startsWith(start.toUtf8()));
+    QCOMPARE(written.contains("tokenColors"), place == 2);
+    choosesFiles({m_folder->filePath(name)});
+    QString shown;
+    during({[&shown](QWidget *asked) {
+               for (const QLabel *label : asked->findChildren<QLabel *>())
+                   shown += label->text();
+               asked->close();
+           }},
+           [this] { m_preferences->importExport().importFiles(m_window.get()); });
+    QVERIFY2(shown.startsWith(sentence), qPrintable(shown));
+}
+
+void TestThemeEditorParts::cancelInTheExportWritesNothing()
 {
     m_settings->setValue("theme-editor/last-used-folder", m_folder->path());
-    bool isSeen = false;
-    QTimer::singleShot(0, this, [&isSeen] {
-        auto *dialog = qobject_cast<QFileDialog *>(CWindowBlocker::current());
-        QVERIFY(dialog != nullptr);
-        auto *kinds = dialog->findChild<QComboBox *>("fileTypeCombo");
-        auto *name = dialog->findChild<QLineEdit *>("fileNameEdit");
-        QVERIFY(kinds != nullptr && name != nullptr);
-        QCOMPARE(kinds->count(), 3);
-        QCOMPARE(kinds->itemText(0), QString("Chrono Text theme (*.json)"));
-        QCOMPARE(kinds->itemText(1), QString("Theme for other programs (*.xml)"));
-        QCOMPARE(name->text(), QString("Chrono Light.json"));
-        kinds->setCurrentIndex(1);
-        emit kinds->textActivated(kinds->itemText(1));
-        QCOMPARE(name->text(), QString("Chrono Light.xml"));
-        QCOMPARE(kinds->itemText(2), QString("VS Code theme (*.json)"));
-        kinds->setCurrentIndex(2);
-        emit kinds->textActivated(kinds->itemText(2));
-        QCOMPARE(name->text(), QString("Chrono Light.json"));
-        kinds->setCurrentIndex(1);
-        emit kinds->textActivated(kinds->itemText(1));
-        QCOMPARE(name->text(), QString("Chrono Light.xml"));
-        dialog->findChild<QDialogButtonBox *>()->button(QDialogButtonBox::Save)->click();
-        isSeen = true;
-    });
-    window()->exportButton()->click();
-    QVERIFY(isSeen);
-    QVERIFY(read(m_folder->filePath("Chrono Light.xml")).contains("<WidgetStyle"));
+    const auto files = [this] { return QDir(m_folder->path()).entryList(QDir::Files); };
+    const QStringList before = files();
+    const auto cancel = [](QWidget *asked) { QTest::keyClick(asked, Qt::Key_Escape); };
+    during({cancel}, [this] { window()->exportButton()->click(); });
+    const auto forOthers = [](QWidget *asked) {
+        auto *dialog = qobject_cast<ThemeTargetDialog *>(asked);
+        dialog->choice(ThemeTarget::ReferenceProgram)->setChecked(true);
+        dialog->exportButton()->click();
+    };
+    during({forOthers, cancel}, [this] { window()->exportButton()->click(); });
+    QCOMPARE(files(), before);
+    // The first choice is there again.
+    during({[](QWidget *asked) {
+               QCOMPARE(qobject_cast<ThemeTargetDialog *>(asked)->target(), ThemeTarget::ChronoText);
+               asked->close();
+           }},
+           [this] { window()->exportButton()->click(); });
 }
 
 void TestThemeEditorParts::exporting()
@@ -1339,7 +1398,7 @@ void TestThemeEditorParts::exporting()
     const QByteArray shipped = read(":/data/editor-themes/chrono-light.json");
     QCOMPARE(withoutVersion(read(file)), withoutVersion(shipped));
     // The other kind has every color, for programs that know no layers.
-    window()->setFileDialogs({[this](QWidget *, const QString &) { return ThemeExport(m_folder->filePath("Out.xml")); }});
+    window()->setFileDialogs({[](QWidget *) { return std::optional(ThemeTarget::ReferenceProgram); }, [this](QWidget *, const QString &, ThemeTarget) { return m_folder->filePath("Out.xml"); }});
     window()->exportButton()->click();
     QCOMPARE(text_themes::parse(read(m_folder->filePath("Out.xml")))->lexer("cpp")->styles[2].foreground, QColor(Qt::blue));
     choosesFiles({}, file);

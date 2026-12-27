@@ -24,6 +24,8 @@
 #include "search/finder.h"
 #include "settings_pages/backup_page.h"
 #include "tabs/tab_commands.h"
+#include "theme_editor/theme_target_dialog.h"
+#include "chrono/dialog/c_window_blocker.h"
 #include "workspace/workspace_panel.h"
 
 #include <QAction>
@@ -46,9 +48,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// test_kept_window_places.cpp 2.0.187
+// test_kept_window_places.cpp 2.0.196
 
 // --- Version history ----------------------------------------------------
+// v2.0.196: The Theme Editor asks first for which program a theme is exported
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.180: Initial release
 
@@ -171,6 +174,8 @@ void TestKeptWindowPlaces::open(const QString &kind)
             m_window->fileCommands()->openPaths({m_settings->fileName()});  // without a file there is nothing to save
         m_window->actionFor(command->second)->trigger();
     } else if (kind == "export-theme") {
+        // First it asks for which program.
+        QTimer::singleShot(0, this, [] { qobject_cast<ThemeTargetDialog *>(CWindowBlocker::current())->exportButton()->click(); });
         window()->exportButton()->click();
     } else if (kind == "import") {
         m_preferences->importExport().importFiles(m_window.get());
