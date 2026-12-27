@@ -59,6 +59,8 @@ class WindowModes;
 class TextHighlights;
 class MarkCommands;
 class TextStyler;
+class UserLanguageCommands;
+class LanguageEditorWindows;
 class Finder;
 class IncrementalSearch;
 class CharacterRangeWindow;
@@ -69,9 +71,10 @@ class SystemTray;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 1.3.175
+// main_window.h 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: User Defined Languages
 // v1.3.175: asksAtLogOut()
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.156: A dialog box for each step of an update
@@ -159,6 +162,9 @@ public:
     // The Column Editor; null until Edit › Column Editor... first opens it.
     chrono_text::ColumnEditor *columnEditor() const;
     chrono_text::TextStyler *textStyler() const;
+    // The languages of the user, and their editor; without settings there is no editor.
+    chrono_text::UserLanguageCommands *userLanguages() const { return m_userLanguages; }
+    chrono_text::LanguageEditorWindows *languageEditor() const { return m_languageEditor; }
     chrono_text::TextEditing *textEditing() const;
     chrono_text::Finder *finder() const;
     chrono_text::DocumentCommands *documentCommands() const { return m_documentCommands; }
@@ -259,6 +265,8 @@ protected:
     // Keeps the tabs for the next start; when there is no backup folder, or it cannot be written, it asks about
     // unsaved documents first, and Cancel keeps the window open.
     void closeEvent(QCloseEvent *event) override;
+    // The changes of the user's languages; false when they can't be written and the user wants to stay.
+    bool saveLanguages();
     void paintEvent(QPaintEvent *event) override;
     bool eventFilter(QObject *watched, QEvent *event) override;
     // The window got the focus back: another program may have changed the current file.
@@ -291,6 +299,8 @@ private:
     chrono_text::KeyboardCommands *m_keyboardCommands = nullptr;
     chrono_text::ColumnEditor *m_columnEditor = nullptr;
     chrono_text::TextStyler *m_styler = nullptr;
+    chrono_text::UserLanguageCommands *m_userLanguages = nullptr;
+    chrono_text::LanguageEditorWindows *m_languageEditor = nullptr;
     chrono_text::TextEditing *m_editing = nullptr;
     chrono_text::IncrementalSearch *m_incremental = nullptr;
     chrono_text::CharacterRangeWindow *m_characterRange = nullptr;

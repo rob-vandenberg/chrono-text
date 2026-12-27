@@ -20,7 +20,7 @@
 #include "settings/settings_folder.h"
 
 #include "function_list/function_finder.h"
-
+#include "user_languages/language_key.h"
 #include <QFile>
 #include <QStandardPaths>
 #include <QXmlStreamReader>
@@ -28,9 +28,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// function_definition.cpp 0.2.93
+// function_definition.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: A definition for a language of the user
 // v0.2.93: The folder of the settings can be another one
 // v0.2.86: Initial release
 
@@ -157,7 +158,9 @@ QString fileInMap(const QByteArray &map, const QString &language)
         // Only a file in the same folder.
         if (file.isEmpty() || file.contains(u'/'))
             continue;
-        if (languageOfNumber(attributes.value(u"langID").toInt()) == language || attributes.value(u"userDefinedLangName") == language)
+        const bool isIt = user_language_key::isOne(language) ? attributes.value(u"userDefinedLangName") == user_language_key::nameIn(language)
+                                                             : languageOfNumber(attributes.value(u"langID").toInt()) == language;
+        if (isIt)
             return file;
     }
     return {};
@@ -203,7 +206,8 @@ std::optional<FunctionDefinition> FunctionDefinition::ofLanguage(const QString &
 {
     // The one inside HTML has no file of its own.
     const QString name = language == QLatin1String("javascript") ? QStringLiteral("javascript.js") : language;
-    if (name.isEmpty() || name.contains(u'/'))
+    const bool isOfUser = user_language_key::isOne(language);
+    if (name.isEmpty() || name == user_language_key::scratch || (!isOfUser && name.contains(u'/')))
         return std::nullopt;
     const std::array folders{ownFolder(), shippedFolder()};
     for (const QString &mapFolder : folders) {
@@ -215,8 +219,9 @@ std::optional<FunctionDefinition> FunctionDefinition::ofLanguage(const QString &
                 return definition;
         }
     }
+    // One of the user has it only in a map: its name can be that of a language of the program.
     for (const QString &folder : folders) {
-        if (const auto definition = usable(folder + name + QStringLiteral(".xml")))
+        if (const auto definition = isOfUser ? std::nullopt : usable(folder + name + QStringLiteral(".xml")))
             return definition;
     }
     return std::nullopt;

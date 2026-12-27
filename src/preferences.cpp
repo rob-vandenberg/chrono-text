@@ -30,6 +30,8 @@
 #include "import_export/shortcuts_file.h"
 #include "macros/edit_macros_window.h"
 #include "main_window.h"
+#include "language_editor/language_editor_windows.h"
+#include "user_languages/user_language_commands.h"
 #include "search/finder.h"
 #include "search/incremental_search.h"
 #include "search/search_options.h"
@@ -66,9 +68,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 2.0.193
+// preferences.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: The languages of the user share the changes of the Theme Editor
 // v2.0.193: Three files with shortcuts for Import... in Keyboard Shortcuts
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Two kinds of high contrast, and Custom with the UI colors of an imported VS Code theme
@@ -163,8 +166,10 @@ Preferences::Preferences(MainWindow &mainWindow, Appearance &appearance, QSettin
     connect(&m_mainWindow, &MainWindow::toolbarSettingsAsked, this, &Preferences::openToolbarSettings);
     connect(&m_mainWindow, &MainWindow::searchEngineAsked, this, &Preferences::openSearchEngine);
     connect(&m_mainWindow, &MainWindow::themeEditorAsked, this, &Preferences::openThemeEditor);
+    // Styler and the Theme Editor show the same.
+    m_mainWindow.userLanguages()->themes().setOpenChanges([this] { return m_themeEditor == nullptr ? nullptr : &m_themeEditor->edited().changes(); });
+    connect(m_mainWindow.languageEditor(), &LanguageEditorWindows::importAsked, this, [this](QWidget *parent) { m_importExport->importFiles(parent, chrono::FilePart::UserLanguages); });
     m_mainWindow.installEventFilter(this);
-
     makeImportExport();
     connect(&m_mainWindow, &MainWindow::importAsked, this, [this] { m_importExport->importFiles(&m_mainWindow); });
     connect(&m_mainWindow, &MainWindow::exportAsked, this, [this] { m_importExport->exportFile(&m_mainWindow); });
@@ -179,7 +184,7 @@ void Preferences::makeImportExport()
                                            .closePreferences = [this] { return m_window == nullptr || CWindowBlocker::close(m_window); },
                                            .settleMacros = [this] { return m_macros == nullptr || m_macros->settleChanges(); }};
     m_importExport = std::make_unique<CImportExport>(
-        std::make_unique<ChronoTextParts>(m_settings, *this, preferences, shortcuts, m_mainWindow.keyboardCommands(), *m_mainWindow.textStyler(), windows), &m_settings);
+        std::make_unique<ChronoTextParts>(m_settings, *this, preferences, shortcuts, m_mainWindow.keyboardCommands(), *m_mainWindow.textStyler(), *m_mainWindow.userLanguages(), windows), &m_settings);
     // CMakeLists.txt puts them there, and the packages have them there.
     m_importExport->setShortcutFilesFolder(QDir(QCoreApplication::applicationDirPath()).filePath(QStringLiteral("keyboard-shortcuts")));
 }

@@ -46,9 +46,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_sessions.cpp 1.2.174
+// test_sessions.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: A session file that names no languages
 // v1.2.174: Paths as Windows writes them
 // v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
@@ -70,6 +71,7 @@ private slots:
     void savedAndLoaded();
     void theFormat();
     void aSessionOfTheReferenceProgram();
+    void aSessionWithoutLanguages();
     void openTabsStayAsTheyAre();
     void twoAreas();
     void theFoldersToo();
@@ -256,6 +258,23 @@ void TestSessions::aSessionOfTheReferenceProgram()
     QCOMPARE(bookmarks::lines(current()->textArea()), std::vector<bookmarks::Line>({1}));
     QCOMPARE(m_questions.size(), std::size_t(1));
     QVERIFY(QDir::toNativeSeparators(m_questions.front().text).contains(QDir::toNativeSeparators("C:\\work\\gone.txt")));
+}
+
+// Such as one written by hand: the files keep the language that they have by themselves.
+void TestSessions::aSessionWithoutLanguages()
+{
+    QByteArray files;
+    for (const char *name : {"one.py", "two.py"}) {
+        write(name, "pass\n");
+        files += "<File " + QByteArray(files.isEmpty() ? "" : "lang=\"\" ") + "filename=\"" + at(name).toUtf8() + "\"/>";
+    }
+    m_loadChoice = write("own.xml", "<NotepadPlus><Session activeView=\"0\"><mainView activeIndex=\"0\">" + files + "</mainView></Session></NotepadPlus>");
+    action(Command::LoadSession)->trigger();
+    QCOMPARE(names(), QStringList({"one.py", "two.py"}));
+    for (const Document *document : m_window->documentTabs()->documents()) {
+        QCOMPARE(document->language(), QString("python"));
+        QVERIFY(!document->isLanguageChosen());
+    }
 }
 
 void TestSessions::openTabsStayAsTheyAre()

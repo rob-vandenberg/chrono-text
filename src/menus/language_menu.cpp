@@ -19,9 +19,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// language_menu.cpp 0.1.65
+// language_menu.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: User Defined Languages
 // v0.1.65: Markdown, Dart, Zig and F#
 // v0.0.16: Initial release
 
@@ -149,9 +150,9 @@ const MenuDefinition &languageMenu()
         {0, QT_TRANSLATE_NOOP("Menu", "Zig")},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "User Defined Language")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Define your language...")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Open User Defined Language folder...")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Chrono Text User Defined Languages Collection")},
+        {1, QT_TRANSLATE_NOOP("Menu", "Define your language..."), "", Command::DefineLanguage},
+        {1, QT_TRANSLATE_NOOP("Menu", "Open User Defined Language folder..."), "", Command::OpenLanguageFolder},
+        {1, QT_TRANSLATE_NOOP("Menu", "%1 User Defined Languages Collection"), "", Command::LanguageCollection},  // of the reference program
         {0, QT_TRANSLATE_NOOP("Menu", "User-Defined")},
     }};
     return menu;

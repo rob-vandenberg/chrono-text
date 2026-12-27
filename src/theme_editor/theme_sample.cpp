@@ -28,6 +28,9 @@
 #include "documents/text_styler.h"
 #include "view/fold_margin.h"
 #include "theme_editor/style_names.h"
+#include "theme_editor/user_language_sample.h"
+#include "user_languages/language_key.h"
+#include "user_languages/user_languages.h"
 #include "chrono/look/window_colours.h"
 #include "chrono_library.h"
 
@@ -51,9 +54,10 @@
 #include <limits>
 
 // --- Version ------------------------------------------------------------
-// theme_sample.cpp 1.3.186
+// theme_sample.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: A sample made of the words of a language of the user
 // v1.3.186: Every part of the text area can differ per language; borders
 // v1.2.165: The sample of all languages keeps its height with one value for all styles too
 // v1.2.164: The sample of all languages is as high as the page has room for
@@ -175,7 +179,7 @@ private:
 
 bool ThemeSample::exists(const QString &language)
 {
-    return QFile::exists(fileOf(language));
+    return user_language_key::isOne(language) || QFile::exists(fileOf(language));
 }
 
 ThemeSample::ThemeSample(const QString &language, QWidget *parent)
@@ -205,10 +209,20 @@ ThemeSample::ThemeSample(const QString &language, QWidget *parent)
     }
 }
 
+QByteArray ThemeSample::fileText() const
+{
+    if (user_language_key::isOne(m_language)) {
+        const UserLanguage *language = UserLanguages::instance().find(m_language);
+        return user_language_sample::textOf(language == nullptr ? UserLanguage() : *language);
+    }
+    QFile file(fileOf(m_language));
+    return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
+}
+
 void ThemeSample::load()
 {
-    QFile file(fileOf(m_language));
-    QByteArray text = file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
+    m_text = fileText();
+    QByteArray text = m_text;
     while (text.endsWith('\n'))
         text.chop(1);
     // The marks in the file: around the selected words, and at the caret.
@@ -235,6 +249,7 @@ void ThemeSample::load()
     m_movesFrom = m_caret;
     constexpr int tabWidth = 4;
     m_area->send(SCI_SETCODEPAGE, SC_CP_UTF8);
+    m_area->send(SCI_SETREADONLY, 0);
     m_area->send(SCI_SETTEXT, 0, reinterpret_cast<Scintilla::sptr_t>(text.constData()));
     m_area->send(SCI_SETREADONLY, 1);
     m_area->send(SCI_SETTABWIDTH, tabWidth);
@@ -255,6 +270,9 @@ void ThemeSample::load()
 
 void ThemeSample::show(const TextStyler &styler, const std::vector<int> &styles)
 {
+    // The words of a language of the user can be others by now.
+    if (user_language_key::isOne(m_language) && m_text != fileText())
+        load();
     const TextTheme &theme = styler.theme(m_language);
     m_styles = styles;
     m_others.clear();

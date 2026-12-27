@@ -1,0 +1,13 @@
+IF x DO
+a ELSE b
+ELSE
+OD FI
+proc rescue done
+proc
+
+ rescue ' note _
+ more
+done x+x -5 5-5
+FI FI IF
+ ' a
+OD

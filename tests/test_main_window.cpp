@@ -3,6 +3,7 @@
 #include "license_file.h"
 #include "documents/languages.h"
 #include "main_window.h"
+#include "import_export/reference_program.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -16,9 +17,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 1.0.137
+// test_main_window.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: The items of User Defined Languages work
 // v1.0.137: The standard text area scaling is +1
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.108: Edit Macros
@@ -414,7 +416,7 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
             collectItems({top}, items);
             for (QAction *item : items) {
                 if (isLanguageItem(item))
-                    encodingItems << item->text();  // the User Defined Language items come later
+                    encodingItems << item->text();
             }
         }
         if (top->text() == "E&ncoding") {
@@ -425,6 +427,8 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
         }
     }
     QVERIFY(encodingItems.contains("Windows-1252"));
+    // Those of the User Defined Languages; their editor needs the settings, which this window hasn't.
+    encodingItems += {"User-Defined", "Open User Defined Language folder...", chrono_text::reference_program::name + " User Defined Languages Collection"};
     QCOMPARE(enabled, working + encodingItems);
 }
 

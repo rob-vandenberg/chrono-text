@@ -34,9 +34,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// theme_sample.h 1.3.186
+// theme_sample.h 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: A sample made of the words of a language of the user
 // v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.164: The sample of all languages is as high as the page has room for
 // v0.2.100: The margins, indent guides and brackets of the text area in every sample, and everything else in that of All languages
@@ -96,6 +97,7 @@ private:
     class Frames;
 
     void load();
+    QByteArray fileText() const;
     void fitHeight();
     void measurePage();
     int heightOfAll() const;
@@ -115,6 +117,7 @@ private:
     bool isOfResults() const;
 
     QString m_language;
+    QByteArray m_text;  // as it was loaded, with its marks
     QByteArray m_resultStyles;
     TextArea *m_area;
     Frames *m_frames;

@@ -1,0 +1,51 @@
+
+ 
+ the   0xG
++0x12return
+0xA-0xB12px 0Ah
+0xA-0xB // -7; 0x
+// 1e5.5 
+ 
+ "open 10-20 +0x12 }
+ 12, + $12
+comment
+}int'c\'d'}    
+
+int+ +// 12, not */ -0x12 c "open d 
+ //
+
+
+1.5e+3; // $z {
+	 int"text
+b
+{ 12 (y)//
+*/ 10-20 0A }
+10-20"text'c\'d'
+'c\'d' return + ; - +abc12
+main()
+0xA-0xB 0xG +abc12 \"start 1.5e+3;12 1e5.5 0xAF" 1..2 pre_name // main()
+
+%{x>>
+0Ah
+// 1.2.3
+c//if = 12a 
+
+}{ %{ 
+   
+ 12px -7;
+
+ }
+\" -7; 0A + else>> 0xG if start#12_3 -0x12== //1..2 	
+ pre_name
+
+ 10-20 
+ 
+
+
+
+\" end
+// 
+   1e5.5 if0Ah 'c\'d'
+/* if "text - "open 1E-2 /*}
+}
+int+ 

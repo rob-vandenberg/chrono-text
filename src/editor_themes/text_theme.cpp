@@ -18,6 +18,7 @@
 
 #include "editor_themes/text_theme.h"
 
+#include "user_languages/language_key.h"
 #include "settings/settings_folder.h"
 
 #include "editor_themes/derived_styles.h"
@@ -35,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_theme.cpp 1.3.186
+// text_theme.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: User Defined Languages
 // v1.3.186: Every part of the text area can differ per language; borders
 // v1.2.174: Theme files are read in one place
 // v1.2.164: No color of the text stands in the code: it comes from the root editor themes
@@ -149,9 +151,8 @@ const LexerTheme *TextTheme::lexer(const QString &name) const
         if (lexer.name == name)
             return &lexer;
     }
-    return nullptr;
+    return user_language_key::isOne(name) ? lexer(user_language_key::anyOne) : nullptr;
 }
-
 const ThemeStyle *TextTheme::global(const QString &name) const
 {
     for (const ThemeStyle &style : globals) {

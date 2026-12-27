@@ -26,9 +26,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// languages.h 0.2.76
+// languages.h 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: Knows the languages of the user
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: The name of a language as the program shows it
@@ -56,6 +57,9 @@ inline const QString normal = QStringLiteral("normal");
 const std::vector<LanguageInfo> &all();
 // The language with this key; null when there is none.
 const LanguageInfo *find(const QString &name);
+// Whether there is a language with this key, of the program or of the user (language_key.h).
+bool exists(const QString &name);
+
 // Its name as the Language menu shows it, also that of the JavaScript inside HTML, which has no place in the menu.
 QString shownName(const QString &name);
 // The status bar's long name, translated; Normal Text's for an unknown key.

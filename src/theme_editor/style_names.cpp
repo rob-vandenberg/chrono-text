@@ -18,16 +18,17 @@
 #include "theme_editor/style_names.h"
 
 #include "theme_editor/style_name_tables.h"
-
+#include "user_languages/language_key.h"
 #include <QCoreApplication>
 
 #include <map>
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// style_names.cpp 1.2.155
+// style_names.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: User Defined Languages
 // v1.2.155: The names of the standard colors
 // v0.2.99: The parts that only our themes have
 // v0.2.72: The list of search results
@@ -40,6 +41,8 @@ namespace {
 
 using style_names::Name;
 using style_names::ownWords;
+constexpr const char *ownKeywordGroup = QT_TRANSLATE_NOOP("ThemeEditor", "Keywords, group %1");
+constexpr const char *ownDelimiter = QT_TRANSLATE_NOOP("ThemeEditor", "Delimiter %1");
 constexpr const char *ownTags = QT_TRANSLATE_NOOP("ThemeEditor", "Your own tags, list %1");
 constexpr const char *ownAttributes = QT_TRANSLATE_NOOP("ThemeEditor", "Your own attributes, list %1");
 constexpr const char *ownVariables = QT_TRANSLATE_NOOP("ThemeEditor", "Your own variables, list %1");
@@ -80,6 +83,32 @@ QString ofEscapeSequence(int style)
 const std::map<QString, std::map<int, Name>> &languageNames()
 {
     static const std::map<QString, std::map<int, Name>> names{
+        {"user", {  // of every language that the user defines
+            {0, QT_TRANSLATE_NOOP("ThemeEditor", "Default style")},
+            {1, QT_TRANSLATE_NOOP("ThemeEditor", "Comments")},
+            {2, QT_TRANSLATE_NOOP("ThemeEditor", "Comment lines")},
+            {3, QT_TRANSLATE_NOOP("ThemeEditor", "Numbers")},
+            {4, {ownKeywordGroup, 1}},
+            {5, {ownKeywordGroup, 2}},
+            {6, {ownKeywordGroup, 3}},
+            {7, {ownKeywordGroup, 4}},
+            {8, {ownKeywordGroup, 5}},
+            {9, {ownKeywordGroup, 6}},
+            {10, {ownKeywordGroup, 7}},
+            {11, {ownKeywordGroup, 8}},
+            {12, QT_TRANSLATE_NOOP("ThemeEditor", "Signs and operators")},
+            {13, QT_TRANSLATE_NOOP("ThemeEditor", "Folding in code 1")},
+            {14, QT_TRANSLATE_NOOP("ThemeEditor", "Folding in code 2")},
+            {15, QT_TRANSLATE_NOOP("ThemeEditor", "Folding in comments")},
+            {16, {ownDelimiter, 1}},
+            {17, {ownDelimiter, 2}},
+            {18, {ownDelimiter, 3}},
+            {19, {ownDelimiter, 4}},
+            {20, {ownDelimiter, 5}},
+            {21, {ownDelimiter, 6}},
+            {22, {ownDelimiter, 7}},
+            {23, {ownDelimiter, 8}},
+        }},
         {"c", {
             {11, QT_TRANSLATE_NOOP("ThemeEditor", "Names")},
             {5, QT_TRANSLATE_NOOP("ThemeEditor", "Keywords")},
@@ -752,19 +781,20 @@ const std::map<QString, const char *> &globalNames()
 
 namespace style_names {
 
-QString ofLanguage(const QString &language, int style)
+QString ofLanguage(const QString &name, int style)
 {
+    const QString language = user_language_key::isOne(name) ? user_language_key::anyOne : name;
     if (language == QLatin1String("escseq"))
         return ofEscapeSequence(style);
     for (const Table *table : {&languageNames(), &namesFromAToE(), &namesFromFToO(), &namesFromPToZ()}) {
         const auto names = table->find(language);
         if (names == table->end())
             continue;
-        const auto name = names->second.find(style);
-        if (name == names->second.end())
+        const auto found = names->second.find(style);
+        if (found == names->second.end())
             return {};
-        const QString text = QCoreApplication::translate("ThemeEditor", name->second.text);
-        return name->second.list == 0 ? text : text.arg(name->second.list);
+        const QString text = QCoreApplication::translate("ThemeEditor", found->second.text);
+        return found->second.list == 0 ? text : text.arg(found->second.list);
     }
     return {};
 }

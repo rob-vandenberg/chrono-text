@@ -29,9 +29,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// chrono_text_parts.h 2.0.189
+// chrono_text_parts.h 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: User Defined Languages are a part
 // v2.0.189: Activate theme after import in File > Import...; library 7.1.105
 // v2.0.188: Preview in File > Import...; library 7.1.104
 // v2.0.187: New: one import and one export for every Chrono program
@@ -41,9 +42,10 @@ namespace chrono_text {
 class KeyboardCommands;
 class TextStyler;
 class ThemeEditorWindow;
+class UserLanguageCommands;
 enum class TextMode;
 // What Chrono Text has for the import and the export of every Chrono program: besides the settings, the UI theme and the keyboard shortcuts its editor
-// themes, and the files of other programs and of its own older versions.
+// themes, the languages of the user, and the files of other programs and of its own older versions.
 class ChronoTextParts : public CWindowParts
 {
 public:
@@ -57,7 +59,7 @@ public:
         std::function<bool()> settleMacros;
     };
 
-    ChronoTextParts(QSettings &settings, CGeneralProgram &general, Window preferences, Window shortcuts, KeyboardCommands &commands, TextStyler &styler,
+    ChronoTextParts(QSettings &settings, CGeneralProgram &general, Window preferences, Window shortcuts, KeyboardCommands &commands, TextStyler &styler, UserLanguageCommands &languages,
                     Windows windows);
 
     bool has(chrono::FilePart part) const override;
@@ -84,12 +86,16 @@ private:
     void nameThemes(CFoundFile &file, QWidget *over);
     // The file a theme gets, after a question when its name is one of `names` or no file can have it; empty: not this one.
     static QString fileFor(const QString &name, const QStringList &names, QWidget *over);
+    // Gives each language its name here, after a question when that exists; Cancel leaves that one out.
+    void nameLanguages(CFoundFile &file, bool hasThemes, QWidget *over) const;
+    void takeLanguages(const CFoundFile &file, QStringList &failed);
     // Returns those that are written.
     QStringList takeSettingsBesideEditor(CFoundFile file, const CChosenParts &chosen, QStringList &failed);
     Themes save(const Themes &themes, QStringList &failed);
     void choose(const QMap<TextMode, QString> &themes);
     KeyboardCommands &m_commands;
     TextStyler &m_styler;
+    UserLanguageCommands &m_languages;
     Windows m_windows;
     QString m_toActivate;  // the theme that activate() puts in use, by its name in the file and then by its theme file
 };

@@ -23,8 +23,8 @@
 #include "documents/text_font.h"
 #include "documents/text_look.h"
 #include "documents/text_scaling.h"
+#include "editor_themes/layered_theme.h"
 #include "editor_themes/text_theme.h"
-
 #include <QObject>
 
 #include <array>
@@ -38,9 +38,10 @@ class ColourTable;
 }
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 2.0.189
+// text_styler.h 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: Shows a look for a language before it is kept, says when the mode changed
 // v2.0.189: Activate theme after import in File > Import...; library 7.1.105
 // v2.0.188: Preview in File > Import...; library 7.1.104
 // v2.0.187: One import and one export for every Chrono program
@@ -129,6 +130,12 @@ public:
     QStringList themeNames(TextMode mode) const;
     // While a theme is edited every tab shows it, whichever theme is in use; nothing: the theme in use again.
     void showEdited(const std::optional<QString> &themeName);
+    // The theme that shows: the one that is edited, or else the one in use.
+    const QString &shownTheme() const;
+    // Its file was written: reads it again, unless changes to it show.
+    void showThemeFile() { setTheme(shownTheme()); }
+    // A language of the user has this look for a while, or always when no theme has it: it is laid over that of every theme. Nothing: as the theme says.
+    void showLanguage(const QString &key, const std::optional<LanguageValues> &values);
     bool isEditing() const { return m_edited.has_value(); }
     // Every tab shows this theme for a while, whichever is in use or edited; nothing: as it is without it.
     void showPreview(const std::optional<TextTheme> &theme);
@@ -166,6 +173,8 @@ signals:
     void themeChanged();
     // Another theme is in use, whether it looks different or not.
     void themeInUseChanged();
+    // Dark, light or high contrast: another one than before.
+    void modeChanged();
     // isEditing() changed.
     void editingChanged();
     // There are other themes than before, or other ones are chosen for a mode.
@@ -175,12 +184,14 @@ signals:
     void lookChanged();
 
 private:
-    const QString &shownTheme() const;
+    // The theme with what is laid over it.
+    TextTheme withLaidOver(const TextTheme &theme) const;
     // Shows a theme in every tab that looks different with it.
     void use(const TextTheme &theme);
     void style(Document *document);
     void styleOther(ScintillaEditBase *textArea, const Document *document) const;
     void useOwnExtensions() const;
+    void useDarkLanguages() const;
     // Other fonts are on this computer than before.
     void showFontsAgain();
     void showThemeAgain(const Document *document) const;
@@ -193,6 +204,7 @@ private:
     std::optional<QString> m_edited;
     std::optional<TextTheme> m_preview;
     std::map<QString, TextTheme> m_changed;
+    std::map<QString, LanguageValues> m_laidOver;
     AllStyles m_allStyles;
     TextFont m_textFont;
     TextTheme m_written;  // the theme without the values for all styles

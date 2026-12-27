@@ -35,9 +35,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// edited_theme.h 2.0.187
+// edited_theme.h 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: User Defined Languages
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Every part of the text area can differ per language; VS Code themes can be imported and exported
 // v1.2.160: Files with clear names and places
@@ -89,6 +90,8 @@ public:
     // The tabs show the theme in use again.
     void close();
     const QString &name() const { return m_name; }
+    // What was changed and not saved, of every theme.
+    ThemeChanges &changes() { return m_changes; }
     const TextTheme &theme();
     TextStyler &styler() const { return m_styler; }
     QSettings &settings() const { return m_settings; }

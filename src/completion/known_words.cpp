@@ -20,7 +20,7 @@
 #include "settings/settings_folder.h"
 
 #include "documents/languages.h"
-
+#include "user_languages/language_key.h"
 #include <QFile>
 #include <QHash>
 #include <QRegularExpression>
@@ -31,9 +31,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// known_words.cpp 0.2.93
+// known_words.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: A language of the user has only words of its own
 // v0.2.93: The folder of the settings can be another one
 // v0.2.79: Initial release
 
@@ -75,8 +76,10 @@ void arrange(KnownWords &words)
 KnownWords read(const QString &language)
 {
     KnownWords words;
-    const QString name = fileNameOf(language);
-    if (readFile(ownDefinitionFolder() + name, words) || readFile(QStringLiteral(":/data/autoCompletion/") + name, words))
+    // One of the user can have the name of a language of the program: only a file of the user is for it.
+    const bool isOfUser = user_language_key::isOne(language);
+    const QString name = isOfUser ? user_language_key::nameIn(language) + QStringLiteral(".xml") : fileNameOf(language);
+    if (readFile(ownDefinitionFolder() + name, words) || (!isOfUser && readFile(QStringLiteral(":/data/autoCompletion/") + name, words)))
         return words;
     words = {};
     words.terminal = u';';

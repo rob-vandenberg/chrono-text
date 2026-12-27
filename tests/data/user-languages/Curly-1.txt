@@ -1,0 +1,48 @@
++
+
+ comment "text "open 1.5e+3;'c\'d'
+
+
+; 0xA-0xB else
+if "a" 
+ { 3ul5 // }else
+== 
+
+else (y)
+
+ 	 {
+// int int
+// 1E-2 
++3ul5 'c\'d' comment}-0x12 12 
+ +   ; 	 two //  c //int {
+0xG 10-20#12_3 else (x
+{ -7; end =
+#12_3 
+
+%{ ; the  int else 
+ int 
+
+0x1F) 
+ "open
++1.2.31.2.3 end } pre_name int
+//
+
+
+end 0Ah {
+(x
+12, 0xAF"
+two comment // -7; 0A  c 3ul5 e // 12, 12
+still
+//++12   12a -
+- if +
+-if %{
+
+a \"}+//10-20 e 1E-21E-2$z 
+  
+
++0x120A0x "a" + } \ c
+=.5 =={ */ } else 
+ 
+
+
+ $12; (x

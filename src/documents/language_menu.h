@@ -31,9 +31,10 @@ class QMenu;
 class QMenuBar;
 
 // --- Version ------------------------------------------------------------
-// language_menu.h 0.1.56
+// language_menu.h 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: The languages of the user stand at the end
 // v0.1.56: The languages it shows, in submenus or in one list
 // v0.1.46: Gives its menu
 // v0.0.16: Initial release
@@ -61,7 +62,9 @@ public:
 
 private:
     void showMark();
-
+    // The languages that the user made, below "User-Defined".
+    void showUserLanguages();
+    void addItem(const QString &name, QAction *action);
     // The items of the menu above its last line, in its order: a language, or a letter with its languages.
     struct Place {
         QAction *item;
@@ -74,6 +77,7 @@ private:
     QActionGroup *m_group;
     std::map<QString, QAction *> m_actions;
     std::vector<Place> m_places;
+    std::vector<QAction *> m_userItems;
     QAction *m_after = nullptr;  // what stands below the languages
 };
 

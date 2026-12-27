@@ -2,7 +2,7 @@
 
 #include "keyboard_commands.h"
 #include "language_switch.h"
-
+#include "import_export/reference_program.h"
 #include <QAction>
 #include <QCoreApplication>
 #include <QKeySequence>
@@ -11,9 +11,10 @@
 #include <QString>
 
 // --- Version ------------------------------------------------------------
-// menu_builder.cpp 0.0.37
+// menu_builder.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: The menu item with the name of the reference program
 // v0.0.37: The name of a menu in the settings
 // v0.0.31: Marks the items that work, for the Keyboard shortcuts section
 // v0.0.16: Menu titles keep their untranslated text too
@@ -24,10 +25,10 @@
 
 namespace {
 
-// A menu text in the language in use; the menu files mark each with QT_TRANSLATE_NOOP("Menu", ...).
+// A menu text in the language in use, with the name of the reference program in the place of %1; the menu files mark each with QT_TRANSLATE_NOOP("Menu", ...).
 QString translated(const char *text)
 {
-    return QCoreApplication::translate("Menu", text);
+    return QCoreApplication::translate("Menu", text).replace(QLatin1String("%1"), chrono_text::reference_program::name);
 }
 
 } // namespace

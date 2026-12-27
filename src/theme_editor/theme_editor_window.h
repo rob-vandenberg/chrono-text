@@ -30,9 +30,10 @@ class QPushButton;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// theme_editor_window.h 2.0.196
+// theme_editor_window.h 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: User Defined Languages
 // v2.0.196: The Theme Editor asks first for which program a theme is exported
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.186: VS Code themes can be imported and exported; a theme whose name exists is overwritten or renamed
@@ -109,6 +110,9 @@ protected:
 
 private:
     void addLanguages();
+    void addLanguage(const QString &shown, const QString &name);
+    // Those of the user, below the others.
+    void showUserLanguages();
     void showPage();
     void openTheme(int index);
     void restoreDefaults();

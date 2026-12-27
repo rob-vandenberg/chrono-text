@@ -35,7 +35,7 @@ The rows stand in the order of building; a number only names a step.
 | 28 | Check for updates and install them, as code shared by every Chrono program | Done (1.0.135; a box for each step in 1.2.156) |
 | 42 | One import and one export, the same in every Chrono program, with all parts in one file (decisions 705 to 711) | Done (2.0.187); with a preview of the themes (2.0.188) and the choice to activate them (2.0.189) |
 | 40 | Messages in the space above the buttons of a window, where a window has one | Done (1.2.162) |
-| 17 | User Defined Languages (`userDefineLang.xml`) | Not started |
+| 17 | User Defined Languages: an editor for languages of your own, with colors per theme, in files that the reference program reads and writes too | Done (2.0.197) |
 | 18 | Compare: comparing two files, a standard function of the editor | Not started |
 | 19 | Plugins: a way for other developers to add functions | Not started |
 | 21 | Markdown support: colors in the text, and a formatted preview beside it | Not started |

@@ -31,11 +31,14 @@
 #include "import_export/reference_program.h"
 #include "import_export/theme_object.h"
 #include "keyboard_commands.h"
+#include "language_editor/existing_language_dialog.h"
 #include "settings_pages/theme_choice_page.h"
 #include "theme_editor/existing_theme_dialog.h"
 #include "theme_editor/theme_editor_window.h"
 #include "theme_editor/theme_name_dialog.h"
-
+#include "user_languages/language_key.h"
+#include "user_languages/user_language_commands.h"
+#include "user_languages/user_languages.h"
 #include <QCoreApplication>
 #include <QFileInfo>
 #include <QMap>
@@ -45,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// chrono_text_parts.cpp 2.0.195
+// chrono_text_parts.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: User Defined Languages are a part
 // v2.0.195: A file with the whole set of VS Code brings no question
 // v2.0.194: The Import window names the program that shortcuts are of (D-009)
 // v2.0.193: Three files with shortcuts for Import... in Keyboard Shortcuts
@@ -73,6 +77,13 @@ bool isXml(const QByteArray &content)
     return content.left(largestStart).contains('<') && !content.left(content.indexOf('<')).contains('{');
 }
 
+// The language with this name in the part of a file; nothing when it is damaged.
+std::optional<user_language_file::Entry> languageIn(const QJsonObject &languages, const QString &name)
+{
+    const auto entries = user_language_file::read(languages.value(name).toString().toUtf8());
+    return entries && !entries->empty() ? std::optional(entries->front()) : std::nullopt;
+}
+
 // The file that a theme with this shown name had where it comes from.
 QString fileNamed(const QString &shown)
 {
@@ -84,21 +95,29 @@ QString fileNamed(const QString &shown)
 } // namespace
 
 ChronoTextParts::ChronoTextParts(QSettings &settings, CGeneralProgram &general, Window preferences, Window shortcuts, KeyboardCommands &commands,
-                                 TextStyler &styler, Windows windows)
+                                 TextStyler &styler, UserLanguageCommands &languages, Windows windows)
     : CWindowParts(QStringLiteral("Chrono Text"), &settings, &general, std::move(preferences), std::move(shortcuts))
     , m_commands(commands)
     , m_styler(styler)
+    , m_languages(languages)
     , m_windows(std::move(windows))
 {
 }
 
 bool ChronoTextParts::has(FilePart part) const
 {
-    return part == FilePart::EditorThemes || CWindowParts::has(part);
+    return part == FilePart::EditorThemes || part == FilePart::UserLanguages || CWindowParts::has(part);
 }
 
 QStringList ChronoTextParts::exportTo(chrono::ExportFile &file, FilePart part)
 {
+    if (part == FilePart::UserLanguages) {
+        QJsonObject languages;
+        for (const QString &name : UserLanguages::instance().names())
+            languages.insert(name, QString::fromUtf8(m_languages.fileOf(name)));
+        file.setUserLanguages(programName(), languages);
+        return {};
+    }
     if (part != FilePart::EditorThemes)
         return CWindowParts::exportTo(file, part);
     QJsonObject themes;
@@ -140,6 +159,12 @@ void ChronoTextParts::leaveOutDamaged(chrono::ExportFile &file) const
             themes.remove(name);
     }
     file.setEditorThemes(themes);
+    QJsonObject languages = file.userLanguages(programName());
+    for (const QString &name : languages.keys()) {
+        if (!languageIn(languages, name))
+            languages.remove(name);
+    }
+    file.setUserLanguages(programName(), languages);
 }
 
 std::optional<CFoundFile> ChronoTextParts::findOther(const QString &path, const QByteArray &content) const
@@ -162,22 +187,36 @@ std::optional<CFoundFile> ChronoTextParts::findOther(const QString &path, const 
     }
     if (!isXml(content))
         return std::nullopt;
+    // The same file can hold more than one of these.
+    if (const auto entries = user_language_file::read(content); entries && !entries->empty()) {
+        found.kind = CFoundFile::Kind::OtherLanguages;
+        found.program = reference_program::name;
+        QJsonObject languages;
+        for (user_language_file::Entry entry : *entries) {
+            entry.language.isForDark = entry.isDark();
+            languages.insert(entry.language.name, QString::fromUtf8(user_language_file::write(entry.language, entry.looks)));
+        }
+        found.content.setUserLanguages(programName(), languages);
+    }
+    const auto isFirst = [&found] { return found.kind == CFoundFile::Kind::Nothing; };
     if (theme_folder::isTheme(content)) {
         const QString name = QFileInfo(path).completeBaseName();
         if (theme_files::from(content, theme_folder::fileOf(name))) {
-            found.kind = CFoundFile::Kind::OtherTheme;
-            found.program = reference_program::name;
             found.content.setEditorThemes({{name, theme_object::ofOlder(content)}});
-            return found;
+            if (isFirst()) {
+                found.kind = CFoundFile::Kind::OtherTheme;
+                found.program = reference_program::name;
+                return found;
+            }
         }
     }
     if (const std::optional<AddedShortcuts> added = readAddedShortcuts(content)) {
-        found.kind = CFoundFile::Kind::OtherShortcuts;
-        found.program = reference_program::name;
         found.shortcuts = [this, own = *added] { return withAdded(own, m_commands); };
-        return found;
+        if (isFirst())
+            found.kind = CFoundFile::Kind::OtherShortcuts;
+        found.program = reference_program::name;
     }
-    return std::nullopt;
+    return isFirst() ? std::nullopt : std::optional(found);
 }
 
 QJsonObject ChronoTextParts::editorThemeOf(const chrono::VsCodeTheme &theme) const
@@ -249,6 +288,8 @@ bool ChronoTextParts::prepare(CFoundFile &file, const CChosenParts &chosen)
         return false;
     if (hasThemes)
         nameThemes(file, chosen.over);
+    if (chosen.parts.contains(FilePart::UserLanguages))
+        nameLanguages(file, hasThemes, chosen.over);
     return true;
 }
 
@@ -289,8 +330,66 @@ void ChronoTextParts::nameThemes(CFoundFile &file, QWidget *over)
     file.content.setSettings(programName(), settings);
 }
 
+void ChronoTextParts::nameLanguages(CFoundFile &file, bool hasThemes, QWidget *over) const
+{
+    QStringList names = UserLanguages::instance().names();  // also those that this import adds
+    QJsonObject named;
+    QMap<QString, QString> newKeys;
+    const QJsonObject languages = file.content.userLanguages(programName());
+    for (auto each = languages.begin(); each != languages.end(); ++each) {
+        const QString name = ExistingLanguageDialog::nameFor(each.key(), names, over);
+        if (name.isEmpty())
+            continue;  // Cancel leaves only this language out
+        named.insert(name, each.value());
+        names += name;
+        if (name != each.key())
+            newKeys.insert(user_language_key::of(each.key()), user_language_key::of(name));
+    }
+    file.content.setUserLanguages(programName(), named);
+    if (newKeys.isEmpty() || !hasThemes)
+        return;
+    // The themes that come along have the look of a language by its name.
+    QJsonObject themes = file.content.editorThemes();
+    for (const QString &name : themes.keys()) {
+        std::optional<LayeredTheme> theme = theme_object::read(themes.value(name).toObject(), name);
+        if (!theme)
+            continue;
+        const std::map<QString, LanguageValues> before = std::exchange(theme->languages, {});
+        for (const auto &[key, values] : before) {
+            if (!newKeys.contains(key))
+                theme->languages.insert_or_assign(key, values);
+        }
+        for (const auto &[key, values] : before) {
+            if (newKeys.contains(key))
+                theme->languages.insert_or_assign(newKeys.value(key), values);
+        }
+        if (theme->languages != before)
+            themes.insert(name, theme_object::from(*theme));
+    }
+    file.content.setEditorThemes(themes);
+}
+void ChronoTextParts::takeLanguages(const CFoundFile &file, QStringList &failed)
+{
+    const QJsonObject languages = file.content.userLanguages(programName());
+    for (const QString &name : languages.keys()) {
+        const std::optional<user_language_file::Entry> entry = languageIn(languages, name);
+        if (!entry)
+            continue;
+        // The theme that came along has its look, too, and with it what the theme leaves to its layers.
+        const bool isInTheme = file.content.editorThemes().contains(m_languages.themes().shownTheme()) && m_languages.themes().theme().languages.contains(user_language_key::of(name));
+        if (m_languages.take(*entry, name, !isInTheme))
+            failed += m_languages.unwrittenThemes();
+        else
+            failed.append(text(QT_TRANSLATE_NOOP("Import", "User Defined Language \"%1\": a file in %2 can't be written")).arg(name, shownPath(UserLanguages::folder())));
+    }
+}
+
 QStringList ChronoTextParts::take(FilePart part, const CFoundFile &file, const CChosenParts &chosen, QStringList &failed)
 {
+    if (part == FilePart::UserLanguages) {
+        takeLanguages(file, failed);
+        return {};
+    }
     if (part == FilePart::Settings && chosen.waiting == FilePart::EditorThemes)
         return takeSettingsBesideEditor(file, chosen, failed);
     if (part != FilePart::EditorThemes)

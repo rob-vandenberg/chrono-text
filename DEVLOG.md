@@ -945,3 +945,9 @@ The files with shortcuts of VS Code and of the reference program have the format
 ## 2.0.196 (27 December 2026)
 
 Export... in the Theme Editor asks first for which program the theme is, in a window of its own (`ThemeTargetDialog`, D-011), and the window for saving then has only that kind. It is called "Export to...", as in the other exports, and the windows for files to import "Import from..." (library 7.1.111). The code that changed the end of the file name along with the kind is gone.
+
+## 2.0.197 (27 December 2026)
+
+User Defined Languages, step 17 (D-012), with the shared library 7.1.112 (its D-094): the editor with its four tabs and Styler, a lexer of our own, the languages in the Language menu and in the Theme Editor, and import and export. The format of the files, the coloring and the folding follow the
+description of the reference program. `test_user_languages` compares 40 texts with the styles and levels that it gives, and checks that a change in a text gives the same as coloring the whole text; `test_language_editor` checks the windows, the themes and the import. `language_styles`, built with the tests, prints the
+styles and levels of any text for any language file, and compares them with a file of expected ones.

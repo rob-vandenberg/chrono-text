@@ -19,7 +19,7 @@
 #include "settings/settings_folder.h"
 #include "chrono/dialog/c_window_blocker.h"
 #include "theme_editor_fixture.h"
-
+#include "user_languages/language_key.h"
 #include "editor_themes/layered_theme.h"
 #include "editor_themes/part_colors.h"
 #include "documents/text_font.h"
@@ -33,9 +33,10 @@
 #include <QSpinBox>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 1.3.186
+// test_theme_editor.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: Themes for other programs leave the languages of the user out
 // v1.3.186: Every part of the text area can differ per language; borders
 // v1.3.179: Normal text has tick boxes for its font and size
 // v1.3.177: The two default themes name Cascadia Mono
@@ -149,6 +150,10 @@ void TestThemeEditor::aThemeForOtherProgramsLooksTheSame()
         QCOMPARE(there.normalText(), here.normalText());
         QCOMPARE(there.normalBackground(), here.normalBackground());
         for (const LexerTheme &lexer : here.lexers) {
+            if (lexer.name == user_language_key::anyOne) {  // the languages of the user are in no theme for another program
+                QVERIFY(there.lexer(lexer.name) == nullptr);
+                continue;
+            }
             if (derived_styles::has(lexer.name)) {
                 QCOMPARE(there.lexer(lexer.name) != nullptr && !there.lexer(lexer.name)->isDerived, theme.languages.contains(lexer.name));
                 continue;

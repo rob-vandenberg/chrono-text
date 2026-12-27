@@ -21,15 +21,16 @@
 #include "editor_themes/part_colors.h"
 #include "editor_themes/text_theme.h"
 #include "editor_themes/theme_parts.h"
-
+#include "user_languages/language_key.h"
 #include <QXmlStreamWriter>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_export.cpp 1.2.160
+// theme_export.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: Leaves the languages of the user out
 // v1.2.160: Files with clear names and places
 // v1.2.155: Writes a whole theme for other programs; the own files of the program are JSON files (theme_json.h)
 // v1.0.148: Writes lineSpacing in place of lineHeight
@@ -92,6 +93,9 @@ QByteArray text(const LayeredTheme &theme)
     writer.writeStartElement(QStringLiteral("NotepadPlus"));
     writer.writeStartElement(QStringLiteral("LexerStyles"));
     for (const LexerTheme &lexer : complete.lexers) {
+        // Their themes have no place for the languages of the user.
+        if (lexer.name == user_language_key::anyOne || user_language_key::isOne(lexer.name))
+            continue;
         // Other programs don't have these: they are in it only when the theme itself says something about them.
         if (lexer.styles.empty() || (derived_styles::has(lexer.name) && !theme.languages.contains(lexer.name)))
             continue;

@@ -299,12 +299,12 @@ to 4), and the owner's decisions.
     and reads it for the languages' extensions; a user's own copy in `~/.config/chrono-text/langs.xml` is read in its
     place. The languages are coloured by the theme (item 18).
 15. The Language menu, after Encoding: "None (Normal Text)", then the languages in letter submenus A to V (KIXtart, XML
-    and YAML as single items), then the User Defined Language part, greyed until step 17. The current tab's language
+    and YAML as single items), then the User Defined Language part ("User Defined Languages" below), with the languages of the user at the end. The current tab's language
     has the radio mark; choosing one gives the tab that language and shows its long name in the status bar, and the
     choice sticks through Save As and the next start. Preferences › Programming Languages says which languages the menu has, and whether
     they stand in submenus or in one list.
 16. A file's language is recognised when it is opened and when it is saved under a new name (unless the user chose
-    one): first by the user's own extensions of Preferences › Programming Languages, then by those in the theme in use (a `<LexerType>`'s `ext`, ignoring case), then by its
+    one): first by the user's own extensions of Preferences › Programming Languages, then by those in the theme in use (a `<LexerType>`'s `ext`, ignoring case), then by the languages that the user defined, then by its
     extension, ignoring case, with the later language of `langs.xml` winning a shared one (`.tex` is
     TeX); then a file name such as `Makefile`, `CMakeLists.txt`, `SConstruct`, `Rakefile` or `PKGBUILD`; then the
     first line (`#!` with `sh`, `python`, `perl`, `php`, `ruby` or `node`; `<?xml`, `<?php`, `<html`,
@@ -1355,8 +1355,27 @@ The user's own texts, each put in by a key, the menu or a list (roadmap step 4; 
       when the last recording wasn't saved. The next recording replaces it. An exported file holds the saved macros only.
 10. While a macro is played, keys and clicks do nothing. Esc stops it after the step it is in; what was done stays, as one step for Undo.
 
-### Keys of the text area
+### User Defined Languages (the Language menu; description 47)
 
+1. Language › User Defined Language › "Define your language..." opens and closes the editor, "User Defined Language", with a check mark while it is open. It lets the user work on in the text. "Dock" puts it at the right side of the
+   main window, with a scroll bar where it doesn't fit; the next start remembers whether it was docked, not that it was open. "Transparency" makes its window see-through, where the desktop can do that.
+2. At the top stand the languages: first "User Defined Language", a language without a name to try things out, which lives until the program ends, then the user's own. "Create new..." makes one from the first entry, "Save as..." from the chosen one. "Rename",
+   "Remove", "Import...", "Export...", "Ignore case" and the extensions are for the chosen one. A name that exists is refused with a sentence in the window for the name; it has at most 63 characters.
+3. Four tabs hold the rules: Folder & Default, Keywords Lists, Comment & Number, and Operators & Delimiters. Every change shows at once in the texts that have the language. The file is written when another language is chosen, and when the
+   editor or the program closes. When it can't be written, a message says so and nothing is lost; at the end of the program the user can stay.
+4. "Styler" at each kind of text chooses its colors, font, size, bold, italic and underlined in the theme in use, and for a comment, a comment line and a delimiter what may stand inside it. Each change shows at once; Cancel brings back what was there.
+   "Transparent" is a color that the theme doesn't give: then the layers of the theme decide.
+5. The look is in the themes, as that of every language. A theme that says nothing of it gives the standard colors. The Theme Editor shows these languages below the others, with an example made of their own words, and shows the same as Styler while both are open. Rename, "Save as..." and "Remove"
+   do the same in all themes of the user; a theme that can't be written is named in a message, and the rest is done.
+6. The texts are colored and folded as in the reference program, with three differences: the decimal separators Comma and Both work; fold marks below a line that ends a comment by the end of the line stand at the right line; and the last word of a text that ends without a line end is a whole word.
+7. Each language is a file in the folder `userDefineLangs` of the settings, in the format of the reference program; "Open User Defined Language folder..." opens it. A file that is put there by hand is taken as an import the first time. A file that can't be read stays as it is.
+   A file that the program writes has the look that the theme in use shows, so that the reference program shows the same. An imported file is kept as it came, with its mark for light or dark, until its language is changed.
+8. A file has the language of the user that has its extension or its full name; when several fit, one that is made for the mode in use (light or dark) goes first, then the last one. Another mode chooses again for the open texts, unless the user chose their language. The session remembers the language of a tab by its name.
+9. An import takes the colors of a file into the theme in use only when both are light or both are dark; the font and the style always. A background that is that of the normal text of the file is left out. For a name that exists the question is Overwrite, Rename or Cancel.
+10. File › Import... recognizes such a file by what is in it, and File › Export... has the tick box "User Defined Languages" when there are any. The import and the export of the editor are for the languages alone; its export writes one language in the format of the reference program.
+11. The last item of the submenu opens the web page with the collection of languages for the reference program, in the browser.
+12. The languages of the user have no keyboard shortcuts of their own.
+### Keys of the text area
 The text area has none of the library's own keys: it has exactly the reference program's default table below (from
 the reading chat, 14 December 2026). A key not in the table does nothing in the text area, unless a menu shortcut uses
 it. Commands are named by their Scintilla names.

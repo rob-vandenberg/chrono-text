@@ -1,5 +1,6 @@
 #include "editor_themes/theme_parts.h"
 
+#include "user_languages/language_key.h"
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -8,9 +9,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_parts.cpp 1.3.186
+// theme_parts.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: User Defined Languages
 // v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.160: Files with clear names and places
 // v1.2.155: Which of the two colors a part can have
@@ -73,8 +75,30 @@ const std::vector<Language> &languages()
     return table().languages;
 }
 
+const Language &userLanguage()
+{
+    static const Language language = [] {
+        using enum StandardColor;
+        const std::vector<std::pair<QString, StandardColor>> parts{
+            {QStringLiteral("DEFAULT"), None}, {QStringLiteral("COMMENTS"), Comments}, {QStringLiteral("LINE COMMENTS"), Comments}, {QStringLiteral("NUMBERS"), Numbers},
+            {QStringLiteral("KEYWORDS1"), Keywords}, {QStringLiteral("KEYWORDS2"), Types}, {QStringLiteral("KEYWORDS3"), Functions}, {QStringLiteral("KEYWORDS4"), Classes},
+            {QStringLiteral("KEYWORDS5"), Variables}, {QStringLiteral("KEYWORDS6"), Preprocessor}, {QStringLiteral("KEYWORDS7"), Attributes}, {QStringLiteral("KEYWORDS8"), Labels},
+            {QStringLiteral("OPERATORS"), Operators}, {QStringLiteral("FOLDER IN CODE1"), Keywords}, {QStringLiteral("FOLDER IN CODE2"), Keywords},
+            {QStringLiteral("FOLDER IN COMMENT"), Comments}, {QStringLiteral("DELIMITERS1"), Strings}, {QStringLiteral("DELIMITERS2"), Strings},
+            {QStringLiteral("DELIMITERS3"), Strings}, {QStringLiteral("DELIMITERS4"), Strings}, {QStringLiteral("DELIMITERS5"), Strings}, {QStringLiteral("DELIMITERS6"), Strings},
+            {QStringLiteral("DELIMITERS7"), Strings}, {QStringLiteral("DELIMITERS8"), Strings}};
+        Language made{user_language_key::anyOne, {}, {}};
+        for (const auto &[name, standard] : parts)
+            made.parts.push_back({static_cast<int>(made.parts.size()), name, {}, standard, bothColors});
+        return made;
+    }();
+    return language;
+}
+
 const Language *language(const QString &name)
 {
+    if (user_language_key::isOne(name))
+        return &userLanguage();
     const auto found = std::find_if(languages().begin(), languages().end(), [&name](const Language &each) { return each.name == name; });
     return found == languages().end() ? nullptr : &*found;
 }

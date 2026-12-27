@@ -22,6 +22,7 @@
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
 #include "documents/languages.h"
+#include "user_languages/language_key.h"
 #include "documents/questions.h"
 #include "documents/session_store.h"
 #include "files_on_disk/shown_path.h"
@@ -41,9 +42,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// session_commands.cpp 1.2.174
+// session_commands.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: Sessions with the languages of the user
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: On Windows a path of Windows is one of its own
 // v0.3.126: The session of now, and writing it when the window closes; the extension through session_file
@@ -76,8 +78,23 @@ QString listed(const QStringList &names)
     return text;
 }
 
+// The language of the program that has this text in the menu; empty when there is none.
+QString languageWith(const QString &menuText)
+{
+    const std::vector<LanguageInfo> &all = languages::all();
+    const auto found = std::find_if(all.begin(), all.end(), [&menuText](const LanguageInfo &each) { return menuText == QLatin1String(each.menuText); });
+    return found == all.end() ? QString() : found->name;
+}
+
 QString menuTextOf(const QString &language)
 {
+    if (language == user_language_key::scratch)
+        return QStringLiteral("User-Defined");
+    if (user_language_key::isOne(language)) {
+        // One with the name of a language of the program keeps its key.
+        const QString name = user_language_key::nameIn(language);
+        return languageWith(name).isEmpty() ? name : language;
+    }
     const LanguageInfo *info = languages::find(language);
     return QLatin1String((info == nullptr ? languages::all().front() : *info).menuText);
 }
@@ -158,11 +175,14 @@ Document *SessionCommands::open(const SessionTab &tab, const QString &path) cons
     Document *document = m_parts.files->read(path, tab.encoding);
     if (document == nullptr)
         return nullptr;
-    const std::vector<LanguageInfo> &all = languages::all();
-    const auto language = std::find_if(all.begin(), all.end(), [&tab](const LanguageInfo &each) { return tab.language == QLatin1String(each.menuText); });
+    QString language = languageWith(tab.language);
+    if (language.isEmpty() && tab.language == QLatin1String("User-Defined"))
+        language = user_language_key::scratch;
+    else if (language.isEmpty() && !tab.language.isEmpty())
+        language = user_language_key::isOne(tab.language) ? tab.language : user_language_key::of(tab.language);
     // Another one than the file has by itself was chosen by the user.
-    if (language != all.end() && language->name != document->language())
-        document->setLanguage(language->name, true);
+    if (!language.isEmpty() && languages::exists(language) && language != document->language())
+        document->setLanguage(language, true);
     document->setPinned(tab.isPinned);
     document->setTabColor(tab.tabColor);
     document->setReadOnly(tab.isReadOnly);

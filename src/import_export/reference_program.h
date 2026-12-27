@@ -20,9 +20,10 @@
 #include <QString>
 
 // --- Version ------------------------------------------------------------
-// reference_program.h 2.0.193
+// reference_program.h 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: The web pages about User Defined Languages
 // v2.0.193: Initial release
 
 namespace chrono_text {
@@ -33,6 +34,9 @@ namespace reference_program {
 
 inline const QString name = QStringLiteral("Notepad++");
 
+// Web pages of the reference program, without the "https:" before them.
+inline const QString languagesHelpPage = QStringLiteral("npp-user-manual.org/docs/user-defined-language-system/");
+inline const QString languagesCollectionPage = QStringLiteral("github.com/notepad-plus-plus/userDefinedLanguages");
+inline QString addressOf(const QString &page) { return QStringLiteral("https://") + page; }
 } // namespace reference_program
-
 } // namespace chrono_text

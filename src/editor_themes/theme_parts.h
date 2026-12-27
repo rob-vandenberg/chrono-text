@@ -7,9 +7,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// theme_parts.h 1.3.186
+// theme_parts.h 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: User Defined Languages
 // v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.160: Files with clear names and places
 // v1.2.155: Which of the two colors a part can have
@@ -50,7 +51,9 @@ struct General {
 };
 
 const std::vector<Language> &languages();
-// Null for a language that isn't in the table.
+// The parts of every language that the user makes: their names and numbers are those of the files of such a language.
+const Language &userLanguage();
+// One of the program or of the user; null for any other.
 const Language *language(const QString &name);
 const std::vector<General> &general();
 // Null when there is no such part.

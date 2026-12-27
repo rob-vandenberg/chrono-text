@@ -23,6 +23,8 @@
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/languages.h"
+#include "user_languages/language_key.h"
+#include "user_languages/user_languages.h"
 #include "chrono/look/scaled_style.h"
 #include "chrono_library.h"
 
@@ -34,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// language_menu.cpp 1.0.133
+// language_menu.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: The languages of the user stand at the end
 // v1.0.133: Uses the Chrono C++ library
 // v0.1.56: The languages it shows, in submenus or in one list
 // v0.1.46: Gives its menu
@@ -77,16 +80,7 @@ LanguageMenu::LanguageMenu(QMenuBar *menuBar, DocumentTabs *tabs)
         for (const LanguageInfo &language : languages::all()) {
             if (source != QLatin1String(language.menuText))
                 continue;
-            const QString name = language.name;
-            m_actions[name] = action;
-            action->setEnabled(true);
-            action->setCheckable(true);
-            markWorking(action);
-            m_group->addAction(action);
-            connect(action, &QAction::triggered, this, [this, name] {
-                if (Document *document = m_tabs->current(); document != nullptr)
-                    document->setLanguage(name, true);
-            });
+            addItem(language.name, action);
         }
     }
     letScroll(m_menu);  // all the languages in one list can be higher than the screen
@@ -105,8 +99,45 @@ LanguageMenu::LanguageMenu(QMenuBar *menuBar, DocumentTabs *tabs)
         else if (!m_places.empty() && m_after == nullptr)
             m_after = item;
     }
+    const auto scratch = std::find_if(actions.begin(), actions.end(), [](const QAction *action) { return action->data().toString() == QLatin1String("User-Defined"); });
+    if (scratch != actions.end())
+        addItem(user_language_key::scratch, *scratch);
+    for (const auto &[name, action] : m_actions)
+        markWorking(action);
+    connect(&UserLanguages::instance(), &UserLanguages::listChanged, this, &LanguageMenu::showUserLanguages);
+    showUserLanguages();
     connect(m_tabs, &DocumentTabs::currentChanged, this, &LanguageMenu::showMark);
     connect(m_tabs, &DocumentTabs::documentChanged, this, &LanguageMenu::showMark);
+    showMark();
+}
+
+void LanguageMenu::addItem(const QString &name, QAction *action)
+{
+    m_actions[name] = action;
+    action->setEnabled(true);
+    action->setCheckable(true);
+    m_group->addAction(action);
+    connect(action, &QAction::triggered, this, [this, name] {
+        if (Document *document = m_tabs->current(); document != nullptr)
+            document->setLanguage(name, true);
+        showMark();  // also when the tab had it already
+    });
+}
+
+void LanguageMenu::showUserLanguages()
+{
+    if (m_menu == nullptr)
+        return;
+    std::erase_if(m_actions, [this](const auto &entry) { return std::find(m_userItems.begin(), m_userItems.end(), entry.second) != m_userItems.end(); });
+    for (QAction *item : m_userItems)
+        delete item;
+    m_userItems.clear();
+    for (QString name : UserLanguages::instance().names()) {
+        const QString key = user_language_key::of(name);
+        QAction *item = m_menu->addAction(name.replace(QLatin1Char('&'), QLatin1String("&&")));
+        m_userItems.push_back(item);  // without a place among the keyboard shortcuts, which keep the items they start with
+        addItem(key, item);
+    }
     showMark();
 }
 

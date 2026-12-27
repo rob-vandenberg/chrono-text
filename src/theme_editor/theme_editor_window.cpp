@@ -36,6 +36,8 @@
 #include "import_export/reference_program.h"
 #include "theme_editor/theme_name_dialog.h"
 #include "theme_editor/theme_page.h"
+#include "user_languages/language_key.h"
+#include "user_languages/user_languages.h"
 #include "view/kept_window_places.h"
 
 #include <QCloseEvent>
@@ -55,9 +57,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_editor_window.cpp 2.0.196
+// theme_editor_window.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: User Defined Languages
 // v2.0.196: The Theme Editor asks first for which program a theme is exported
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.186: VS Code themes can be imported and exported; a theme whose name exists is overwritten or renamed
@@ -179,6 +182,14 @@ ThemeEditorWindow::ThemeEditorWindow(TextStyler &styler, QSettings &settings, QW
         showButtons();
         queueSearch();  // another theme has other parts
     });
+    connect(&UserLanguages::instance(), &UserLanguages::listChanged, this, [this] {
+        showUserLanguages();
+        showPage();
+    });
+    connect(&UserLanguages::instance(), &UserLanguages::changed, this, [this](const QString &key) {
+        if (key == m_languages.value(currentSection()))
+            showPage();
+    });
     connect(&styler, &TextStyler::themeInUseChanged, this, &ThemeEditorWindow::showThemes);
     connect(&styler, &TextStyler::themesChanged, this, &ThemeEditorWindow::showThemes);
     connect(m_themes, &QComboBox::activated, this, &ThemeEditorWindow::openTheme);
@@ -211,17 +222,19 @@ QPushButton *ThemeEditorWindow::cancelButton() const
     return m_buttons->cancelButton();
 }
 
-void ThemeEditorWindow::addLanguages()
+void ThemeEditorWindow::addLanguage(const QString &shown, const QString &name)
 {
     // A page is built when it is opened for the first time.
-    const auto add = [this](const QString &shown, const QString &name) {
-        auto *page = new QWidget;
-        auto *inside = new QVBoxLayout(page);
-        inside->setContentsMargins(0, 0, 0, 0);
-        m_languages.append(name);
-        addSection(shown, page);
-    };
-    add(QString(), QString());
+    auto *page = new QWidget;
+    auto *inside = new QVBoxLayout(page);
+    inside->setContentsMargins(0, 0, 0, 0);
+    m_languages.append(name);
+    addSection(shown, page);
+}
+
+void ThemeEditorWindow::addLanguages()
+{
+    addLanguage(QString(), QString());
     std::vector<std::pair<QString, QString>> all;
     for (const theme_parts::Language &language : theme_parts::languages()) {
         // Some themes name languages that the program doesn't show here.
@@ -232,9 +245,28 @@ void ThemeEditorWindow::addLanguages()
     }
     std::sort(all.begin(), all.end(), [](const auto &one, const auto &other) { return one.first.compare(other.first, Qt::CaseInsensitive) < 0; });
     for (const auto &[shown, name] : all)
-        add(shown, name);
+        addLanguage(shown, name);
+    showUserLanguages();
 }
 
+void ThemeEditorWindow::showUserLanguages()
+{
+    QStringList wanted;
+    for (const QString &name : UserLanguages::instance().names())
+        wanted.append(user_language_key::of(name));
+    const auto first = std::find_if(m_languages.begin(), m_languages.end(), user_language_key::isOne);
+    if (QStringList(first, m_languages.end()) == wanted)
+        return;
+    const QString open = m_languages.value(currentSection());
+    for (auto section = static_cast<int>(m_languages.size()) - 1; section >= 0 && user_language_key::isOne(m_languages[section]); --section) {
+        m_languages.removeAt(section);
+        removeSection(section);
+    }
+    for (const QString &key : std::as_const(wanted))
+        addLanguage(languages::shownName(key), key);
+    if (wanted.contains(open))
+        showLanguage(open);
+}
 void ThemeEditorWindow::showLanguage(const QString &name)
 {
     setCurrentSection(std::max(0, static_cast<int>(m_languages.indexOf(name))));

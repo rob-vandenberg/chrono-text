@@ -237,7 +237,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/session_store.cpp" line="+219"/>
+        <location filename="../src/documents/session_store.cpp" line="+220"/>
         <source>%1 (previous)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -317,17 +317,22 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/chrono_text_parts.cpp" line="+260"/>
+        <location filename="../src/import_export/chrono_text_parts.cpp" line="+300"/>
         <source>Import</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-133"/>
+        <location line="-155"/>
         <source>Not exported, because their theme files are damaged: %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+238"/>
+        <location line="+212"/>
+        <source>User Defined Language &quot;%1&quot;: a file in %2 can&apos;t be written</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+81"/>
         <source>Theme &quot;%1&quot;: the file %2 can&apos;t be written</source>
         <translation type="unfinished"></translation>
     </message>
@@ -426,12 +431,24 @@ Open it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+374"/>
+        <location filename="../src/main_window.cpp" line="+388"/>
         <source>Start or Stop Recording</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+663"/>
+        <location line="+295"/>
+        <source>User Defined Language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Your changes to a User Defined Language can&apos;t be written, and are lost when the program ends.
+
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+393"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2298,7 +2315,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/languages.cpp" line="+108"/>
+        <location filename="../src/documents/languages.cpp" line="+109"/>
         <location filename="../src/menus/language_menu.cpp" line="+1"/>
         <source>None (Normal Text)</source>
         <translation type="unfinished"></translation>
@@ -2828,7 +2845,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+22"/>
         <source>JavaScript (embedded)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2838,7 +2855,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/languages.cpp" line="-38"/>
+        <location filename="../src/documents/languages.cpp" line="-43"/>
         <location filename="../src/menus/language_menu.cpp" line="+1"/>
         <source>SAS</source>
         <translation type="unfinished"></translation>
@@ -2990,11 +3007,12 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>Chrono Text User Defined Languages Collection</source>
+        <source>%1 User Defined Languages Collection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location filename="../src/documents/languages.cpp" line="+27"/>
+        <location filename="../src/menus/language_menu.cpp" line="+1"/>
         <source>User-Defined</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3289,13 +3307,14 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location filename="../src/language_editor/language_style_dialog.cpp" line="+80"/>
+        <location filename="../src/settings_pages/theme_choice_page.cpp" line="+2"/>
         <location filename="../src/theme_editor/theme_page.cpp" line="+12"/>
         <source>Only monospaced</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location filename="../src/settings_pages/theme_choice_page.cpp" line="+2"/>
         <location filename="../src/theme_editor/theme_page.cpp" line="-10"/>
         <source>Font size:</source>
         <translation type="unfinished"></translation>
@@ -5042,7 +5061,7 @@ Open it?</source>
 <context>
     <name>StatusBar</name>
     <message>
-        <location filename="../src/documents/languages.cpp" line="-96"/>
+        <location filename="../src/documents/languages.cpp" line="-123"/>
         <source>Normal text file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5529,6 +5548,16 @@ Open it?</source>
     <message>
         <location line="+1"/>
         <source>Zig source file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>User Defined language file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>User Defined language file - %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6495,7 +6524,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/style_names.cpp" line="+43"/>
+        <location filename="../src/theme_editor/style_names.cpp" line="+45"/>
         <source>Your own tags, list %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6556,7 +6585,7 @@ Open it?</source>
     </message>
     <message>
         <location line="+12"/>
-        <location line="+609"/>
+        <location line="+635"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="+340"/>
         <location line="+75"/>
         <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+513"/>
@@ -6564,7 +6593,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-607"/>
+        <location line="-633"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="+1"/>
         <source>Unknown escape sequences</source>
         <translation type="unfinished"></translation>
@@ -6580,7 +6609,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+36"/>
         <location line="+28"/>
         <location line="+30"/>
         <location line="+28"/>
@@ -6754,7 +6783,8 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-583"/>
+        <location line="-609"/>
+        <location line="+26"/>
         <location line="+28"/>
         <location line="+30"/>
         <location line="+28"/>
@@ -6915,7 +6945,8 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-548"/>
+        <location line="-568"/>
+        <location line="+20"/>
         <location line="+28"/>
         <location line="+30"/>
         <location line="+28"/>
@@ -7035,7 +7066,8 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-582"/>
+        <location line="-616"/>
+        <location line="+34"/>
         <location line="+28"/>
         <location line="+30"/>
         <location line="+28"/>
@@ -7792,7 +7824,42 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location line="-403"/>
+        <source>Keywords, group %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location line="+1"/>
+        <source>Delimiter %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+42"/>
+        <source>Default style</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Comment lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Folding in code 1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Folding in code 2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Folding in comments</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+346"/>
         <location line="+13"/>
         <source>Names of properties</source>
         <translation type="unfinished"></translation>
@@ -10615,7 +10682,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/languages.cpp" line="+19"/>
+        <location filename="../src/documents/languages.cpp" line="-14"/>
         <source>Search results</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11267,9 +11334,37 @@ Continue?</source>
     </message>
 </context>
 <context>
+    <name>chrono_text::ExistingLanguageDialog</name>
+    <message>
+        <location filename="../src/language_editor/existing_language_dialog.cpp" line="+43"/>
+        <source>Import User Defined Language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>There is already a language with the name &quot;%1&quot;. Overwrite it, or rename the one you import?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Overwrite</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Rename</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>chrono_text::ExistingThemeDialog</name>
     <message>
-        <location filename="../src/import_export/chrono_text_parts.cpp" line="-105"/>
+        <location filename="../src/import_export/chrono_text_parts.cpp" line="-138"/>
         <location filename="../src/theme_editor/existing_theme_dialog.cpp" line="+62"/>
         <source>Import Theme</source>
         <translation type="unfinished"></translation>
@@ -12496,6 +12591,138 @@ Keep this file in editor?</source>
     </message>
 </context>
 <context>
+    <name>chrono_text::LanguageBox</name>
+    <message>
+        <location filename="../src/language_editor/language_boxes.cpp" line="+82"/>
+        <location line="+1"/>
+        <source>Styler</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::LanguageEditor</name>
+    <message>
+        <location filename="../src/language_editor/language_editor.cpp" line="+161"/>
+        <source>User language:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Create new...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Save as...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Rename</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Remove</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Import...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Export...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+145"/>
+        <source>Undock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-145"/>
+        <location line="+145"/>
+        <source>Dock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-144"/>
+        <source>Ignore case</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Ext.:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Extensions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+1"/>
+        <source>Transparency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <location filename="../src/language_editor/language_editor_windows.cpp" line="+109"/>
+        <source>User Defined Language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+53"/>
+        <location line="+5"/>
+        <source>Create New Language...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Save Current Language Name As...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Rename Current Language Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Remove the current language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Are you sure?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Export</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Before exporting, save your language definition by clicking &quot;Save as...&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Export to...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>User Defined Language (*.xml)</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>chrono_text::LanguageFields</name>
     <message>
         <location filename="../src/settings_pages/language_fields.cpp" line="+198"/>
@@ -12535,6 +12762,364 @@ Keep this file in editor?</source>
     <message>
         <location line="+24"/>
         <source>&quot;%1&quot; is also your own extension for %2. It counts for %3, where you added it last.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::LanguageNameDialog</name>
+    <message>
+        <location filename="../src/language_editor/language_name_dialog.cpp" line="+45"/>
+        <source>Name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+30"/>
+        <source>This name is used by another language, please give another one.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::LanguageStyleDialog</name>
+    <message>
+        <location filename="../src/language_editor/language_style_dialog.cpp" line="-3"/>
+        <location line="+1"/>
+        <source>Transparent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Bold</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Italic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Underline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Styler Dialog</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>Font options</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Size:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+7"/>
+        <source>Foreground color:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-6"/>
+        <location line="+7"/>
+        <source>Background color:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Nesting</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Delimiter %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Keyword %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Comment</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Comment line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Operators 1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Operators 2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Numbers</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::LanguageTabs</name>
+    <message>
+        <location filename="../src/language_editor/language_tabs.cpp" line="+61"/>
+        <source>Folder &amp; Default</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Keywords Lists</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Comment &amp; Number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Operators &amp; Delimiters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+63"/>
+        <source>Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>User Defined Languages online help</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Default style</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Fold compact (fold empty lines too)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Folding in comment style</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Folding in code 1 style</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Folding in code 2 style (separators needed)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <location line="+59"/>
+        <location line="+7"/>
+        <location line="+44"/>
+        <source>Open:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-108"/>
+        <source>Middle:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location line="+57"/>
+        <location line="+6"/>
+        <location line="+45"/>
+        <source>Close:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-98"/>
+        <source>1st group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>2nd group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>3rd group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>4th group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>5th group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>6th group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>7th group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>8th group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Prefix mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+26"/>
+        <source>Line comment position</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Allow anywhere</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Force at beginning of line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Allow preceding whitespace</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Allow folding of comments</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Comment line style</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Continue character:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Comment style</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Number style</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Prefix 1:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Extras 1:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Suffix 1:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Range:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Prefix 2:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Extras 2:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Suffix 2:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Decimal separator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Dot</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Comma</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Both</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Operators style</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Operators 1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Operators 2 (separators required)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Delimiter %1 style</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Escape:</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -12609,7 +13194,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+221"/>
+        <location filename="../src/preferences.cpp" line="+225"/>
         <source>Imported settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13049,17 +13634,17 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::SessionCommands</name>
     <message>
-        <location filename="../src/sessions/session_commands.cpp" line="+75"/>
+        <location filename="../src/sessions/session_commands.cpp" line="+76"/>
         <source>and %1 more</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+69"/>
+        <location line="+84"/>
         <source>These files can&apos;t be opened, or aren&apos;t there any more:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+37"/>
         <source>Load Session</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13219,7 +13804,7 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::ThemeEditorWindow</name>
     <message>
-        <location filename="../src/theme_editor/theme_editor_window.cpp" line="+107"/>
+        <location filename="../src/theme_editor/theme_editor_window.cpp" line="+109"/>
         <source>Chrono Text theme (*.json)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13229,7 +13814,7 @@ The settings of now would replace those in the folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+293"/>
+        <location line="+322"/>
         <source>Export Theme</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13323,7 +13908,7 @@ The settings of now would replace those in the folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-253"/>
+        <location line="-282"/>
         <source>Export to...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13333,7 +13918,7 @@ The settings of now would replace those in the folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+254"/>
+        <location line="+283"/>
         <source>It is the theme in high-contrast dark. That becomes &quot;%1&quot; again.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13512,7 +14097,7 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::ThemeSample</name>
     <message>
-        <location filename="../src/theme_editor/theme_sample.cpp" line="+667"/>
+        <location filename="../src/theme_editor/theme_sample.cpp" line="+684"/>
         <source>This belongs to %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13555,6 +14140,21 @@ The settings of now would replace those in the folder.</source>
     <message>
         <location line="+1"/>
         <source>More buttons</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::UserLanguageCommands</name>
+    <message>
+        <location filename="../src/user_languages/user_language_commands.cpp" line="+209"/>
+        <source>User Defined Language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>The file can&apos;t be written. Your changes are still there.
+
+%1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

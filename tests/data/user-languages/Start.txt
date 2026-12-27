@@ -1,0 +1,11 @@
+# comment <b>bold # not</b> +
+goes on &
+ # not at the start
+;; two # in !! rest a apple
+<b>x <!-- c --> ``q ^`` <i>w</b> z</i> ~~ y </b>
+<b>
+# inside </b>
+end</b> @ to the line end
+= -> %5 %x b=a
+(* never --> *) <!-- *) -->
+@

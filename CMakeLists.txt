@@ -1,10 +1,10 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 2.0.196 LANGUAGES CXX)
+project(chrono-text VERSION 2.0.197 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 2.0.196
-
+# CMakeLists.txt 2.0.197
 # --- Version history ----------------------------------------------------
+# v2.0.197: User Defined Languages: src/user_languages, src/language_editor, test_user_languages, test_language_editor, language_styles; library 7.1.112
 # v2.0.196: The Theme Editor asks for which program a theme is exported: theme_target_dialog; library 7.1.111
 # v2.0.195: The files with shortcuts of the two other programs have the formats of those programs
 # v2.0.194: Ctrl+Shift+R starts and stops recording, the Import window names the program; library 7.1.110
@@ -242,8 +242,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.111.tar.gz
-    URL_HASH SHA256=7454b5fe32f7329d22cae5b18cffca450db5914610a1566c12d078d4dc680872)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.112.tar.gz
+    URL_HASH SHA256=cb3ee60b941a5e3cb5310c17f8c0a571874410c160b977003bda0ef8337a5be6)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()
@@ -257,6 +257,22 @@ add_library(chrono_text_core STATIC
     src/application_setup.cpp
     src/fixed_places.cpp
     src/language_switch.cpp
+    src/user_languages/language_fields.cpp
+    src/user_languages/language_looks.cpp
+    src/user_languages/language_rules.cpp
+    src/user_languages/language_scanner.cpp
+    src/user_languages/theme_languages.cpp
+    src/user_languages/user_language_commands.cpp
+    src/user_languages/user_language_file.cpp
+    src/user_languages/user_language_lexer.cpp
+    src/user_languages/user_languages.cpp
+    src/language_editor/existing_language_dialog.cpp
+    src/language_editor/language_boxes.cpp
+    src/language_editor/language_editor.cpp
+    src/language_editor/language_editor_windows.cpp
+    src/language_editor/language_name_dialog.cpp
+    src/language_editor/language_style_dialog.cpp
+    src/language_editor/language_tabs.cpp
     src/license_file.cpp
     src/single_instance.cpp
     src/instance_start.cpp
@@ -379,6 +395,7 @@ add_library(chrono_text_core STATIC
     src/theme_editor/theme_target_dialog.cpp
     src/theme_editor/theme_page.cpp
     src/theme_editor/theme_sample.cpp
+    src/theme_editor/user_language_sample.cpp
     src/theme_editor/sample_marks.cpp
     src/theme_editor/sample_pieces.cpp
     src/theme_editor/sample_spot.cpp
@@ -733,6 +750,17 @@ target_compile_options(test_status_bar PRIVATE ${CHRONO_TEXT_WARNINGS})
 target_link_libraries(test_status_bar PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_status_bar COMMAND test_status_bar)
 set_tests_properties(test_status_bar PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_user_languages tests/test_user_languages.cpp)
+target_compile_options(test_user_languages PRIVATE ${CHRONO_TEXT_WARNINGS})
+target_compile_definitions(test_user_languages PRIVATE CHRONO_TEXT_USER_LANGUAGES="${CMAKE_CURRENT_SOURCE_DIR}/tests/data/user-languages")
+target_link_libraries(test_user_languages PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_user_languages COMMAND test_user_languages)
+set_tests_properties(test_user_languages PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+# Prints how the program colors and folds a text in a language of the user; no test of its own.
+add_executable(language_styles tests/language_styles.cpp)
+target_compile_options(language_styles PRIVATE ${CHRONO_TEXT_WARNINGS})
+target_link_libraries(language_styles PRIVATE chrono_text_core)
 
 add_executable(test_languages tests/test_languages.cpp)
 target_compile_options(test_languages PRIVATE ${CHRONO_TEXT_WARNINGS})
@@ -1280,6 +1308,12 @@ if(UNIX AND NOT APPLE)
         set_tests_properties(test_kept_window_places_${kind} PROPERTIES TIMEOUT 60 SKIP_RETURN_CODE 77)
     endforeach()
 endif()
+
+add_executable(test_language_editor tests/test_language_editor.cpp tests/theme_editor_fixture.cpp)
+target_compile_options(test_language_editor PRIVATE ${CHRONO_TEXT_WARNINGS})
+target_link_libraries(test_language_editor PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_language_editor COMMAND test_language_editor)
+set_tests_properties(test_language_editor PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_SOURCE_DIR}/tests/data/screen_1920x1080.json")
 
 add_executable(test_theme_editor_parts tests/test_theme_editor_parts.cpp tests/theme_editor_fixture.cpp)
 target_compile_options(test_theme_editor_parts PRIVATE ${CHRONO_TEXT_WARNINGS})

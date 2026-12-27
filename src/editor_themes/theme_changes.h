@@ -20,13 +20,15 @@
 #include "editor_themes/layered_theme.h"
 #include "editor_themes/text_theme.h"
 
+#include <functional>
 #include <map>
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// theme_changes.h 2.0.187
+// theme_changes.h 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: A change that is in the file already
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.186: VS Code themes can be imported and exported
 // v1.2.160: Files with clear names and places
@@ -58,6 +60,11 @@ public:
     static bool hasDefault(const QString &name);
 
     void change(const QString &name, const LayeredTheme &theme);
+    // Something was written in the file of the theme: it is in what was saved and in what the user has now, so that it is no unsaved change. A theme
+    // without a file has it as a change like any other.
+    void changeSaved(const QString &name, const std::function<void(LayeredTheme &)> &one);
+    // Called after such a change, which didn't come from the Theme Editor.
+    void setTellChanged(std::function<void()> tell) { m_tellChanged = std::move(tell); }
     // Shows a theme that has no file yet; save() makes it.
     void add(const QString &name, const LayeredTheme &theme);
     // Whether it has no file yet.
@@ -93,6 +100,7 @@ private:
 
     TextStyler &m_styler;
     std::map<QString, Entry> m_entries;
+    std::function<void()> m_tellChanged;
 };
 
 } // namespace chrono_text

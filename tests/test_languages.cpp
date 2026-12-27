@@ -16,9 +16,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_languages.cpp 0.1.65
+// test_languages.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: User-Defined can be chosen
 // v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.57: The file types of the dialogs
 // v0.0.16: Initial release
@@ -133,7 +134,7 @@ void TestLanguages::theMenuHasTheLettersInOrder()
     QCOMPARE(texts, QStringList({"None (Normal Text)", "|", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "KIXtart", "L", "M",
                                  "N", "O", "P", "R", "S", "T", "V", "XML", "YAML", "Zig", "|", "User Defined Language", "User-Defined"}));
     QVERIFY(m_window->languageMenuItems()->action("normal")->isChecked());
-    QVERIFY(!menu->actions().back()->isEnabled());  // the User Defined Languages come later
+    QVERIFY(menu->actions().back()->isEnabled());
 }
 
 void TestLanguages::openingAFileShowsItsLanguage()

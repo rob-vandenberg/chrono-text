@@ -35,7 +35,10 @@
 #include "search_results/found_text.h"
 #include "search_results/result_look.h"
 #include "settings/installed_fonts.h"
-
+#include "user_languages/language_key.h"
+#include "user_languages/user_language.h"
+#include "user_languages/user_language_lexer.h"
+#include "user_languages/user_languages.h"
 #include <ILexer.h>
 #include <Lexilla.h>
 #include <ScintillaEditBase.h>
@@ -48,9 +51,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 2.0.189
+// text_styler.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: User Defined Languages have a lexer of our own and a look in every theme
 // v2.0.189: Activate theme after import in File > Import...; library 7.1.105
 // v2.0.188: Preview in File > Import...; library 7.1.104
 // v1.3.186: Every part of the text area can differ per language
@@ -209,8 +213,15 @@ QByteArray wordsOf(const TextTheme &theme, const QString &language, const QStrin
     return words.trimmed().toUtf8();
 }
 
-void setLexer(ScintillaEditBase *area, const TextTheme &theme, const LexerSetup &setup)
+void setLexer(ScintillaEditBase *area, const TextTheme &theme, const QString &language)
 {
+    if (user_language_key::isOne(language)) {
+        area->send(SCI_SETILEXER, 0, reinterpret_cast<Scintilla::sptr_t>(user_language_lexer::make(UserLanguages::instance().rules(language))));
+        area->send(SCI_STARTSTYLING, 0);  // from the start again: the rules can be others for the same text
+        folding::setCanFold(area, true);
+        return;
+    }
+    const LexerSetup setup = lexerSetup(language);
     Scintilla::ILexer5 *lexer = setup.lexer.isEmpty() ? nullptr : CreateLexer(setup.lexer.toUtf8().constData());
     if (setup.lexer == QLatin1String("escseq"))
         lexer = escape_sequence_lexer::around(lexer);
@@ -242,12 +253,22 @@ void setLexer(ScintillaEditBase *area, const TextTheme &theme, const LexerSetup 
     }
 }
 
-// Whether the lexers get the same words from both themes.
+// Whether the lexers get the same words from both themes. Those of the user don't get any from a theme.
 bool hasSameWords(const TextTheme &one, const TextTheme &other)
 {
     const auto same = [](const ThemeStyle &a, const ThemeStyle &b) { return a.keywordClass == b.keywordClass && a.extraWords == b.extraWords; };
-    return std::equal(one.lexers.begin(), one.lexers.end(), other.lexers.begin(), other.lexers.end(), [&same](const LexerTheme &a, const LexerTheme &b) {
-        return a.name == b.name && std::equal(a.styles.begin(), a.styles.end(), b.styles.begin(), b.styles.end(), same);
+    const auto ofProgram = [](const TextTheme &theme) {
+        std::vector<const LexerTheme *> lexers;
+        for (const LexerTheme &lexer : theme.lexers) {
+            if (!user_language_key::isOne(lexer.name))
+                lexers.push_back(&lexer);
+        }
+        return lexers;
+    };
+    const std::vector<const LexerTheme *> ones = ofProgram(one);
+    const std::vector<const LexerTheme *> others = ofProgram(other);
+    return std::equal(ones.begin(), ones.end(), others.begin(), others.end(), [&same](const LexerTheme *a, const LexerTheme *b) {
+        return a->name == b->name && std::equal(a->styles.begin(), a->styles.end(), b->styles.begin(), b->styles.end(), same);
     });
 }
 
@@ -324,6 +345,15 @@ void applyThemeStyles(ScintillaEditBase *area, const TextTheme &theme, const QSt
         for (const int style : setup.filledStyles)
             area->send(SCI_STYLESETEOLFILLED, static_cast<Scintilla::uptr_t>(style), 1);
     }
+    // Those of the user have the same numbers everywhere. The white space between the words looks as the words without a look of their own.
+    const bool isOfUser = user_language_key::isOne(language);
+    if (const LexerTheme *own = isOfUser ? theme.lexer(language) : nullptr) {
+        for (const ThemeStyle &style : own->styles) {
+            applyStyle(area, style.id, style);
+            if (style.id == user_style::normal)
+                applyStyle(area, user_style::whiteSpace, style);
+        }
+    }
     // The list of search results gets its styles from the program.
     const bool isResults = language == result_look::language;
     if (const LexerTheme *results = isResults ? theme.lexer(language) : nullptr) {
@@ -335,7 +365,7 @@ void applyThemeStyles(ScintillaEditBase *area, const TextTheme &theme, const QSt
             area->send(SCI_STYLESETEOLFILLED, static_cast<Scintilla::uptr_t>(header), 1);
     }
     // Text without a lexer, the DOS style, has one style of its own in the theme.
-    if (const LexerTheme *plain = setup.lexer.isEmpty() && !isResults ? theme.lexer(language) : nullptr; plain != nullptr && !plain->styles.empty()) {
+    if (const LexerTheme *plain = setup.lexer.isEmpty() && !isResults && !isOfUser ? theme.lexer(language) : nullptr; plain != nullptr && !plain->styles.empty()) {
         const ThemeStyle &style = plain->styles.front();
         applyStyle(area, defaultStyle, style);
         applyStyle(area, 0, style);
@@ -356,7 +386,7 @@ void applyThemeStyles(ScintillaEditBase *area, const TextTheme &theme, const QSt
 void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QString &language)
 {
     // The lexer colours the text as it is drawn, a screen at a time, so a very large file opens without a wait.
-    setLexer(area, theme, lexerSetup(language));
+    setLexer(area, theme, language);
     applyThemeStyles(area, theme, language);
 }
 
@@ -408,6 +438,7 @@ TextStyler::TextStyler(DocumentTabs *tabs, TextMode mode, ModeThemes themes, Tex
 {
     m_tabs->setBorder(m_look.margins.border);
     useOwnExtensions();
+    useDarkLanguages();
     connect(m_tabs, &DocumentTabs::documentAdded, this, [this](Document *document) {
         if (document->textAreas().size() == 1)
             style(document);
@@ -429,6 +460,12 @@ TextStyler::TextStyler(DocumentTabs *tabs, TextMode mode, ModeThemes themes, Tex
         std::erase_if(m_applied, [&open](const auto &entry) { return std::find(open.begin(), open.end(), entry.first) == open.end(); });
     });
     connect(&InstalledFonts::instance(), &InstalledFonts::changed, this, &TextStyler::showFontsAgain);
+    connect(&UserLanguages::instance(), &UserLanguages::changed, this, [this](const QString &key) {
+        for (Document *document : m_tabs->documents()) {
+            if (document->shownLanguage() == key)
+                style(document);
+        }
+    });
     for (Document *document : m_tabs->documents())
         style(document);
 }
@@ -454,7 +491,50 @@ const TextTheme &TextStyler::theme(const QString &language) const
 
 TextTheme TextStyler::ownTheme() const
 {
-    return all_styles::applied(m_written, m_allStyles);
+    return all_styles::applied(withLaidOver(m_written), m_allStyles);
+}
+
+TextTheme TextStyler::withLaidOver(const TextTheme &theme) const
+{
+    TextTheme result = theme;
+    for (const auto &[key, values] : m_laidOver) {
+        // What the layers above it give, then its own.
+        LexerTheme look = *theme.lexer(user_language_key::anyOne);
+        look.name = key;
+        for (ThemeStyle &style : look.styles) {
+            const auto found = values.parts.find(style.id);
+            if (found == values.parts.end())
+                continue;
+            const PartValues &part = found->second;
+            if (part.text)
+                style.writtenForeground = part.text;
+            if (part.background)
+                style.writtenBackground = part.background;
+            style.countedColours = (style.writtenForeground ? 1 : 0) | (style.writtenBackground ? 2 : 0);
+            style.countColours();
+            style.fontName = part.font.value_or(style.fontName);
+            style.fontSize = part.size ? part.size : style.fontSize;
+            style.fontStyle = part.style ? part.style : style.fontStyle;
+        }
+        const auto known = std::find_if(result.lexers.begin(), result.lexers.end(), [&key](const LexerTheme &each) { return each.name == key; });
+        if (known == result.lexers.end()) {
+            result.lexers.push_back(std::move(look));
+        } else {
+            look.globals = known->globals;
+            look.hasSelectionText = known->hasSelectionText;
+            *known = std::move(look);
+        }
+    }
+    return result;
+}
+
+void TextStyler::showLanguage(const QString &key, const std::optional<LanguageValues> &values)
+{
+    if (values)
+        m_laidOver[key] = *values;
+    else
+        m_laidOver.erase(key);
+    use(TextTheme(m_written));
 }
 
 void TextStyler::showMode(TextMode mode)
@@ -463,9 +543,11 @@ void TextStyler::showMode(TextMode mode)
         return;
     const QString before = themeInUse();
     m_mode = mode;
+    useDarkLanguages();
     setTheme(shownTheme());
     if (themeInUse() != before)
         emit themeInUseChanged();
+    emit modeChanged();
 }
 
 const ModeThemes &TextStyler::modeThemes() const
@@ -509,6 +591,12 @@ const QString &TextStyler::themeInUse() const
     return m_themes.of(m_mode);
 }
 
+// Which language of the user a file has can depend on the mode.
+void TextStyler::useDarkLanguages() const
+{
+    UserLanguages::instance().setDark(m_mode == TextMode::Dark || m_mode == TextMode::HighContrastDark);
+}
+
 // The theme's extra extensions become the first step of recognising a file's language.
 void TextStyler::useOwnExtensions() const
 {
@@ -537,8 +625,9 @@ void TextStyler::use(const TextTheme &theme)
     const std::map<QString, TextTheme> beforeInLanguages = std::move(m_ofLanguages);
     const bool isWrittenOtherwise = theme != m_written;
     m_written = theme;
-    m_theme = shownAs(m_written, m_allStyles, m_textFont);
-    m_ofLanguages = shownInLanguages(m_written, m_allStyles, m_textFont);
+    const TextTheme complete = withLaidOver(m_written);
+    m_theme = shownAs(complete, m_allStyles, m_textFont);
+    m_ofLanguages = shownInLanguages(complete, m_allStyles, m_textFont);
     if (m_theme == before && m_ofLanguages == beforeInLanguages) {
         // It looks the same, but what the theme sets itself can differ, such as a font the computer lacks: Preferences shows that.
         if (isWrittenOtherwise)

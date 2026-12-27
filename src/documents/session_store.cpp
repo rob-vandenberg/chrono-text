@@ -24,6 +24,7 @@
 #include "documents/document_tabs.h"
 #include "documents/encoding_detection.h"
 #include "documents/languages.h"
+#include "user_languages/language_key.h"
 #include "documents/large_files.h"
 #include "documents/text_place.h"
 
@@ -41,9 +42,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// session_store.cpp 0.3.128
+// session_store.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: A language of the user that is gone is recognized anew
 // v0.3.128: A tab with unsaved changes goes to another instance through a copy
 // v0.2.92: Large files
 // v0.2.90: Restore Previous Session
@@ -263,9 +265,10 @@ Document *SessionStore::makeIn(DocumentTabs *tabs, std::map<Document *, QJsonObj
     const int lineEnding = tab.value(QStringLiteral("lineEnding")).toInt(-1);
     if (lineEnding == SC_EOL_CRLF || lineEnding == SC_EOL_CR || lineEnding == SC_EOL_LF)
         document->setLineEnding(lineEnding);
-    // The language the tab had, also one the user chose; a tab older than the languages gets it recognised.
-    if (tab.contains(QStringLiteral("language")))
-        document->setLanguage(tab.value(QStringLiteral("language")).toString(), tab.value(QStringLiteral("languageChosen")).toBool());
+    // The language the tab had, also one the user chose; a tab older than the languages gets it recognised, and one whose language of the user is gone.
+    const QString language = tab.value(QStringLiteral("language")).toString();
+    if (tab.contains(QStringLiteral("language")) && (!user_language_key::isOne(language) || languages::exists(language)))
+        document->setLanguage(language, tab.value(QStringLiteral("languageChosen")).toBool());
     else if (!path.isEmpty())
         document->setLanguage(languages::recognise(path, document->bytes()));
     if (const QString backup = tab.value(QStringLiteral("backup")).toString(); isAtStart && !backup.isEmpty())

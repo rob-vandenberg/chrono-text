@@ -13,3 +13,4 @@ Every design decision approved by the owner, one file per decision in `decisions
 9. [D-009](decisions/D-009.md) Ctrl+Shift+R, and the names of programs with shortcuts (27 December 2026).
 10. [D-010](decisions/D-010.md) The shortcuts of another program in the format of that program (27 December 2026).
 11. [D-011](decisions/D-011.md) The Theme Editor asks first for which program a theme is exported (27 December 2026).
+12. [D-012](decisions/D-012.md) User Defined Languages, with their colors in the themes (27 December 2026).

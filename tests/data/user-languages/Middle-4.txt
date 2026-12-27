@@ -1,0 +1,54 @@
+a _IF    
+	
+FI   ELSE FI 	 x x
+more 
+ done FI
+
+ 
+_
+proc _   IFOD
+rescue
+ 
+  done-5
+	 
+  
+OD done proc
+FI rescue     a
+more proc  rescue x+x     
+ OD
+done IF     FI proc
+b
+5-5
+rescue rescue rescue
+x+x _a x+x proc IF
+
+   rescue x DOx 
+
+ELSE 
+5-5   
+
+  rescue 
+ 
+ IF morex OD
+x+xrescueOD proc ' 
+
+proc ODDO 
+
+	IF a
+IF 
+ a 
+'  b
+x+x done procmore  note FI done 
+ ELSE 
+ 
+ rescue IF rescue _  
+rescue
+done' DO x+x OD
+done
+  
+
+a   5-5 -5
+	 -5
+done IF 
+ ' rescue IF
+FI 

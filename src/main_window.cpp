@@ -78,6 +78,10 @@
 #include "chrono/sections_window/pages/c_key_question.h"
 #include "documents/text_editing.h"
 #include "documents/text_styler.h"
+#include "chrono/dialog/c_dialog_box.h"
+#include "language_editor/language_editor_windows.h"
+#include "user_languages/user_language_commands.h"
+#include "user_languages/user_languages.h"
 #include "documents/whole_line.h"
 #include "search/brackets.h"
 #include "search/character_range_window.h"
@@ -108,9 +112,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 2.0.194
+// main_window.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: User Defined Languages
 // v2.0.194: Ctrl+Shift+R starts and stops recording (D-009)
 // v1.3.186: High contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.3.180: The windows for files, folders, colors and printing keep their size and place in its settings
@@ -254,6 +259,9 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
         if (m_settings != nullptr)
             chrono_text::text_scaling::keep(*m_settings, level);
     });
+    // The languages of the user are there before the tabs that have them.
+    m_userLanguages = new chrono_text::UserLanguageCommands(m_tabs, m_styler, m_settings, this);
+    m_userLanguages->readFiles();
     m_editing = new chrono_text::TextEditing(m_tabs, chrono_text::keptTypingRules(settings), chrono_text::keptIndentation(settings));
     // Before the tabs of the last time come back.
     const chrono_text::LanguageSettings languages = chrono_text::keptLanguageSettings(settings);
@@ -312,6 +320,13 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_incremental = new chrono_text::IncrementalSearch(m_tabs, m_styler, m_settings, column, actionFor(Command::FindNext), actionFor(Command::FindPrevious), this);
     m_incremental->setRegionalFormats(m_regionalFormats);
     m_languageMenu = new chrono_text::LanguageMenu(menuBar(), m_tabs);
+    if (QAction *define = actionFor(Command::DefineLanguage); m_settings == nullptr) {
+        define->setEnabled(false);
+    } else {
+        define->setCheckable(true);
+        m_languageEditor = new chrono_text::LanguageEditorWindows(*m_userLanguages, *m_styler, *m_settings, this);
+        connect(m_languageEditor, &chrono_text::LanguageEditorWindows::openChanged, define, &QAction::setChecked);
+    }
     m_lineEndingMenu = new chrono_text::LineEndingMenu(menuBar(), m_tabs);
     m_beginEndSelect = new chrono_text::BeginEndSelect(m_tabs, actionFor(Command::BeginEndSelect), actionFor(Command::BeginEndSelectColumn), this);
     m_encodingMenu = new chrono_text::EncodingMenu(menuBar(), m_tabs, new chrono_text::EncodingCommands(m_files, this));
@@ -393,6 +408,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     // Log out, where the desktop asks its programs first. Direct: the session manager waits for the answer.
     connect(qApp, &QGuiApplication::commitDataRequest, this, [this](QSessionManager &manager) {
         if (!asksAtLogOut() || !manager.allowsInteraction()) {
+            m_userLanguages->saveAll();
             if (m_session != nullptr)
                 m_session->storeNow();
             return;
@@ -627,7 +643,7 @@ bool MainWindow::askBeforeLogOut()
 {
     if (m_session != nullptr)
         m_session->storeNow();  // whatever happens while the questions are open, the texts come back
-    m_hasAnsweredLogOut = m_files->closeForExit();
+    m_hasAnsweredLogOut = saveLanguages() && m_files->closeForExit();
     return m_hasAnsweredLogOut;
 }
 
@@ -660,12 +676,28 @@ bool MainWindow::exit()
     return isClosed;
 }
 
+bool MainWindow::saveLanguages()
+{
+    using Box = CDialogBox;
+    if (m_userLanguages->saveAll())
+        return true;
+    const Box::Button discard(Box::Discard);
+    return Box::ask(tr("User Defined Language"),
+                    tr("Your changes to a User Defined Language can't be written, and are lost when the program ends.\n\n%1").arg(QDir::toNativeSeparators(chrono_text::UserLanguages::folder())),
+                    Box::Type::Critical, {{discard}, {Box::Cancel}}, this, Box::Cancel)
+           == discard;
+}
+
 void MainWindow::closeEvent(QCloseEvent *event)
 {
     // Closing the window, not Exit: into the system tray when the settings say so.
     if (!m_isExiting && m_tray->closesToTray()) {
         event->ignore();
         m_tray->hideWindow();
+        return;
+    }
+    if (!(m_hasAnsweredLogOut && m_isQuitting) && !saveLanguages()) {
+        event->ignore();
         return;
     }
     const chrono_text::FileSettings &settings = m_files->settings();
@@ -867,6 +899,15 @@ void MainWindow::run(Command command)
         return;
     case Command::ThemeEditor:
         emit themeEditorAsked();
+        return;
+    case Command::DefineLanguage:
+        m_languageEditor->isOpen() ? m_languageEditor->close() : m_languageEditor->open();
+        return;
+    case Command::OpenLanguageFolder:
+        chrono_text::UserLanguageCommands::openFolder(this);
+        return;
+    case Command::LanguageCollection:
+        chrono_text::UserLanguageCommands::openCollection();
         return;
     case Command::Import:
         emit importAsked();

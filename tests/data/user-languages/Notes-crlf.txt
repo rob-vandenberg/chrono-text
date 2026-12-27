@@ -1,0 +1,24 @@
+a
+// one
+// two
+// three
+b
+/* long
+more
+end */
+c {
+
+d // tail
+// x
+
+// y
+// z
+}
+
+
+/* q */
+/* r */
+// s
+e
+// t
+f

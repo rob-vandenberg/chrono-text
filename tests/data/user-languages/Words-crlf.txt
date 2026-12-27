@@ -1,0 +1,16 @@
+SELECT a From b ORDER
+   by c group by d GROUP
+ by e order x
+begin
+  repeat REM not here
+  REM {{{ here begin
+  -- === mid
+  -- }}}
+otherwise
+  sysobj.sysa and or, NOT x:=1 := 2
+  until end
+end
+in to thing in   to
+{* {{{ one
+ }}} two *} begin [a [b (x. and select] end) c] tail
+(from [y] END x) end

@@ -31,9 +31,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// edited_theme.cpp 2.0.187
+// edited_theme.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: User Defined Languages
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Every part of the text area can differ per language; VS Code themes can be imported and exported
 // v1.2.160: Files with clear names and places
@@ -155,6 +156,7 @@ EditedTheme::EditedTheme(TextStyler &styler, QSettings &settings, QObject *paren
     , m_changes(styler)
     , m_savedAll(styler.allStyles())
 {
+    m_changes.setTellChanged([this] { emit changed(); });
     open(styler.themeInUse());
 }
 

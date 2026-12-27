@@ -23,7 +23,8 @@
 #include "documents/own_words.h"
 
 #include "search_results/result_look.h"
-
+#include "user_languages/language_key.h"
+#include "user_languages/user_languages.h"
 #include <QCoreApplication>
 #include <QFile>
 #include <QFileInfo>
@@ -32,9 +33,10 @@
 #include <QXmlStreamReader>
 
 // --- Version ------------------------------------------------------------
-// languages.cpp 0.2.93
+// languages.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: Knows the languages of the user
 // v0.2.93: The folder of the settings can be another one
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.72: The list of search results
@@ -207,6 +209,11 @@ const std::vector<LanguageInfo> &all()
     return table;
 }
 
+bool exists(const QString &name)
+{
+    return user_language_key::isOne(name) ? UserLanguages::instance().find(name) != nullptr : find(name) != nullptr;
+}
+
 const LanguageInfo *find(const QString &name)
 {
     for (const LanguageInfo &language : all()) {
@@ -222,12 +229,20 @@ QString shownName(const QString &name)
         return QCoreApplication::translate("Menu", "JavaScript (embedded)");
     if (name == result_look::language)
         return QCoreApplication::translate("ThemeEditor", "Search results");
+    if (name == user_language_key::scratch)
+        return QCoreApplication::translate("Menu", "User-Defined");
+    if (user_language_key::isOne(name))
+        return user_language_key::nameIn(name);
     const LanguageInfo *language = find(name);
     return language == nullptr ? name : QCoreApplication::translate("Menu", language->menuText);
 }
 
 QString longName(const QString &name)
 {
+    if (name == user_language_key::scratch)
+        return QCoreApplication::translate("StatusBar", "User Defined language file");
+    if (user_language_key::isOne(name))
+        return QCoreApplication::translate("StatusBar", "User Defined language file - %1").arg(user_language_key::nameIn(name));
     const LanguageInfo *language = find(name);
     return QCoreApplication::translate("StatusBar", (language == nullptr ? all().front() : *language).longName);
 }
@@ -309,6 +324,8 @@ void setOwnExtensions(std::vector<Extensions> extensions)
 
 CommentSigns commentsOf(const QString &language)
 {
+    if (user_language_key::isOne(language))
+        return UserLanguages::instance().commentsOf(language);
     for (const Extensions &each : extensionsFromFile()) {
         if (each.name == language)
             return each.comments;
@@ -318,6 +335,8 @@ CommentSigns commentsOf(const QString &language)
 
 QStringList extensionsOf(const QString &name)
 {
+    if (user_language_key::isOne(name))
+        return UserLanguages::instance().extensionsOf(name);
     static const QRegularExpression unusable(QStringLiteral("[\\s;()*?\\[\\]/]"));  // would be no extension in a file dialog
     QStringList all;
     for (const std::vector<Extensions> &source : {extensionsFromFile(), ownExtensions()}) {
@@ -343,6 +362,9 @@ QString recognise(const QString &path, const QByteArray &text)
         if (!suffix.isEmpty() && language.extensions.contains(suffix) && find(language.name) != nullptr)
             return language.name;
     }
+    // Then the languages that the user made.
+    if (const QString ofUser = UserLanguages::instance().recognise(info.fileName()); !ofUser.isEmpty())
+        return ofUser;
     if (!suffix.isEmpty()) {
         const auto &extensions = extensionsFromFile();
         // From the last language to the first: when two share an extension, the later one wins.

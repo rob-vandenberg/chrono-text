@@ -26,9 +26,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// text_theme.h 1.3.186
+// text_theme.h 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: User Defined Languages
 // v1.3.186: Every part of the text area can differ per language; borders
 // v1.2.160: Files with clear names and places
 // v1.2.155: Themes are JSON files with layers; a theme says whether it is dark
@@ -100,7 +101,7 @@ struct TextTheme {
     bool isDark = false;  // for the dark mode
     bool hasSelectionText = false;  // selected text has the color of the theme, whatever Preferences says
 
-    // The styles of a language; null when the theme has none.
+    // The styles of a language; null when the theme has none. One of the user has the standard colors when the theme says nothing about it.
     const LexerTheme *lexer(const QString &name) const;
     // A global style by its name; null when the theme has none.
     const ThemeStyle *global(const QString &name) const;

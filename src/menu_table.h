@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.3.127
+// menu_table.h 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: User Defined Languages
 // v0.3.127: Move to New Instance and Open in New Instance
 // v0.2.121: Synchronize Zoom is gone
 // v0.2.108: Edit Macros
@@ -86,6 +87,9 @@ enum class Command {
     Preferences,
     KeyboardShortcuts,
     ThemeEditor,
+    DefineLanguage,
+    OpenLanguageFolder,
+    LanguageCollection,
     Find,
     FindNext,
     FindPrevious,

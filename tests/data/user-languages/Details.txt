@@ -1,0 +1,13 @@
+else if foo else iffy elsewhere if else if
+else ifs else if* abc abcd
+"abc12 abc 5-0x1F 5-$3 5-3 a-0x1F" -0x1F -$3 5-0x1F
+[a\é] b] c
+[a\
+b] c
+[else if d* abc12 x]
+# one &
+two
++ (( )) ((+ EOL) EOL (a) /b)) = ((x y)) ((/ x)) }
+}
+} {
+} { {

@@ -11,9 +11,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// layered_theme.cpp 1.3.186
+// layered_theme.cpp 2.0.197
 
 // --- Version history ----------------------------------------------------
+// v2.0.197: User Defined Languages
 // v1.3.186: Every part of the text area can differ per language; borders
 // v1.2.160: Files with clear names and places
 // v1.2.155: The root has colors of its own for parts that have no standard color; the standard colors are among the general parts of the complete theme
@@ -269,9 +270,11 @@ TextTheme complete(const LayeredTheme &theme)
     addGeneral(result, theme, behind);
     for (const theme_parts::Language &language : theme_parts::languages())
         result.lexers.push_back(languageOf(theme, behind, language.name, &language));
+    const theme_parts::Language &ofUser = theme_parts::userLanguage();
+    result.lexers.push_back(languageOf(theme, behind, ofUser.name, &ofUser));
     for (const auto &[name, values] : theme.languages) {
-        if (theme_parts::language(name) == nullptr)
-            result.lexers.push_back(languageOf(theme, behind, name, nullptr));
+        if (const theme_parts::Language *known = theme_parts::language(name); known == nullptr || known == &ofUser)
+            result.lexers.push_back(languageOf(theme, behind, name, known));
     }
     derived_styles::giveFonts(result);
     return result;
