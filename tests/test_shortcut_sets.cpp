@@ -56,9 +56,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_shortcut_sets.cpp 2.0.194
+// test_shortcut_sets.cpp 2.0.195
 
 // --- Version history ----------------------------------------------------
+// v2.0.195: The files with shortcuts of the two other programs have the formats of those programs
 // v2.0.194: The Import window names the program that shortcuts are of (D-009)
 // v2.0.193: Initial release
 
@@ -86,6 +87,11 @@ private slots:
     void theWindowOfTheImport();
     void theImportNamesTheProgram_data();
     void theImportNamesTheProgram();
+    void theImportOfTheFiles_data();
+    void theImportOfTheFiles();
+    void aCopyElsewhere_data();
+    void aCopyElsewhere();
+
 private:
     using Step = std::function<void(QWidget *window)>;
     QString at(const QString &name) const { return QDir(m_folder->path()).filePath(name); }
@@ -94,13 +100,15 @@ private:
     void end();
     void during(const std::vector<Step> &steps, const std::function<void()> &action);
     static QString folder() { return QDir(QCoreApplication::applicationDirPath()).filePath("keyboard-shortcuts"); }
-    static QString fileOf(const QString &program) { return folder() + '/' + program + ".json"; }
+    static QString fileOf(const QString &program) { return folder() + '/' + program + (program == reference_program::name ? ".xml" : ".json"); }
+    // The keys that the file has to give. Those of the two other programs are the ones of 2.0.194, when these files were export files of Chrono Text.
     static Keys inFile(const QString &program);
     Keys inUse() const;
     // The default keys, without the custom texts, which are in no file.
     Keys defaults() const;
     // Imports the file with the button of Keyboard Shortcuts and keeps it; gives the message.
-    QString import(const QString &program);
+    QString import(const QString &program) { return importPath(fileOf(program)); }
+    QString importPath(const QString &path);
     // `before` with the keys of the file: they overwrite, and any other command loses a key that is in the way.
     Keys expected(const Keys &before, const Keys &file) const;
     KeyboardCommands &commands() const { return m_window->keyboardCommands(); }
@@ -189,7 +197,7 @@ void TestShortcutSets::during(const std::vector<Step> &steps, const std::functio
 
 Keys TestShortcutSets::inFile(const QString &program)
 {
-    QFile file(fileOf(program));
+    QFile file(program == vsCode ? TEST_DATA "/shortcut-sets/vs-code.json" : program == reference_program::name ? TEST_DATA "/shortcut-sets/reference-program.json" : fileOf(program));
     if (!file.open(QIODevice::ReadOnly))
         qFatal("A file with shortcuts is missing");
     const auto read = chrono::ExportFile::read(file.readAll(), program);
@@ -231,11 +239,11 @@ void TestShortcutSets::setKeys(const QString &id, const QStringList &keys)
     commands().saveKeys();
 }
 
-QString TestShortcutSets::import(const QString &program)
+QString TestShortcutSets::importPath(const QString &path)
 {
     m_preferences->openShortcuts();
     CShortcutsWindow *window = m_preferences->shortcutsWindow();
-    m_preferences->importExport().setFileDialogs({[&program](QWidget *, const QString &) { return QStringList(fileOf(program)); }, {}});
+    m_preferences->importExport().setFileDialogs({[&path](QWidget *, const QString &) { return QStringList(path); }, {}});
     QString message;
     during({[](QWidget *shown) { qobject_cast<CPartsDialog *>(shown)->actionButton()->click(); },
             [&message](QWidget *shown) {
@@ -273,23 +281,30 @@ Keys TestShortcutSets::expected(const Keys &before, const Keys &file) const
 
 void TestShortcutSets::theFiles()
 {
-    QStringList names{"Chrono Text.json", "VS Code.json", reference_program::name + ".json"};
+    QStringList names{"Chrono Text.json", "VS Code.json", reference_program::name + ".xml"};
     names.sort();
     QCOMPARE(QDir(folder()).entryList(QDir::Files, QDir::Name), names);
-    for (const QString &name : names) {
-        QFile file(folder() + '/' + name);
-        QVERIFY(file.open(QIODevice::ReadOnly));
-        const QJsonObject all = QJsonDocument::fromJson(file.readAll()).object();
-        QCOMPARE(all.keys(), QStringList({"Application", "Programs"}));
-        QCOMPARE(all["Programs"].toObject().keys(), QStringList("Chrono Text"));
-        const QJsonObject program = all["Programs"].toObject()["Chrono Text"].toObject();
-        QCOMPARE(program.keys(), QStringList({"Keyboard shortcuts", "Version"}));
-        const QJsonObject parts = program["Keyboard shortcuts"].toObject();
-        QCOMPARE(parts.keys(), QStringList("Shortcuts"));
-        const QJsonObject keys = parts["Shortcuts"].toObject();
-        for (auto each = keys.begin(); each != keys.end(); ++each)
-            QVERIFY2(!each->toArray().isEmpty() && !KeyboardCommands::isCustomText(each.key()) && !KeyboardCommands::isMacro(each.key()), qPrintable(name + ' ' + each.key()));
-    }
+    const auto bytesOf = [](const QString &program) {
+        QFile file(fileOf(program));
+        return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
+    };
+    const QJsonObject all = QJsonDocument::fromJson(bytesOf(ours)).object();
+    QCOMPARE(all.keys(), QStringList({"Application", "Programs"}));
+    QCOMPARE(all["Programs"].toObject().keys(), QStringList("Chrono Text"));
+    const QJsonObject program = all["Programs"].toObject()["Chrono Text"].toObject();
+    QCOMPARE(program.keys(), QStringList({"Keyboard shortcuts", "Version"}));
+    const QJsonObject parts = program["Keyboard shortcuts"].toObject();
+    QCOMPARE(parts.keys(), QStringList("Shortcuts"));
+    const QJsonObject keys = parts["Shortcuts"].toObject();
+    for (auto each = keys.begin(); each != keys.end(); ++each)
+        QVERIFY2(!each->toArray().isEmpty() && !KeyboardCommands::isCustomText(each.key()) && !KeyboardCommands::isMacro(each.key()), qPrintable(each.key()));
+    // The two others have nothing of our own format.
+    const QJsonDocument lines = QJsonDocument::fromJson(bytesOf(vsCode));
+    QVERIFY(lines.isArray());
+    for (const QJsonValue &line : lines.array())
+        QCOMPARE(line.toObject().keys(), QStringList({"command", "key"}));
+    QVERIFY(bytesOf(reference_program::name).startsWith("<?xml"));
+    QVERIFY(!bytesOf(reference_program::name).contains(ours.toUtf8()));
 }
 
 // Whoever changes a default key changes data/keyboard-shortcuts/chrono-text.json too.
@@ -448,7 +463,7 @@ void TestShortcutSets::theWindowOfTheImport()
     during({[](QWidget *window) {
                auto *dialog = qobject_cast<CPartsDialog *>(window);
                QVERIFY(dialog != nullptr);
-               QCOMPARE(window->windowTitle().remove("[*]"), "Import - " + reference_program::name + ".json");
+               QCOMPARE(window->windowTitle().remove("[*]"), "Import - " + reference_program::name + ".xml");
                QCOMPARE(dialog->findChildren<QCheckBox *>().size(), 1);
                QVERIFY(dialog->box(chrono::FilePart::Shortcuts)->isChecked());
                window->close();
@@ -494,6 +509,53 @@ void TestShortcutSets::theImportNamesTheProgram()
     m_appearance->setLanguage("en_US");
     QCOMPARE(sentences.size(), Appearance::languages().size());
     QVERIFY2(sentences.contains(sentence.arg(program)), qPrintable(sentences.join('|')));
+}
+
+void TestShortcutSets::theImportOfTheFiles_data()
+{
+    QTest::addColumn<QString>("program");
+    QTest::addColumn<QString>("sentence");
+    QTest::newRow("Chrono Text") << ours << "This file was made by Chrono Text. You can import these parts:";
+    for (const QString &program : {vsCode, reference_program::name})
+        QTest::newRow(qPrintable(program)) << program << QString("This file has the keyboard shortcuts of %1. You can import these parts:").arg(program);
+}
+
+void TestShortcutSets::theImportOfTheFiles()
+{
+    QFETCH(const QString, program);
+    QFETCH(const QString, sentence);
+    m_preferences->openShortcuts();
+    m_preferences->importExport().setFileDialogs({[&program](QWidget *, const QString &) { return QStringList(fileOf(program)); }, {}});
+    QStringList texts;
+    during({[&texts](QWidget *window) {
+               for (const QLabel *label : window->findChildren<QLabel *>())
+                   texts << label->text();
+               window->close();
+           }},
+           [this] { m_preferences->shortcutsWindow()->importButton()->click(); });
+    QVERIFY2(texts.contains(sentence), qPrintable(texts.join('|')));
+}
+
+void TestShortcutSets::aCopyElsewhere_data()
+{
+    QTest::addColumn<QString>("program");
+    for (const QString &program : {vsCode, reference_program::name})
+        QTest::newRow(qPrintable(program)) << program;
+}
+
+// Its folder and its name count for nothing: no question comes, and the keys are the same.
+void TestShortcutSets::aCopyElsewhere()
+{
+    QFETCH(const QString, program);
+    setKeys("File/New", {"Ctrl+Alt+F9", "Ctrl+N"});
+    setKeys("File/Print Now", {"Ctrl+Alt+F11"});
+    const Keys wanted = expected(inUse(), inFile(program));
+    QVERIFY(QFile::copy(fileOf(program), at("Mine")));
+    const QString message = importPath(at("Mine"));
+    QVERIFY2(!message.contains("ot taken over:"), qPrintable(message));
+    const Keys now = inUse();
+    for (const QString &id : wanted.keys() + now.keys())
+        QVERIFY2(now.value(id) == wanted.value(id), qPrintable(id));
 }
 
 int main(int argc, char *argv[])

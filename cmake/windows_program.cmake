@@ -1,8 +1,9 @@
 # What makes the program one of Windows: its own icon and its version in the file, and the list of file kinds for the setup.
 # --- Version ------------------------------------------------------------
-# cmake/windows_program.cmake 1.3.175
+# cmake/windows_program.cmake 2.0.195
 
 # --- Version history ----------------------------------------------------
+# v2.0.195: The former file that the setup deletes
 # v1.3.175: Initial release
 
 function(chrono_text_make_windows_program target)
@@ -35,4 +36,7 @@ function(chrono_text_make_windows_program target)
     list(SORT extensions)
     string(REPLACE ";" "\n" extensions "${extensions}")
     file(WRITE ${CMAKE_BINARY_DIR}/windows-file-types.txt "${extensions}\n")
+
+    # What the setup deletes: 2.0.193 and 2.0.194 had the shortcuts of the reference program in another format
+    file(WRITE ${CMAKE_BINARY_DIR}/windows-former-file.txt "keyboard-shortcuts\\${CHRONO_TEXT_REFERENCE_NAME}.json\n")
 endfunction()

@@ -45,9 +45,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// chrono_text_parts.cpp 2.0.194
+// chrono_text_parts.cpp 2.0.195
 
 // --- Version history ----------------------------------------------------
+// v2.0.195: A file with the whole set of VS Code brings no question
 // v2.0.194: The Import window names the program that shortcuts are of (D-009)
 // v2.0.193: Three files with shortcuts for Import... in Keyboard Shortcuts
 // v2.0.189: Activate theme after import in File > Import...; library 7.1.105
@@ -147,8 +148,11 @@ std::optional<CFoundFile> ChronoTextParts::findOther(const QString &path, const 
     if (const std::optional<keybindings_file::Content> keybindings = keybindings_file::read(content)) {
         found.kind = CFoundFile::Kind::OtherShortcuts;
         found.program = QStringLiteral("VS Code");
-        const auto base = std::make_shared<keybindings_file::Base>(keybindings_file::Base::InUse);
+        const bool isComplete = keybindings_file::isComplete(*keybindings);
+        const auto base = std::make_shared<keybindings_file::Base>(isComplete ? keybindings_file::Base::Complete : keybindings_file::Base::InUse);
         found.shortcuts = [this, base, own = *keybindings] { return keybindings_file::values(own, m_commands, *base); };
+        if (isComplete)
+            return found;
         found.ask = [this, base](QWidget *over) {
             const std::optional<keybindings_file::Base> answer = keybindings_file::askBase(m_commands, over);
             *base = answer.value_or(*base);

@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 2.0.194 LANGUAGES CXX)
+project(chrono-text VERSION 2.0.195 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 2.0.194
+# CMakeLists.txt 2.0.195
 
 # --- Version history ----------------------------------------------------
+# v2.0.195: The files with shortcuts of the two other programs have the formats of those programs
 # v2.0.194: Ctrl+Shift+R starts and stops recording, the Import window names the program; library 7.1.110
 # v2.0.193: Three files with shortcuts for Import... in Keyboard Shortcuts, test_shortcut_sets; library 7.1.109
 # v2.0.192: Preferences and Keyboard Shortcuts are as small as 760 x 600 in every language; test_smallest_window; library 7.1.108
@@ -661,9 +662,10 @@ set(CHRONO_TEXT_NAME_FILE "${PROJECT_SOURCE_DIR}/src/import_export/reference_pro
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CHRONO_TEXT_NAME_FILE}")
 file(STRINGS "${CHRONO_TEXT_NAME_FILE}" CHRONO_TEXT_REFERENCE_NAME REGEX "QString name = ")
 string(REGEX REPLACE "^.*\"(.+)\".*$" "\\1" CHRONO_TEXT_REFERENCE_NAME "${CHRONO_TEXT_REFERENCE_NAME}")
+file(REMOVE_RECURSE "${CMAKE_BINARY_DIR}/keyboard-shortcuts")  # no file of an earlier version stays
 configure_file(data/keyboard-shortcuts/chrono-text.json "${CMAKE_BINARY_DIR}/keyboard-shortcuts/Chrono Text.json" COPYONLY)
 configure_file(data/keyboard-shortcuts/vs-code.json "${CMAKE_BINARY_DIR}/keyboard-shortcuts/VS Code.json" COPYONLY)
-configure_file(data/keyboard-shortcuts/reference-program.json "${CMAKE_BINARY_DIR}/keyboard-shortcuts/${CHRONO_TEXT_REFERENCE_NAME}.json" COPYONLY)
+configure_file(data/keyboard-shortcuts/reference-program.xml "${CMAKE_BINARY_DIR}/keyboard-shortcuts/${CHRONO_TEXT_REFERENCE_NAME}.xml" COPYONLY)
 install(DIRECTORY "${CMAKE_BINARY_DIR}/keyboard-shortcuts" DESTINATION .)
 if(WIN32)
     include(cmake/windows_program.cmake)
@@ -970,6 +972,7 @@ set_tests_properties(test_vs_code_shortcuts PROPERTIES TIMEOUT 20 ENVIRONMENT "Q
 add_executable(test_shortcut_sets tests/test_shortcut_sets.cpp)
 target_compile_options(test_shortcut_sets PRIVATE ${CHRONO_TEXT_WARNINGS})
 target_link_libraries(test_shortcut_sets PRIVATE chrono_text_core Qt6::Test)
+target_compile_definitions(test_shortcut_sets PRIVATE TEST_DATA="${CMAKE_SOURCE_DIR}/tests/data")
 add_test(NAME test_shortcut_sets COMMAND test_shortcut_sets)
 set_tests_properties(test_shortcut_sets PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 

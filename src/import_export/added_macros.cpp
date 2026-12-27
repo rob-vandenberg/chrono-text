@@ -28,9 +28,10 @@
 #include <QHash>
 #include <optional>
 // --- Version ------------------------------------------------------------
-// added_macros.cpp 0.2.107
+// added_macros.cpp 2.0.195
 
 // --- Version history ----------------------------------------------------
+// v2.0.195: The macro commands are no steps
 // v0.2.107: Initial release
 
 namespace chrono_text {
@@ -111,7 +112,8 @@ public:
             takeText(action, endsLine);
             break;
         case MenuItem:
-            if (!command(command_numbers::ofMenuItem(static_cast<int>(action.first))))
+            // No macro records, runs or saves a macro.
+            if (const QString id = command_numbers::ofMenuItem(static_cast<int>(action.first)); id.startsWith(QLatin1String("Macro/")) || !command(id))
                 leave(nameOfMenuItem(action.first));
             break;
         case Search:

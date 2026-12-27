@@ -4,9 +4,10 @@
 ; Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
 ;
 ; --- Version ------------------------------------------------------------
-; chrono-text.iss 1.3.182
+; chrono-text.iss 2.0.195
 ;
 ; --- Version history ----------------------------------------------------
+; v2.0.195: An update deletes the former file with the shortcuts of the reference program
 ; v1.3.182: An uninstall gives the file types back to their former programs
 ; v1.3.175: Initial release
 ;
@@ -17,6 +18,9 @@
 #endif
 #ifndef ExtensionList
   #error Run this through build.bat, which gives the kinds of file
+#endif
+#ifndef FormerFile
+  #error Run this through build.bat, which names the file of an earlier version
 #endif
 #ifndef RuntimeInstaller
   #error Run this through build.bat, which finds the C++ runtime
@@ -67,6 +71,12 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "Put a shortcut on the desktop"; GroupDescription: "Shortcuts:"; Flags: unchecked
+
+[InstallDelete]
+; A file of an earlier version that has another name now (cmake/windows_program.cmake).
+#define Former FileOpen(FormerFile)
+Type: files; Name: "{app}\{#Trim(FileRead(Former))}"
+#expr FileClose(Former)
 
 [Files]
 ; The program with Qt and the licences beside it, as build.bat put them there.

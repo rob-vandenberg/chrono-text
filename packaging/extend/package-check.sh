@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# package-check.sh 2.0.193
+# package-check.sh 2.0.195
 #
 # --- Version history ----------------------------------------------------
+# v2.0.195: The files with shortcuts of the two other programs have the formats of those programs
 # v2.0.193: The three files with shortcuts
 # v1.3.185: The desktop entry names plain text alone
 # v1.3.183: The kinds of file that desktops don't know
@@ -65,7 +66,10 @@ SHORTCUTS=/opt/chrono-text/keyboard-shortcuts
 for file in "Chrono Text.json" "VS Code.json"; do
     [ -s "$SHORTCUTS/$file" ] || { echo "THE SHORTCUTS keyboard-shortcuts/$file ARE MISSING"; exit 1; }
 done
-[ "$(grep -l '"Keyboard shortcuts"' "$SHORTCUTS"/*.json | wc -l)" -eq 3 ] || { echo "THERE ARE NOT THREE FILES WITH SHORTCUTS"; exit 1; }
+[ "$(find "$SHORTCUTS" -type f | wc -l)" -eq 3 ] || { echo "THERE ARE NOT THREE FILES WITH SHORTCUTS"; exit 1; }
+grep -q '"Keyboard shortcuts"' "$SHORTCUTS/Chrono Text.json" || { echo "THE SHORTCUTS OF CHRONO TEXT ARE NOT AN EXPORT FILE"; exit 1; }
+grep -q '"command": "undo"' "$SHORTCUTS/VS Code.json" || { echo "THE SHORTCUTS OF VS CODE ARE NOT IN ITS FORMAT"; exit 1; }
+grep -q "<InternalCommands>" "$SHORTCUTS"/*.xml || { echo "THE SHORTCUTS OF THE REFERENCE PROGRAM ARE NOT IN ITS FORMAT"; exit 1; }
 [ -s /opt/chrono-text/licences/cascadia-fonts/OFL.txt ] || { echo "THE LICENCE OF CASCADIA IS MISSING"; exit 1; }
 [ -s /opt/chrono-text/licences/source-code-pro-fonts/LICENSE.md ] || { echo "THE LICENCE OF SOURCE CODE PRO IS MISSING"; exit 1; }
 [ -s /opt/chrono-text/licences/roboto-mono-fonts/OFL.txt ] || { echo "THE LICENCE OF ROBOTO MONO IS MISSING"; exit 1; }

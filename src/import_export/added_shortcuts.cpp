@@ -33,9 +33,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// added_shortcuts.cpp 2.0.187
+// added_shortcuts.cpp 2.0.195
 
 // --- Version history ----------------------------------------------------
+// v2.0.195: Cut, Copy and Paste have their two keys the other way round there
 // v2.0.187: One import and one export for every Chrono program
 // v0.2.107: The macros of the file
 // v0.2.105: Its keys win, or come in only when they are free
@@ -187,7 +188,7 @@ std::vector<merged_keys::Change> changesOf(const AddedShortcuts &added, const Ke
         auto item = std::find_if(items.begin(), items.end(), [&id](const auto &one) { return one.first == id; });
         if (item == items.end())
             item = items.insert(items.end(), {id, {}});
-        item->second[each.place] = each.key;
+        item->second[command_numbers::placeOf(each.command, each.place)] = each.key;
     }
     missing = static_cast<int>(commands.size());
     for (const auto &[id, keys] : items) {

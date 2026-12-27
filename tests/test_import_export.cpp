@@ -76,9 +76,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 2.0.193
+// test_import_export.cpp 2.0.195
 
 // --- Version history ----------------------------------------------------
+// v2.0.195: The places of two keys, and the macro commands
 // v2.0.193: Three files with shortcuts for Import... in Keyboard Shortcuts
 // v2.0.191: The title bar of the Import window names the file; library 7.1.107
 // v2.0.189: Activate theme after import in File > Import...; library 7.1.105
@@ -128,6 +129,8 @@ private slots:
     void unsavedChangesAreAskedAbout();
     void aPartThatFails();
     void newKeysOfAnotherProgram();
+    void placesOfTwoKeys();
+    void macroCommandsOfAnotherProgram();
     void keysThatAreLeftOut();
     void aDamagedShortcutsFile();
     void theFileWins();
@@ -820,6 +823,36 @@ void TestImportExport::newKeysOfAnotherProgram()
     QVERIFY(!message.contains("firefox"));
     start();
     QCOMPARE(shown(save), QString("F9"));
+}
+
+// Cut, Copy and Paste have their two keys the other way round there: Shift+Del is the first of Cut.
+void TestImportExport::placesOfTwoKeys()
+{
+    const QString message = importShortcuts(
+        "<InternalCommands>"
+        "<Shortcut id=\"42001\" Ctrl=\"yes\" Alt=\"yes\" Shift=\"no\" Key=\"119\"/>"
+        "<Shortcut id=\"42002\" Ctrl=\"yes\" Alt=\"yes\" Shift=\"no\" Key=\"120\" nth=\"1\"/>"
+        "<Shortcut id=\"42005\" Ctrl=\"no\" Alt=\"no\" Shift=\"no\" Key=\"0\"/>"
+        "</InternalCommands>");
+    QCOMPARE(message, QString("Shortcuts taken over: 3."));
+    QCOMPARE(shown("Edit/Cut"), QString("Ctrl+X Ctrl+Alt+F8"));
+    QCOMPARE(shown("Edit/Copy"), QString("Ctrl+Alt+F9 Ctrl+Ins"));
+    QCOMPARE(shown("Edit/Paste"), QString("Ctrl+V"));
+}
+
+void TestImportExport::macroCommandsOfAnotherProgram()
+{
+    QByteArray elements;
+    int key = 112;  // F1
+    for (const int number : {42018, 42019, 50005, 42021, 42025, 42032})
+        elements += "<Shortcut id=\"" + QByteArray::number(number) + "\" Ctrl=\"yes\" Alt=\"yes\" Shift=\"yes\" Key=\"" + QByteArray::number(key++) + "\"/>";
+    QCOMPARE(importShortcuts("<InternalCommands>" + elements + "</InternalCommands>").section("\n\n", 0, 0), QString("Shortcuts taken over: 6."));
+    QCOMPARE(shown("Macro/Start Recording"), QString("Ctrl+Alt+Shift+F1"));
+    QCOMPARE(shown("Macro/Stop Recording"), QString("Ctrl+Alt+Shift+F2"));
+    QCOMPARE(shown("Macro/Start or Stop Recording"), QString("Ctrl+Alt+Shift+F3"));
+    QCOMPARE(shown("Macro/Playback"), QString("Ctrl+Alt+Shift+F4"));
+    QCOMPARE(shown("Macro/Save Current Recorded Macro..."), QString("Ctrl+Alt+Shift+F5"));
+    QCOMPARE(shown("Macro/Run a Macro Multiple Times..."), QString("Ctrl+Alt+Shift+F6"));
 }
 
 void TestImportExport::keysThatAreLeftOut()

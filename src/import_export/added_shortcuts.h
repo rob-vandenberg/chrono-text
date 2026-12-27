@@ -29,9 +29,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// added_shortcuts.h 2.0.187
+// added_shortcuts.h 2.0.195
 
 // --- Version history ----------------------------------------------------
+// v2.0.195: Says what a place is
 // v2.0.187: One import and one export for every Chrono program
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.107: The macros of the file
@@ -52,7 +53,7 @@ struct AddedShortcuts {
     };
     struct MenuKey {
         int command = 0;
-        int place = 0;  // which of the default keys it changes
+        int place = 0;  // which of the default keys there it changes
         Key key;
     };
     struct TextAreaKeys {

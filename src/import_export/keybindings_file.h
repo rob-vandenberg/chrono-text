@@ -28,9 +28,10 @@
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// keybindings_file.h 2.0.187
+// keybindings_file.h 2.0.195
 
 // --- Version history ----------------------------------------------------
+// v2.0.195: A file with the whole set brings no question
 // v2.0.187: One import and one export for every Chrono program
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.105: Its keys win, or come in only when they are free; no text on the screen names the other editor
@@ -41,6 +42,7 @@ namespace chrono_text {
 class KeyboardCommands;
 
 // keybindings.json of another editor: only what the user changed there. So an import adds it to the shortcuts in use, or to the ready-made set.
+// The file with its shortcuts that comes with Chrono Text has the same format and is complete: it holds every default shortcut of the set.
 namespace keybindings_file {
 
 struct Line {
@@ -59,8 +61,11 @@ struct Content {
 // None when the bytes are no such file, or a damaged one. Comments and a comma too many are allowed.
 std::optional<Content> read(const QByteArray &bytes);
 
-// What the lines are added to.
-enum class Base { InUse, ReadyMade };
+// Whether the file holds the whole set: then there is nothing to load first.
+bool isComplete(const Content &content);
+
+// What the lines are added to. With a complete file a command in it gets the keys of the file and no other; the other commands keep those in use.
+enum class Base { InUse, ReadyMade, Complete };
 CImportedSettings values(const Content &content, const KeyboardCommands &commands, Base base);
 
 // Asks whether the set has to be there first, unless it is in use already; none when the user cancels.

@@ -47,9 +47,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_macro_runs.cpp 2.0.187
+// test_macro_runs.cpp 2.0.195
 
 // --- Version history ----------------------------------------------------
+// v2.0.195: The macro commands are no steps
 // v2.0.187: One import and one export for every Chrono program
 // v1.2.160: Files with clear names and places
 // v0.2.109: The status bar says that a macro runs
@@ -490,12 +491,13 @@ void TestMacroRuns::stepsThatAreLeftOut()
     const QString message = import(
         "<Macro name=\"Some\" Key=\"0\"><Action type=\"2\" message=\"0\" wParam=\"48503\" lParam=\"0\" sParam=\"\"/>"
         "<Action type=\"2\" message=\"0\" wParam=\"48503\" lParam=\"0\" sParam=\"\"/>"
+        "<Action type=\"2\" message=\"0\" wParam=\"42021\" lParam=\"0\" sParam=\"\"/>"  // a command, but no step
         "<Action type=\"0\" message=\"2190\" wParam=\"0\" lParam=\"0\" sParam=\"\"/>"
         "<Action type=\"7\" message=\"1\" wParam=\"0\" lParam=\"0\" sParam=\"\"/>"
         "<Action type=\"1\" message=\"2170\" wParam=\"0\" lParam=\"0\" sParam=\"x\"/></Macro>"
         "<Macro name=\"None\" Key=\"0\"><Action type=\"2\" message=\"0\" wParam=\"22000\" lParam=\"0\" sParam=\"\"/></Macro>");
     QCOMPARE(message, QString("Shortcuts taken over: 0.\n\nNot taken over:\nMacro › None: it has no step that Chrono Text can do\n\n"
-                              "Macros without steps that Chrono Text can't do:\nSome: Tools > MD5 > Generate from selection into clipboard, text command 2190"));
+                              "Macros without steps that Chrono Text can't do:\nSome: Tools > MD5 > Generate from selection into clipboard, Macro > Playback, text command 2190"));
     QCOMPARE(macros().all().size(), 1);
     QCOMPARE(macros().all().constFirst().steps, MacroSteps{MacroStep::ofText("x")});
 }

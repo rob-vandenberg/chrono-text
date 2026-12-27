@@ -2,9 +2,9 @@
 
 The three files in this folder come with the program, in its folder `keyboard-shortcuts`, and Import... in Keyboard Shortcuts offers them:
 
-1. `chrono-text.json`: the default keys of Chrono Text, 183 commands.
-2. `vs-code.json`: the default keys of VS Code for the commands that both programs have, 123 commands.
-3. `reference-program.json`: the default keys of the reference program for the commands that both programs have, 176 commands. Its name beside the program is that of the program itself.
+1. `chrono-text.json`: the default keys of Chrono Text, 183 commands. It is an export file of Chrono Text.
+2. `vs-code.json`: the default keys of VS Code for the commands that both programs have, 123 commands. It is a list of keybindings, as VS Code writes them.
+3. `reference-program.xml`: the default keys of the reference program for the commands that both programs have, 176 commands. It has the format of that program. Its name beside the program is that of the program itself.
 
 A command that isn't in a file keeps the keys it has, unless the file needs one of them for another command. The custom texts and macros are in none of the files.
 Two keys of VS Code are left out on purpose: F1 stays with About, and `Ctrl+Alt+-` with User-interface scaling, Smaller.

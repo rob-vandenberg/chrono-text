@@ -26,9 +26,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// command_numbers.cpp 0.2.121
+// command_numbers.cpp 2.0.195
 
 // --- Version history ----------------------------------------------------
+// v2.0.195: The macro commands, and the places of the two keys of Cut, Copy and Paste
 // v0.2.121: Synchronize Across Views of Zoom has no command here
 // v0.2.97: Initial release
 
@@ -165,6 +166,11 @@ QString ofMenuItem(int number)
         {42104, "Edit/Line Operations/Sort Lines By Length Ascending"},
         {42105, "Edit/Line Operations/Sort Lines By Length Descending"},
         {42106, "Edit/On Selection/Redact Selection █ (Shift: ●)"},
+        {42018, "Macro/Start Recording"},
+        {42019, "Macro/Stop Recording"},
+        {42021, "Macro/Playback"},
+        {42025, "Macro/Save Current Recorded Macro..."},
+        {42032, "Macro/Run a Macro Multiple Times..."},
         {43001, "Search/Find..."},
         {43002, "Search/Find Next"},
         {43003, "Search/Replace..."},
@@ -459,6 +465,7 @@ QString ofMenuItem(int number)
         {50000, "Edit/Auto-Completion/Function Completion"},
         {50001, "Edit/Auto-Completion/Word Completion"},
         {50002, "Edit/Auto-Completion/Function Parameters Hint"},
+        {50005, "Macro/Start or Stop Recording"},
         {50006, "Edit/Auto-Completion/Path Completion"},
         {50010, "Edit/Auto-Completion/Function Parameters Previous Hint"},
         {50011, "Edit/Auto-Completion/Function Parameters Next Hint"},
@@ -485,6 +492,12 @@ QString ofTextArea(int number)
     return found == commands.end() ? QString() : QStringLiteral("Text area/") + QLatin1String(found->id);
 }
 
+int placeOf(int number, int place)
+{
+    constexpr int cut = 42001, copy = 42002, paste = 42005;
+    const bool isOtherWayRound = number == cut || number == copy || number == paste;
+    return isOtherWayRound && place < 2 ? 1 - place : place;
+}
 } // namespace command_numbers
 
 } // namespace chrono_text

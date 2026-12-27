@@ -19,12 +19,15 @@
 
 #include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
 
+#include <QHash>
+#include <QKeySequence>
+#include <QList>
 #include <QString>
-
 // --- Version ------------------------------------------------------------
-// ready_made_shortcuts.h 1.0.133
+// ready_made_shortcuts.h 2.0.195
 
 // --- Version history ----------------------------------------------------
+// v2.0.195: Whether a file holds the whole set
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.105: Reached only by an import
 // v0.2.104: Initial release
@@ -44,7 +47,8 @@ bool isUsed(const KeyboardCommands &commands, const QKeySequence &key);
 bool isInUse(const KeyboardCommands &commands);
 // Our command by the name that the other program gives it; empty when there is none.
 QString commandOf(const QString &name);
-
+// Whether these keys, by the names that the other program gives its commands, hold every default shortcut of the set.
+bool areAllIn(const QHash<QString, QList<QKeySequence>> &keys);
 } // namespace ready_made_shortcuts
 
 } // namespace chrono_text

@@ -937,3 +937,7 @@ Three files with shortcuts come with the program, beside it in `keyboard-shortcu
 ## 2.0.194 (27 December 2026)
 
 Start or Stop Recording has Ctrl+Shift+R as its default key, in the program and in its two files with shortcuts (D-009). A user's own Ctrl+Shift+R stays with the command that has it. The Import window names the program that a file with shortcuts is of, with the shared library 7.1.110 (its D-092).
+
+## 2.0.195 (27 December 2026)
+
+The files with shortcuts of VS Code and of the reference program have the formats of those programs (D-010), so the Import window names the program they are of. The keys are the same as in 2.0.194: `test_shortcut_sets` compares each import with the former files, now in `tests/data/shortcut-sets/`. The import knows the macro commands of the reference program and the other order of the two keys of Cut, Copy and Paste. A file with the full set of VS Code brings no question first.

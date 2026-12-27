@@ -26,6 +26,7 @@
 #include "keyboard_commands.h"
 
 #include <QCoreApplication>
+#include <QHash>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -38,9 +39,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// keybindings_file.cpp 2.0.187
+// keybindings_file.cpp 2.0.195
 
 // --- Version history ----------------------------------------------------
+// v2.0.195: A file with the whole set brings no question
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Reads JSON with remarks as an imported theme does
 // v1.2.156: The shared CDialogBox
@@ -194,11 +196,22 @@ std::optional<Content> read(const QByteArray &bytes)
     return content.lines.empty() ? std::nullopt : std::optional(content);
 }
 
+bool isComplete(const Content &content)
+{
+    QHash<QString, QList<QKeySequence>> keys;
+    for (const Line &each : content.lines) {
+        if (!each.isRemoval && !each.hasArguments && isForTheText(each.when))
+            keys[each.command].append(keybinding_keys::read(each.key).keys);
+    }
+    return ready_made_shortcuts::areAllIn(keys);
+}
+
 CImportedSettings values(const Content &content, const KeyboardCommands &commands, Base base)
 {
     const CShortcutProgram::Keys inUse = merged_keys::inUse(commands);
     const CShortcutProgram::Keys first = base == Base::ReadyMade ? ready_made_shortcuts::keys(commands) : inUse;
-    const Lines lines(content, commands, first);
+    const CShortcutProgram::Keys kept = base == Base::Complete ? CShortcutProgram::Keys() : first;  // what the commands of the file have besides
+    const Lines lines(content, commands, kept);
     const merged_keys::Result merged = merged_keys::overwriting(commands, first, lines.changes(), lines.names());
     CImportedSettings imported = imported_shortcuts::withKeys(commands, merged.keys);
     // A key of the set that does nothing here is gone as well.

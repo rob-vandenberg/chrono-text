@@ -27,9 +27,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// ready_made_shortcuts.cpp 0.2.109
+// ready_made_shortcuts.cpp 2.0.195
 
 // --- Version history ----------------------------------------------------
+// v2.0.195: Whether a file holds the whole set
 // v0.2.109: F1 stays with About
 // v0.2.105: Reached only by an import
 // v0.2.104: Initial release
@@ -293,6 +294,14 @@ QString commandOf(const QString &name)
     return all.value(name);
 }
 
+bool areAllIn(const QHash<QString, QList<QKeySequence>> &keys)
+{
+    return std::all_of(table().cbegin(), table().cend(), [&keys](const Command &command) {
+        const QStringList own = QString::fromLatin1(command.keys).split(QStringLiteral(" | "), Qt::SkipEmptyParts);
+        const QList<QKeySequence> given = keys.value(QString::fromLatin1(command.name));
+        return std::all_of(own.cbegin(), own.cend(), [&given](const QString &text) { return given.contains(keybinding_keys::read(text).keys); });
+    });
+}
 } // namespace ready_made_shortcuts
 
 } // namespace chrono_text
