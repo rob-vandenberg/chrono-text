@@ -1,0 +1,59 @@
+=== anchor 0 ===
+abcdefghij klmnopqrst uvwxyz0123
+=== anchor 1 ===
+abcdefghij klmnopqrst uvwxyz0123
+=== anchor 2 ===
+abcdefghij klmnopqrst uvwxyz0123
+=== anchor 3 ===
+abcdefghij klmnopqrst uvwxyz0123
+=== anchor 4 ===
+abcdefghij klmnopqrst uvwxyz0123
+=== anchor 5 ===
+abcdefghij klmnopqrst uvwxyz0123
+=== anchor 6 ===
+abcdefghij klmnopqrst uvwxyz0123
+=== anchor 7 ===
+abcdefghij klmnopqrst uvwxyz0123
+=== anchor 8 ===
+abcdefghij klmnopqrst uvwxyz0123
+=== anchor 9 ===
+abcdefghij klmnopqrst uvwxyz0123
+=== anchor 10 ===
+abcdefghij klmnopqrst uvwxyz0123
+=== anchor 11 ===
+one two three four five six seven eight nine ten
+=== anchor 12 ===
+one two three four five six seven eight nine ten
+=== anchor 13 ===
+one two three four five six seven eight nine ten
+=== anchor 14 ===
+one two three four five six seven eight nine ten
+=== anchor 15 ===
+one two three four five six seven eight nine ten
+=== anchor 16 ===
+one two three four five six seven eight nine ten
+=== anchor 17 ===
+alpha beta gamma delta
+red green blue yellow
+=== anchor 18 ===
+moved single line of text
+=== anchor 19 ===
+=== anchor 20 ===
+x
+=== anchor 21 ===
+=== anchor 22 ===
+dup line text
+=== anchor 23 ===
+=== anchor 24 ===
+
+
+=== anchor 25 ===
+=== anchor 26 ===
+a  b   c   
+d e
+=== anchor 27 ===
+foo(bar, baz)
+x = myVariable + 1;
+http://a.b/c?d=1
+aXb
+=== anchor 28 ===

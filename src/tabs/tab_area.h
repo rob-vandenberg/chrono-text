@@ -30,13 +30,13 @@
 #include <vector>
 
 class QSplitter;
-class QStackedWidget;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// tab_area.h 0.3.127
+// tab_area.h 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v0.3.127: A tab dragged out of the window can go to another instance
 // v0.2.83: Initial release
 
@@ -47,6 +47,8 @@ class TabBoard;
 
 // One row of tabs with the text of the current one below it. There are two beside each other when the user wants that; DocumentTabs has both.
 // The documents and their text areas belong to others.
+class TextStack;
+
 class TabArea : public QWidget
 {
     Q_OBJECT
@@ -97,6 +99,8 @@ signals:
     void currentChanged(chrono_text::Document *document);
     // The mouse was pressed on the tabs or beside them.
     void used();
+    // On the tab that is current already.
+    void currentPressed();
     // A tab was dragged away from the tabs and let go at this place on the screen.
     void letGo(chrono_text::Document *document, const QPoint &place);
     // Dragged out of the window: the drag to another instance runs, and is over when this returns.
@@ -133,7 +137,7 @@ private:
     DocumentTabBar *m_tabBar;
     TabBoard *m_board;
     QSplitter *m_splitter;  // the column of tabs and the text
-    QStackedWidget *m_stack;
+    TextStack *m_stack;
     std::array<QColor, Document::tabColors> m_colors;
     bool m_isShown = true;
     int m_columnWidth = 200;

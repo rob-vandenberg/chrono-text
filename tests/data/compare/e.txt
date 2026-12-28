@@ -1,0 +1,62 @@
+=== anchor 0 ===
+#bcdefghij klmnopqrst u#wxyz0123
+=== anchor 1 ===
+#bcde#ghij klm#opqr#t u#wxyz#123
+=== anchor 2 ===
+##cde#ghij#klm##pqr#t u##xyz#123
+=== anchor 3 ===
+##cde##hij#klm##pqr#t u##xyz##23
+=== anchor 4 ===
+##cde##hij##lm##pqr## u##xyz##23
+=== anchor 5 ===
+###de##hij##lm##pqr## u###yz##23
+=== anchor 6 ===
+###de###ij##lm###qr## u###yz##23
+=== anchor 7 ===
+###de###ij##lm###qr###u###yz###3
+=== anchor 8 ===
+####e###ij###m###qr###u###yz###3
+=== anchor 9 ===
+####e###ij###m####r###u####z###3
+=== anchor 10 ===
+####e####j########r########z####
+=== anchor 11 ===
+one two three four five six seven eight zz0 zz1
+=== anchor 12 ===
+one two three four five six zz0 zz1 zz2 zz3
+=== anchor 13 ===
+one two three four five zz0 zz1 zz2 zz3 zz4
+=== anchor 14 ===
+one two three four zz0 zz1 zz2 zz3 zz4 zz5
+=== anchor 15 ===
+one two three zz0 zz1 zz2 zz3 zz4 zz5 zz6
+=== anchor 16 ===
+one two zz0 zz1 zz2 zz3 zz4 zz5 zz6 zz7
+=== anchor 17 ===
+red green blue yellow!
+something new here 77
+alpha beta gamma delta!
+=== anchor 18 ===
+=== anchor 19 ===
+moved single line of text
+=== anchor 20 ===
+=== anchor 21 ===
+x
+=== anchor 22 ===
+=== anchor 23 ===
+dup line text
+other stuff 9
+dup line text
+=== anchor 24 ===
+=== anchor 25 ===
+
+
+=== anchor 26 ===
+a b c
+de
+=== anchor 27 ===
+foo(bar,qux)
+x = myVariant + 2;
+http://a.b/e?d=1
+aYYb
+=== anchor 28 ===

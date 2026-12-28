@@ -17,6 +17,7 @@
 
 #pragma once
 
+#include "theme_editor/sample_compare.h"
 #include "theme_editor/sample_marks.h"
 #include "theme_editor/sample_spot.h"
 
@@ -27,13 +28,15 @@
 #include <array>
 #include <vector>
 
+class QPainter;
 class QWidget;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// sample_pieces.h 1.2.155
+// sample_pieces.h 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.2.155: The standard colors
 // v0.2.100: Initial release
 
@@ -73,6 +76,9 @@ public:
     std::vector<QRect> carets() const;
     QColor caretColor() const { return m_caretColor; }
 
+    // What lies over the text and isn't a widget: the empty space of a comparison.
+    void paint(QPainter &painter) const { m_compare.paintSpace(painter); }
+
     // The column of the vertical edge: in view, also in a narrow window.
     int edgeColumn() const;
 
@@ -86,6 +92,7 @@ private:
 
     ScintillaEditBase *m_area;
     std::vector<Piece> m_pieces;
+    SampleCompare m_compare;
     // Each in a widget that lets the mouse through, over empty lines of the sample.
     QWidget *m_listRoom;
     QWidget *m_boxRoom;

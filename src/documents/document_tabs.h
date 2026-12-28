@@ -32,9 +32,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// document_tabs.h 0.3.127
+// document_tabs.h 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v0.3.127: A tab dragged out of the window can go to another instance
 // v0.2.92: Where a file is dropped; a text larger than 2 GB
 // v0.2.83: Two areas of tabs; one area is TabArea
@@ -107,6 +108,19 @@ public:
     void cloneToOther();
     // The document gets a tab in the area that doesn't have it yet; the area in use stays.
     void addClone(Document *document, int index = -1);
+    // Gives both areas these tabs, in this order: a document that isn't there yet comes from the other area with its text area. Every open document is in
+    // one of the lists.
+    using Lists = std::array<std::vector<Document *>, 2>;
+    void setLists(const Lists &lists);
+    Lists lists() const { return {documentsIn(0), documentsIn(1)}; }
+    // Shows a document that has a tab in that area; the area in use stays.
+    void showIn(Document *document, int area);
+    // Where the tabs stand by the user's own choice, while a comparison has some of them elsewhere: what a session keeps.
+    void setHome(const std::function<Lists()> &home) { m_home = home; }
+    Lists homeLists() const;
+    // A document whose tab stays in its area, because it is compared.
+    void setFixed(const std::function<bool(const Document *)> &isFixed) { m_isFixed = isFixed; }
+    bool isFixed(const Document *document) const { return m_isFixed && m_isFixed(document); }
     // Closes one tab of a document that has two. Without an area: that in use.
     void closeClone(Document *document, int area = -1);
     // Whether a document's tab may be dragged out of the window to another instance.
@@ -120,7 +134,7 @@ public:
     void setShare(double share);
     // Only the area in use shows.
     void setAlone(bool isAlone);
-
+    bool isAlone() const { return m_isAlone; }
     // Those of the area in use.
     DocumentTabBar *tabBar() const;
     // The tabs in several rows or in a column; hidden while they are in one row.
@@ -144,10 +158,14 @@ signals:
     void documentAdded(chrono_text::Document *document);
     // Another document is current, or another text area: the same document can be in both areas.
     void currentChanged(chrono_text::Document *document);
+    // The user or a command chose this document, also when it was the current one of its area already.
+    void chosen(chrono_text::Document *document);
     // The area that isn't in use came, went or shows another text.
     void otherChanged();
     // The name, path, pin, color or unsaved state of a document changed.
     void documentChanged(chrono_text::Document *document);
+    // A document is about to close, or its tab in one area is; -1 is every area.
+    void closing(chrono_text::Document *document, int area);
     // A tab was added, removed or moved.
     void arrangementChanged();
     // The tab was dragged out of the window, from this area: the drag to another instance runs, and is over when this returns.
@@ -161,6 +179,7 @@ signals:
     // The mouse points at another tab than the active one, at this place on the screen; null for none.
     void pointedAt(chrono_text::Document *document, ScintillaEditBase *textArea, const QRect &place);
     void columnWidthChanged();
+    void aloneChanged();
     // The user changed how the areas stand.
     void splitChanged();
 
@@ -182,6 +201,8 @@ private:
     double m_share = 0.5;
     bool m_isAlone = false;
     bool m_isQuiet = false;
+    std::function<Lists()> m_home;
+    std::function<bool(const Document *)> m_isFixed;
     TabSettings m_settings;
 };
 

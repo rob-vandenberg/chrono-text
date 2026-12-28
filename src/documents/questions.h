@@ -25,9 +25,10 @@
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// questions.h 1.2.156
+// questions.h 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.2.156: The shared CDialogBox
 // v0.2.93: Which settings to keep
 // v0.2.74: Replace in Files
@@ -38,7 +39,7 @@ class QWidget;
 namespace chrono_text {
 
 // The answers a question about documents can offer, each with the reference program's button text.
-enum class Answer { Ok, Yes, No, Cancel, YesToAll, NoToAll, AlwaysYes, Clear, Replace, ThoseOfNow, ThoseInFolder };
+enum class Answer { Ok, Yes, No, Cancel, YesToAll, NoToAll, AlwaysYes, Clear, Replace, ThoseOfNow, ThoseInFolder, Compare };
 
 // A message or question as the user sees it: its title, its text, its kind of icon and its buttons, left to right.
 struct Question {

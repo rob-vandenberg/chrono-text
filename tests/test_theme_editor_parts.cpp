@@ -37,9 +37,10 @@
 #include <QScrollBar>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor_parts.cpp 2.0.196
+// test_theme_editor_parts.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v2.0.196: The Theme Editor asks first for which program a theme is exported
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Every part of the text area can differ per language
@@ -746,7 +747,7 @@ void TestThemeEditorParts::whatComesLaterIsGrey()
     const auto isEnabled = [parts](const QString &text) {
         return parts->model()->flags(parts->model()->index(parts->findText(text, Qt::MatchExactly), 0)).testFlag(Qt::ItemIsEnabled);
     };
-    QCOMPARE(parts->count(), 82);  // with the line, and the 19 standard colors
+    QCOMPARE(parts->count(), 88);  // with the line, and the 19 standard colors
     QVERIFY(isEnabled("Normal text"));
     for (const char *part : {"Matching braces", "Braces without a match", "Marked search results", "Mark 1", "Mark 2", "Mark 3", "Mark 4", "Mark 5"})
         QVERIFY2(isEnabled(part), part);

@@ -56,9 +56,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_shortcut_sets.cpp 2.0.195
+// test_shortcut_sets.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v2.0.195: The files with shortcuts of the two other programs have the formats of those programs
 // v2.0.194: The Import window names the program that shortcuts are of (D-009)
 // v2.0.193: Initial release
@@ -348,7 +349,9 @@ void TestShortcutSets::whatTheReferenceProgramHasElse()
             without << id;
     }
     without.sort();
-    QCOMPARE(without, QStringList({"Settings window/Next section", "Settings window/Previous section", "Settings window/Search settings", "Settings/Preferences...", "UI scaling/Back to 100%", "UI scaling/Larger", "UI scaling/Smaller"}));
+    QCOMPARE(without, QStringList({"Settings window/Next section", "Settings window/Previous section", "Settings window/Search settings", "Settings/Preferences...", "UI scaling/Back to 100%", "UI scaling/Larger", "UI scaling/Smaller",
+                                  "View/Compare/Clear Active Compare", "View/Compare/Clear All Compares", "View/Compare/Compare", "View/Compare/First", "View/Compare/Git Diff",
+                                  "View/Compare/Last", "View/Compare/Next", "View/Compare/Previous", "View/Compare/SVN Diff", "View/Compare/Set as First to Compare"}));
 }
 
 void TestShortcutSets::eachImportsCompletely_data()

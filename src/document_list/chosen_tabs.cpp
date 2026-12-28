@@ -31,9 +31,10 @@
 #include <ranges>
 
 // --- Version ------------------------------------------------------------
-// chosen_tabs.cpp 1.2.174
+// chosen_tabs.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.2.174: Paths are shown as Windows writes them
 // v0.3.127: Move to New Instance and Open in New Instance are for one tab
 // v0.2.91: Print is for one tab
@@ -95,6 +96,8 @@ bool ChosenTabs::isUsable(Command command) const
     case Command::Print:
     case Command::MoveToNewInstance:
     case Command::OpenInNewInstance:
+    case Command::CompareSetFirst:
+    case Command::CompareFiles:
         return false;  // of which one?
     case Command::ReloadFromDisk:
     case Command::ReadOnlyPermission: {
@@ -102,7 +105,10 @@ bool ChosenTabs::isUsable(Command command) const
         return std::any_of(all.begin(), all.end(), [](const Document *document) { return !document->isNew(); });
     }
     case Command::MoveToOtherView:
-    case Command::CloneToOtherView:
+    case Command::CloneToOtherView: {
+        const std::vector<Document *> all = documents();
+        return std::none_of(all.begin(), all.end(), [this](const Document *document) { return m_parts.tabs->isFixed(document); });
+    }
     case Command::MoveTabToStart:
     case Command::MoveTabToEnd:
         return true;

@@ -22,9 +22,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// line_spacing.h 1.0.148
+// line_spacing.h 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.0.148: Line spacing: 0 to 20 pixels added at the normal zoom, in place of a line height in percent
 // v0.2.116: Steps of 5
 // v0.2.114: Initial release
@@ -41,6 +42,10 @@ constexpr int step = 1;
 
 // Gives a text area this room between its lines, also after a change of the zoom.
 void set(ScintillaEditBase *area, int pixels);
+// A line is at least this high, in pixels of now; 0: as high as it is by itself.
+void setLeastLine(ScintillaEditBase *area, int height);
+// The height of a line by itself.
+int ownLine(const ScintillaEditBase *area);
 // The height of a line without the extra room, for what is as large as the letters.
 int ofText(const ScintillaEditBase *area);
 // The height of the whole line, right also while the zoom changes.
@@ -58,11 +63,15 @@ public:
     explicit LineSpacing(ScintillaEditBase *area);
 
     void setPixels(int pixels);
+    void setLeast(int height);
+    // The pixels it adds by itself, at the zoom of now.
+    int extra() const;
     void fit();
 
 private:
     ScintillaEditBase *m_area;
     int m_pixels = line_spacing::least;
+    int m_least = 0;
 };
 
 } // namespace chrono_text

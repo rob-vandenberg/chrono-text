@@ -35,9 +35,10 @@ class ScintillaEditBase;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// document.h 0.2.94
+// document.h 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v0.2.94: Mark
 // v0.2.92: The limits of a large file; a text larger than 2 GB
 // v0.2.89: A name the user gave a tab without a file
@@ -96,6 +97,18 @@ public:
     // The name the user gave a tab without a file; it goes before the others. Empty: none.
     QString givenName() const { return m_givenName; }
     void setGivenName(const QString &name);
+    // The older text of a comparison: it is in no session, asks for nothing and closes with its comparison. It can't be changed; saved as a
+    // file it is a tab as any other.
+    bool isTemporary() const { return m_isTemporary; }
+    void setTemporary(const QString &name);
+    // What a comparison says about its tab: a sign behind the name, and lines in the hint.
+    struct TabNote {
+        QString sign;
+        QString hint;
+        bool operator==(const TabNote &) const = default;
+    };
+    const TabNote &tabNote() const { return m_tabNote; }
+    void setTabNote(const TabNote &note);
     bool isNamedByFirstLine() const { return m_isNamedByFirstLine; }
     void setNamedByFirstLine(bool isNamed);
 
@@ -194,7 +207,8 @@ signals:
     void marksChanged();
     // The file that could not be reached was read.
     void reached();
-
+    // The text is that of the file on the disk now: it was written, or read again.
+    void saved();
 private:
     void setUp(ScintillaEditBase *textArea);
     void takeFirstLine();
@@ -206,6 +220,8 @@ private:
     int m_newNumber = 0;
     bool m_isNamedByFirstLine = false;
     QString m_givenName;
+    bool m_isTemporary = false;
+    TabNote m_tabNote;
     QString m_firstLine;
     bool m_isUnreachable = false;
     std::optional<bool> m_wrapsLines;

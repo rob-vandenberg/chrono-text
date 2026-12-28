@@ -25,9 +25,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// own_parts.cpp 1.2.164
+// own_parts.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.2.164: No color of the text stands in the code: it comes from the root editor themes
 // v1.2.160: Files with clear names and places
 // v1.1.153: Without colours in the theme: the list as every list, the box as a tooltip
@@ -35,6 +36,16 @@
 // v0.2.99: Initial release
 
 namespace chrono_text {
+
+namespace {
+
+// They have their colours in every root theme.
+bool isInRoot(const QString &name)
+{
+    return name == own_parts::bookmarkSign || name.startsWith(QLatin1String("Compare "));
+}
+
+} // namespace
 
 namespace own_parts {
 
@@ -47,7 +58,12 @@ const QString chosenInList = QStringLiteral("Auto-completion chosen line");
 const QString box = QStringLiteral("Parameter box");
 const QString parameterInBox = QStringLiteral("Parameter box current parameter");
 const QString inputMethod = QStringLiteral("Input method text");
-
+const QString compareAdded = QStringLiteral("Compare added line");
+const QString compareRemoved = QStringLiteral("Compare removed line");
+const QString compareChanged = QStringLiteral("Compare changed line");
+const QString compareMoved = QStringLiteral("Compare moved line");
+const QString compareWords = QStringLiteral("Compare changed words");
+const QString compareSpace = QStringLiteral("Compare empty space");
 const std::vector<Part> &all()
 {
     static const std::vector<Part> parts{
@@ -60,6 +76,12 @@ const std::vector<Part> &all()
         {box, chosenInList, true},
         {parameterInBox, box, false},
         {inputMethod, parameterInBox, false},
+        {compareAdded, inputMethod, true},
+        {compareRemoved, compareAdded, true},
+        {compareChanged, compareRemoved, true},
+        {compareWords, compareChanged, true, false},
+        {compareMoved, compareWords, true},
+        {compareSpace, compareMoved, true},
     };
     return parts;
 }
@@ -95,7 +117,7 @@ QColor background(const TextTheme &theme, const QString &name)
 QColor textWithout(const TextTheme &theme, const QString &name)
 {
     const ColourTable &colours = coloursOf(nullptr);
-    if (name == bookmarkSign)
+    if (isInRoot(name))
         return part_colors::ofRoot(theme, name, part_colors::Text);
     if (name == hiddenArrows)
         return theme.textOf(QStringLiteral("Fold"));
@@ -115,7 +137,7 @@ QColor textWithout(const TextTheme &theme, const QString &name)
 QColor backgroundWithout(const TextTheme &theme, const QString &name)
 {
     const ColourTable &colours = coloursOf(nullptr);
-    if (name == bookmarkSign)
+    if (isInRoot(name))
         return part_colors::ofRoot(theme, name, part_colors::Background);
     if (name == list)
         return colours.colour(ColourRole::ListRowBackground);

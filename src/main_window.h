@@ -51,6 +51,9 @@ class LineEndingMenu;
 class BeginEndSelect;
 class ColumnEditor;
 class AreaCommands;
+class CompareCommands;
+class CompareSign;
+class NavigationBar;
 class InstanceTabs;
 class TabCommands;
 class TextEditing;
@@ -71,9 +74,10 @@ class SystemTray;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 2.0.197
+// main_window.h 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v2.0.197: User Defined Languages
 // v1.3.175: asksAtLogOut()
 // v1.2.162: Comment: the window is called Preferences
@@ -178,6 +182,8 @@ public:
     chrono_text::ClipboardPanel *clipboardPanel() const { return m_clipboard; }
     chrono_text::DocumentListPanel *documentListPanel() const { return m_documentList; }
     chrono_text::DocumentMapPanel *documentMapPanel() const { return m_documentMap; }
+    chrono_text::CompareCommands *compareCommands() const { return m_compare; }
+    chrono_text::NavigationBar *navigationBar() const { return m_navigationBar; }
     chrono_text::WorkspacePanel *workspacePanel() const { return m_workspace; }
     chrono_text::FunctionListPanel *functionListPanel() const { return m_functions; }
     chrono_text::MenuBarView *menuBarView() const { return m_menuBarView; }
@@ -324,6 +330,9 @@ private:
     chrono_text::ClipboardPanel *m_clipboard = nullptr;
     chrono_text::DocumentListPanel *m_documentList = nullptr;
     chrono_text::DocumentMapPanel *m_documentMap = nullptr;
+    chrono_text::CompareCommands *m_compare = nullptr;
+    chrono_text::NavigationBar *m_navigationBar = nullptr;
+    chrono_text::CompareSign *m_compareSign = nullptr;
     chrono_text::WorkspacePanel *m_workspace = nullptr;
     chrono_text::FunctionListPanel *m_functions = nullptr;
     chrono_text::Toolbar *m_toolbar = nullptr;

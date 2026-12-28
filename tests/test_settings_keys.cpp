@@ -54,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 1.3.182
+// test_settings_keys.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.3.182: Every test starts in English again
 // v1.2.171: The section is called Programming Languages
 // v1.2.162: Comment: the window is called Preferences
@@ -273,7 +274,7 @@ QStringList TestSettingsKeys::rows() const
 
 void TestSettingsKeys::theSubSectionsStandInTheirOrder()
 {
-    QCOMPARE(rows(), QStringList({"General", "Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Toolbar and menus", "Tabs", "Multi-instance", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Regional Formats", "Programming Languages", "Printing"}));
+    QCOMPARE(rows(), QStringList({"General", "Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Compare", "Window", "Toolbar and menus", "Tabs", "Multi-instance", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Regional Formats", "Programming Languages", "Printing"}));
     m_window = keysWindow();
     QCOMPARE(rows(), QStringList({"File", "Edit", "Search", "View", "Encoding", "Language", "Text area", "Settings", "Other", "Custom"}));
     QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("File"));
@@ -490,17 +491,17 @@ void TestSettingsKeys::f4OpensADropdown()
 void TestSettingsKeys::theKeysMoveTheRowAndTheSearchFieldHasTheFocus()
 {
     QListWidget *list = m_window->sectionList();
-    m_window->setCurrentSection(24);
-    auto *follow = m_window->page(24)->findChild<QCheckBox *>();
+    m_window->setCurrentSection(25);
+    auto *follow = m_window->page(25)->findChild<QCheckBox *>();
     follow->setFocus();
     QTest::keyClick(follow, Qt::Key_PageUp);
-    QCOMPARE(m_window->currentSection(), 23);  // the fields of Search do not get it
+    QCOMPARE(m_window->currentSection(), 24);  // the fields of Search do not get it
     QCOMPARE(field(), m_window->searchField());
     QTest::keyClick(field(), Qt::Key_PageDown);
-    QCOMPARE(m_window->currentSection(), 24);
+    QCOMPARE(m_window->currentSection(), 25);
     m_window->cancelButton()->setFocus();
     QTest::keyClick(field(), Qt::Key_PageUp);
-    QCOMPARE(m_window->currentSection(), 23);
+    QCOMPARE(m_window->currentSection(), 24);
     QCOMPARE(field(), m_window->searchField());
     // At the first and the last section nothing more happens, but the cursor comes back there too.
     const int last = m_window->sectionCount() - 1;
@@ -583,7 +584,7 @@ void TestSettingsKeys::theSearchFieldKeepsTheFocus()
     m_window->searchField()->setFocus();
     QTest::keyClicks(field(), "instance");
     QTest::keyClick(field(), Qt::Key_PageDown);
-    QCOMPARE(m_window->currentSection(), 14);
+    QCOMPARE(m_window->currentSection(), 15);
     QCOMPARE(field(), m_window->searchField());
     QTest::keyClicks(field(), "x");
     QCOMPARE(m_window->searchField()->text(), QString("instancex"));
@@ -685,7 +686,7 @@ void TestSettingsKeys::aHeaderIsNeverSelected()
     QListWidget *list = m_window->sectionList();
     // The row with the blue bar; -1 when there is not exactly one.
     const auto selected = [list] { return list->selectedItems().size() == 1 ? list->row(list->selectedItems().first()) : -1; };
-    const std::vector<int> headers{1, 7, 11, 15};
+    const std::vector<int> headers{1, 7, 12, 16};
     const auto isHeader = [&headers](int row) { return std::find(headers.begin(), headers.end(), row) != headers.end(); };
     for (const int header : headers) {
         for (const bool isOpen : {false, true}) {  // from elsewhere, and with its first sub-section open already
@@ -720,7 +721,7 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
 {
     const auto top = [this](const QWidget *of) { return of->mapTo(m_window, QPoint()); };
     for (int section = 0; section < m_window->sectionCount(); ++section) {
-        if (section == 1 || section == 7 || section == 11 || section == 15)
+        if (section == 1 || section == 7 || section == 12 || section == 16)
             continue;  // opens its first sub-section
         m_window->setCurrentSection(section);
         QCoreApplication::processEvents();
@@ -735,7 +736,7 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
         }
         QCOMPARE(field(), m_window->searchField());
         const QWidget *page = m_window->page(section);
-        const bool hasNoDefaults = section == 22;  // the file types are the desktop's
+        const bool hasNoDefaults = section == 23;  // the file types are the desktop's
         QVERIFY2(page->isAncestorOf(order.first()), qPrintable(m_window->section(section)->title()));
         qsizetype inPage = 0;
         while (inPage < order.size() && page->isAncestorOf(order[inPage]))

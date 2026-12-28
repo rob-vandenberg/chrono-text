@@ -15,5 +15,9 @@ Hidden lines between the arrows:
 ⟪@hidden|⟫Hidden.
 	  A tab and spaces, a no-break⟪Non-printing characters custom color| ⟫space, a line end:⟪@return|⟫
 ⟪@edge|⟫Text of an input method ⟪Input method text|typing⟫; this long line passes the edge at the right, wraps, and goes on below with a sign at its end, still one line number.
+⟪@added|⟫Compared files: an added line,
+⟪@removed|⟫a removed line,
+⟪@different|⟫a changed line with ⟪Compare changed words|changed words⟫,
+⟪@moved|⟫a moved line, and empty space where the other file has more lines:
 ⟪@list|⟫The Auto-Completion list:
 ⟪@box|⟫The box with the parameters of a function:

@@ -25,9 +25,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// style_names.cpp 2.0.197
+// style_names.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v2.0.197: User Defined Languages
 // v1.2.155: The names of the standard colors
 // v0.2.99: The parts that only our themes have
@@ -732,6 +733,12 @@ const std::map<QString, const char *> &globalNames()
         {"Parameter box", QT_TRANSLATE_NOOP("ThemeEditor", "Parameter box")},
         {"Parameter box current parameter", QT_TRANSLATE_NOOP("ThemeEditor", "Parameter box: current parameter")},
         {"Input method text", QT_TRANSLATE_NOOP("ThemeEditor", "Text typed with an input method")},
+        {"Compare added line", QT_TRANSLATE_NOOP("ThemeEditor", "Compare: added line")},
+        {"Compare removed line", QT_TRANSLATE_NOOP("ThemeEditor", "Compare: removed line")},
+        {"Compare changed line", QT_TRANSLATE_NOOP("ThemeEditor", "Compare: changed line")},
+        {"Compare changed words", QT_TRANSLATE_NOOP("ThemeEditor", "Compare: changed words")},
+        {"Compare moved line", QT_TRANSLATE_NOOP("ThemeEditor", "Compare: moved line")},
+        {"Compare empty space", QT_TRANSLATE_NOOP("ThemeEditor", "Compare: empty space")},
         {"Change History margin", QT_TRANSLATE_NOOP("ThemeEditor", "Margin of the change history")},
         {"Change History modified", QT_TRANSLATE_NOOP("ThemeEditor", "Change history: changed")},
         {"Change History revert modified", QT_TRANSLATE_NOOP("ThemeEditor", "Change history: partly undone")},

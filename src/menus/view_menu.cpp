@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// view_menu.cpp 0.3.127
+// view_menu.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v0.3.127: Move to New Instance and Open in New Instance work
 // v0.2.121: Synchronize Across Views is gone from Zoom: there is one level for all
 // v0.2.95: Text Direction is gone
@@ -48,6 +49,28 @@ const MenuDefinition &viewMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "&Clone to Other View"), "", Command::CloneToOtherView},
         {1, QT_TRANSLATE_NOOP("Menu", "Mo&ve to New Instance"), "", Command::MoveToNewInstance},
         {1, QT_TRANSLATE_NOOP("Menu", "&Open in New Instance"), "", Command::OpenInNewInstance},
+        {0, QT_TRANSLATE_NOOP("Menu", "Compar&e")},
+        {1, QT_TRANSLATE_NOOP("Menu", "Set as &First to Compare"), "Ctrl+Alt+1", Command::CompareSetFirst},
+        {1, QT_TRANSLATE_NOOP("Menu", "&Compare"), "Ctrl+Alt+C", Command::CompareFiles},
+        {1, QT_TRANSLATE_NOOP("Menu", "Compare Se&lected Lines"), "", Command::CompareSelections},
+        {1, QT_TRANSLATE_NOOP("Menu", "Clear Acti&ve Compare"), "Ctrl+Alt+X", Command::CompareClear},
+        {1, QT_TRANSLATE_NOOP("Menu", "Cl&ear All Compares"), "Ctrl+Alt+Shift+X", Command::CompareClearAll},
+        {1, menuSeparator},
+        {1, QT_TRANSLATE_NOOP("Menu", "&Diff since last Save"), "", Command::CompareLastSave},
+        {1, QT_TRANSLATE_NOOP("Menu", "Compare with Clip&board"), "", Command::CompareClipboard},
+        {1, QT_TRANSLATE_NOOP("Menu", "&SVN Diff"), "Ctrl+Alt+V", Command::CompareSvn},
+        {1, QT_TRANSLATE_NOOP("Menu", "&Git Diff"), "Ctrl+Alt+G", Command::CompareGit},
+        {1, menuSeparator},
+        {1, QT_TRANSLATE_NOOP("Menu", "&Ignore Spaces"), "", Command::CompareIgnoreSpaces},
+        {1, QT_TRANSLATE_NOOP("Menu", "Ig&nore Empty Lines"), "", Command::CompareIgnoreEmptyLines},
+        {1, QT_TRANSLATE_NOOP("Menu", "Igno&re Case"), "", Command::CompareIgnoreCase},
+        {1, QT_TRANSLATE_NOOP("Menu", "Detect &Moves"), "", Command::CompareDetectMoves},
+        {1, QT_TRANSLATE_NOOP("Menu", "Navigati&on Bar"), "", Command::CompareNavigationBar},
+        {1, menuSeparator},
+        {1, QT_TRANSLATE_NOOP("Menu", "&Previous"), "Alt+PgUp", Command::ComparePrevious},
+        {1, QT_TRANSLATE_NOOP("Menu", "Ne&xt"), "Alt+PgDown", Command::CompareNext},
+        {1, QT_TRANSLATE_NOOP("Menu", "Firs&t"), "Ctrl+Alt+PgUp", Command::CompareFirst},
+        {1, QT_TRANSLATE_NOOP("Menu", "L&ast"), "Ctrl+Alt+PgDown", Command::CompareLast},
         {0, QT_TRANSLATE_NOOP("Menu", "Ta&b")},
         {1, QT_TRANSLATE_NOOP("Menu", "1st Tab"), "Ctrl+Num+1", Command::Tab1},
         {1, QT_TRANSLATE_NOOP("Menu", "2nd Tab"), "Ctrl+Num+2", Command::Tab2},

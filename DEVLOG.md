@@ -951,3 +951,9 @@ Export... in the Theme Editor asks first for which program the theme is, in a wi
 User Defined Languages, step 17 (D-012), with the shared library 7.1.112 (its D-094): the editor with its four tabs and Styler, a lexer of our own, the languages in the Language menu and in the Theme Editor, and import and export. The format of the files, the coloring and the folding follow the
 description of the reference program. `test_user_languages` compares 40 texts with the styles and levels that it gives, and checks that a change in a text gives the same as coloring the whole text; `test_language_editor` checks the windows, the themes and the import. `language_styles`, built with the tests, prints the
 styles and levels of any text for any language file, and compares them with a file of expected ones.
+
+## 2.0.198 (28 December 2026)
+
+Compare, step 18 (D-013): `src/compare`, the submenu View › Compare, two items in the menu of a tab, the section Compare in Preferences, and six looks in the editor themes. Equal lines stand level with empty space that is only on the screen (`line_gaps`, `text_stack`). Git and SVN are read from their files, without running anything; Qt's
+SQLite plugin goes into the packages for that. `test_compare` checks the result of comparing, `test_compare_repositories` the reading of repositories, and `test_compare_view` the window: missing lines above line 1, word wrap, folding, editing, saving byte for byte, and the tabs going back. `compare_lines` prints a comparison.
+Two older tests were out of date since the smaller tabs of an earlier version and are right again: `test_documents` and `test_desktop_fonts`.

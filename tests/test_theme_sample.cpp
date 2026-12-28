@@ -42,9 +42,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_theme_sample.cpp 1.3.186
+// test_theme_sample.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.3.186: High contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.2.172: Also runs on Windows
 // v1.2.164: The sample of all languages is as high as the page has room for
@@ -251,7 +252,8 @@ void TestThemeSample::allLanguagesShowsEverything()
         "Bad brace colour", "White space symbol", "EOL custom color", "Non-printing characters custom color", "Edge colour", "Selected text colour", "Multi-selected text color",
         "Multi-edit carets color", "Caret colour", "Current line background colour", "Mark Style 1", "Mark Style 2", "Mark Style 3", "Mark Style 4", "Mark Style 5", "Find Mark Style",
         "Smart Highlighting", "Find matches highlight all", own_parts::links, "URL hovered", "Tags match highlighting", "Tags attribute", own_parts::list, own_parts::chosenInList,
-        own_parts::box, own_parts::parameterInBox, own_parts::inputMethod};
+        own_parts::box, own_parts::parameterInBox, own_parts::inputMethod, own_parts::compareAdded, own_parts::compareRemoved, own_parts::compareChanged,
+        own_parts::compareWords, own_parts::compareMoved, own_parts::compareSpace};
     for (const StandardColor color : standard_colors::all())
         names += standard_colors::nameOf(color);
     QStringList problems;
@@ -317,8 +319,8 @@ void TestThemeSample::theSampleOfAllLanguagesScrolls()
     QCoreApplication::processEvents();
     // A higher window, a higher sample: as high as its text, or as the room beside the rest of the page.
     const Scintilla::sptr_t last = m_sample->textArea()->send(SCI_GETLINECOUNT) - 1;
-    const auto lines = static_cast<int>(m_sample->textArea()->send(SCI_VISIBLEFROMDOCLINE, static_cast<Scintilla::uptr_t>(last))) + 1  // some are folded
-        + static_cast<int>(m_sample->textArea()->send(SCI_ANNOTATIONGETLINES, static_cast<Scintilla::uptr_t>(last)));  // the box with the parameters
+    const auto lines = [this, last] { return static_cast<int>(m_sample->textArea()->send(SCI_VISIBLEFROMDOCLINE, static_cast<Scintilla::uptr_t>(last))) + 1  // some are folded
+        + static_cast<int>(m_sample->textArea()->send(SCI_ANNOTATIONGETLINES, static_cast<Scintilla::uptr_t>(last))); };  // the box with the parameters, which can need fewer lines without the scroll bar
     const int before = m_sample->height();
     for (const int height : {900, 1000, 2000}) {
         m_page->resize(800, height);
@@ -328,7 +330,7 @@ void TestThemeSample::theSampleOfAllLanguagesScrolls()
         const int room = m_page->viewport()->height() - 600 - around->spacing() - margins.top() - margins.bottom();
         const int shown = m_sample->textArea()->viewport()->height() / line;
         QVERIFY(m_sample->height() <= room);
-        QVERIFY2(shown == lines || m_sample->height() > room - 2 * line, qPrintable(QString::number(height)));
+        QVERIFY2(shown == lines() || m_sample->height() > room - 2 * line, qPrintable(QString::number(height)));
     }
     QVERIFY(m_sample->height() > before);
     QCOMPARE(bar->maximum(), 0);  // all of it is in view

@@ -1083,6 +1083,29 @@ One import and one export, the same in every Chrono program; they come from the 
 7. Post-It and Distraction Free Mode show only the area in use; Full Screen shows both.
 8. The areas, which tab stands where, the clones and their places are kept for the next start, unsaved changes included, also after a crash. A list of tabs of an older version opens as before, in one area.
 
+### Compare (the View menu; description 48)
+
+1. View › Compare › Compare puts two open files beside each other, with equal lines level, and marks what differs. "Set as First to Compare" chooses the first of them, in that menu or in the menu of a tab; "[1]" stands behind its name until the next Compare. Without a first file, two areas are compared
+   as they are, or else the active tab with the tab before it. The first file, or the other tab, is the old one and stands left or on top. Compare in a tab that is compared already compares again.
+2. "Compare Selected Lines" compares only the whole lines that are selected in both files. "Diff since last Save", "Compare with Clipboard", "SVN Diff" and "Git Diff" compare the tab with the file on disk, the text of the clipboard, what the last update or commit left in the SVN working copy, and the last
+   commit in Git. The older text comes in a read-only tab of its own, "x ** Last Save" and so on, that is never saved, isn't kept for the next start and closes with the comparison. Git and SVN are read from the files of the repository alone: no program, hook or filter runs, nothing is written and no server is asked,
+   so the folder of a stranger is safe.
+3. Where one text has lines that the other lacks, the other shows an empty space. It is only on the screen: never in the text, the file, Undo, the line numbers, a search, a copy or on paper. Lines stay level with word wrap, folding, hidden lines, zooming, missing lines above line 1, and areas below each other.
+   Both texts scroll together; the two items for synchronizing are on and gray while they do.
+4. An added, a removed, a changed and a moved line each have a background and a sign in a margin: plus, minus, not equal, and an arrow up and down. The words that differ in a changed line are lit. Bookmarks, change marks and Mark stay visible. The letters stay readable: where a color of the theme is too weak on a
+   background, it becomes lighter or darker there, up to 4.5 to 1, and 7 to 1 in high contrast.
+5. Lines are compared by their characters: line ends and the encoding make no difference. A block of removed lines beside a block of added ones is paired by likeness. The ticks Ignore Spaces, Ignore Empty Lines, Ignore Case and Detect Moves (on at first) change what shows at once. A long comparison has a window with
+   a bar and Cancel, which leaves everything as it was; two large texts that differ in nearly everything get a coarser result within seconds.
+6. Previous, Next, First and Last go to a difference: lines beside each other that differ. Both carets go there. The status bar shows which difference it is, how many there are, and the numbers of added, removed, changed and moved lines.
+7. Navigation Bar shows a narrow strip right of the texts, with a column for each whole text, the differences in their colors, and a frame around the part in view. A click goes there, dragging and the wheel scroll. Its left edge makes it wider.
+8. The user can go on working. After a change the comparison is outdated, as the status bar and the tooltip of the tabs say; the marks stay with their lines until Compare makes them new. Closing one of the two tabs, "Clear Active Compare" or "Clear All Compares" ends it, and each tab goes back to its area and its place. More
+   comparisons can be there at the same time: choosing one tab of a pair shows the other too. Comparisons aren't kept for the next start; the tabs then stand where they were before.
+9. Equal files: a message says so and asks whether to close them (No at first). Different encodings: a message names both, before a new comparison. Nothing to compare with, no Git or SVN data, and an unchanged file each have their message.
+10. Preferences › Compare: whether a file that was set as first is the old or the new one; whether the old one stands left or on top, or right or below; the previous or the next tab without a first file; the message about encodings (on); wrapping around at Next and Previous (off); going to the first difference after comparing again (off); and a compact
+    navigation bar (on). The settings and the ticks of the menu are part of an export.
+11. The six colors stand in the editor themes and in the Theme Editor, with an example. An imported VS Code theme gives its colors for added and removed lines.
+12. The keys: Ctrl+Alt+1 for the first file, Ctrl+Alt+C for Compare, Ctrl+Alt+X and Ctrl+Alt+Shift+X to clear, Ctrl+Alt+V for SVN, Ctrl+Alt+G for Git, Alt+Page Up and Alt+Page Down for the previous and the next difference, with Ctrl+Alt for the first and the last. "Diff since last Save" has none, because Ctrl+Alt+D inserts the date.
+
 ### Document List and Document Map (the View menu; description 20, version 15)
 
 1. Document List: a panel, at the left side at first, with the open files: the sign of their state, name, extension and folder. The file in use is chosen, and always in view. Colors of tabs show here too. Pointing at a row shows the whole path. With two areas both show, with a line between them; a clone has a row in each.

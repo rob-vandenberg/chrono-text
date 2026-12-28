@@ -1,0 +1,35 @@
+=== anchor 0 ===
+moved single line of text
+=== anchor 1 ===
+=== anchor 2 ===
+x
+=== anchor 3 ===
+=== anchor 4 ===
+dup line text
+=== anchor 5 ===
+=== anchor 6 ===
+
+
+=== anchor 7 ===
+=== anchor 8 ===
+block m1
+block m2
+block m3
+=== anchor 9 ===
+=== anchor 10 ===
+up later
+=== anchor 11 ===
+=== anchor 12 ===
+=== anchor 13 ===
+down first
+=== anchor 14 ===
+=== anchor 15 ===
+two same
+two same
+=== anchor 16 ===
+=== anchor 17 ===
+a1
+a2
+a3 common words here
+a4
+=== anchor 18 ===

@@ -1,3 +1,5 @@
+#include "compare/compare_look.h"
+#include "documents/text_area.h"
 #include "editor_themes/derived_styles.h"
 #include "documents/languages.h"
 #include "editor_themes/layered_theme.h"
@@ -27,9 +29,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// test_layered_themes.cpp 1.3.186
+// test_layered_themes.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.3.186: The font of MS-DOS Style; borders
 // v1.3.177: The two default themes name Cascadia Mono
 // v1.2.164: The themes made new are compared with the file that the program exports
@@ -140,6 +143,7 @@ private slots:
 
     void everyPartIsInTheTable();
     void theRootThemesHaveEveryPart();
+    void comparedLinesCanBeRead();
     void theLayersGiveWhatIsOff();
     void aThemeWithoutColorsIsAsTheRoot();
     void aTerminalHasItsColorsInAThemeWithoutColors();
@@ -539,6 +543,48 @@ void TestLayeredThemes::everyTextOfHighContrastIsReadAtSevenToOne_data()
     QTest::addColumn<bool>("isDark");
     QTest::newRow("dark") << "chrono-high-contrast" << true;
     QTest::newRow("light") << "chrono-high-contrast-light" << false;
+}
+
+// In every theme that comes with the program: the signs, and every letter on every background of a compared line.
+void TestLayeredThemes::comparedLinesCanBeRead()
+{
+    QStringList weak;
+    const QStringList files = QDir(":/data/editor-themes").entryList({"*.json"});
+    QVERIFY(files.size() > 20);
+    for (const QString &file : files) {
+        const TextTheme theme = layered_theme::complete(shipped(QFileInfo(file).completeBaseName()));
+        const bool isHighContrast = file.contains("high-contrast");
+        TextArea area;
+        applyTextTheme(&area, theme, "cpp");
+        const auto lettersOf = [&area](int style) {
+            const auto rgb = area.send(SCI_STYLEGETFORE, static_cast<Scintilla::uptr_t>(style));
+            return QColor(static_cast<int>(rgb & 0xFF), static_cast<int>((rgb >> 8) & 0xFF), static_cast<int>((rgb >> 16) & 0xFF));
+        };
+        std::vector<double> onPaper;
+        for (int style = 0; style < STYLE_DEFAULT; ++style)
+            onPaper.push_back(chrono::contrast(lettersOf(style), theme.normalBackground()));
+        CompareLook look(&area);
+        look.show(theme, isHighContrast);
+        const compare_look::Colors &colors = look.colors();
+        std::vector<QColor> backgrounds(colors.background.begin(), colors.background.end());
+        backgrounds.push_back(colors.words);
+        for (std::size_t mark = 0; mark < colors.sign.size(); ++mark) {
+            if (chrono::contrast(colors.sign[mark], colors.background[mark]) < (isHighContrast ? 7 : 4.5))
+                weak << QString("%1: sign %2, %3 on %4").arg(file).arg(mark).arg(colors.sign[mark].name(), colors.background[mark].name());
+            // Beside the paper it is plain that the line has a mark.
+            if (colors.background[mark] == theme.normalBackground())
+                weak << QString("%1: mark %2 can't be seen").arg(file).arg(mark);
+        }
+        for (int style = 0; style < STYLE_DEFAULT; ++style) {
+            const QColor letters = lettersOf(style);
+            for (const QColor &background : backgrounds) {
+                // What the theme itself has pale stays as pale.
+                if (chrono::contrast(letters, background) < std::min(isHighContrast ? 7.0 : 4.5, onPaper[static_cast<std::size_t>(style)]) - 0.05)
+                    weak << QString("%1: style %2, %3 on %4").arg(file).arg(style).arg(letters.name(), background.name());
+            }
+        }
+    }
+    QVERIFY2(weak.isEmpty(), qPrintable(weak.join('\n')));
 }
 
 // The text on its own background and on that of the caret line; on the selection it can still be read.

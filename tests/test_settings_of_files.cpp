@@ -62,9 +62,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_files.cpp 1.3.175
+// test_settings_of_files.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.3.175: Which windows ask at a log out
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.156: Our own modal in place of Qt's
@@ -243,7 +244,7 @@ void TestSettingsOfFiles::thePagesStandUnderFiles()
     m_preferences->open();
     const CSettingsWindow *window = m_preferences->window();
     QStringList titles;
-    for (int section = 15; section < 24; ++section)
+    for (int section = 16; section < 25; ++section)
         titles << window->section(section)->title();
     QCOMPARE(titles, QStringList({"Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search"}));
 }
@@ -264,9 +265,9 @@ void TestSettingsOfFiles::whatComesLaterIsGrey()
                                  "Save As starts with All types off", "Ask before Save All on", "Follow symbolic links in Folder as Workspace off", "The first line becomes the tab's name off", "Open ANSI files as UTF-8 on", "In a submenu off",
                                  "Check at the start whether they exist off", "Limit what large files do on", "Turn word wrap off on", "Matching brackets off", "Completion off",
                                  "Highlighting the same word off", "Links off", "Open them without a warning off"}));
-    QVERIFY(window->section(19)->canRestoreDefaults());
-    QVERIFY(window->section(21)->canRestoreDefaults());
-    QVERIFY(!window->section(22)->canRestoreDefaults());
+    QVERIFY(window->section(20)->canRestoreDefaults());
+    QVERIFY(window->section(22)->canRestoreDefaults());
+    QVERIFY(!window->section(23)->canRestoreDefaults());
     QCOMPARE(page<StartupPage>()->secondsBox()->value(), 7);
     QCOMPARE(page<RecentFilesPage>()->countBox()->value(), 10);
     QCOMPARE(page<RecentFilesPage>()->lengthBox()->value(), 60);

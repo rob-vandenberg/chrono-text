@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# package-check.sh 2.0.195
+# package-check.sh 2.0.198
 #
 # --- Version history ----------------------------------------------------
+# v2.0.198: The SQLite plugin, for SVN Diff
 # v2.0.195: The files with shortcuts of the two other programs have the formats of those programs
 # v2.0.193: The three files with shortcuts
 # v1.3.185: The desktop entry names plain text alone
@@ -93,6 +94,7 @@ ldd /opt/chrono-text/chrono-text | grep -q 'libuchardet.so.0 => /' || { echo "UC
 PRINTERS=/opt/chrono-text/plugins/printsupport/libcupsprintersupport.so
 [ -s "$PRINTERS" ] || { echo "THE PLUGIN THAT FINDS THE PRINTERS IS MISSING"; exit 1; }
 ldd "$PRINTERS" | grep -q 'libcups.so.2 => /' || { echo "THE LIBRARY OF THE PRINT SYSTEM IS MISSING"; exit 1; }
+[ -s /opt/chrono-text/plugins/sqldrivers/libqsqlite.so ] || { echo "THE SQLITE PLUGIN IS MISSING, SO SVN DIFF CANNOT WORK"; exit 1; }
 TLS=/opt/chrono-text/plugins/tls/libqopensslbackend.so
 [ -s "$TLS" ] || { echo "THE TLS PLUGIN IS MISSING, SO THE UPDATE CANNOT REACH GITHUB"; exit 1; }
 # Qt's TLS plugin loads OpenSSL only when the program runs, so it is looked for on the system, where the package's

@@ -42,9 +42,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// session_store.cpp 2.0.197
+// session_store.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v2.0.197: A language of the user that is gone is recognized anew
 // v0.3.128: A tab with unsaved changes goes to another instance through a copy
 // v0.2.92: Large files
@@ -517,7 +518,12 @@ void SessionStore::show(const QJsonObject &list, const std::map<int, Document *>
 void SessionStore::keepSecondArea(QJsonObject &list, const std::map<const Document *, int> &places) const
 {
     QJsonArray second;
-    for (const Document *document : m_tabs->documentsIn(1)) {
+    const DocumentTabs::Lists lists = m_tabs->homeLists();
+    const auto isIn = [&lists](int area, const Document *document) {
+        const std::vector<Document *> &all = lists.at(static_cast<std::size_t>(area));
+        return std::find(all.begin(), all.end(), document) != all.end();
+    };
+    for (const Document *document : lists[1]) {
         const auto found = places.find(document);
         if (found == places.end())
             continue;
@@ -530,8 +536,11 @@ void SessionStore::keepSecondArea(QJsonObject &list, const std::map<const Docume
         second.append(tab);
     }
     list.insert(QStringLiteral("second"), second);
-    list.insert(QStringLiteral("inUse"), m_tabs->areaInUse());
-    const auto other = places.find(m_tabs->currentIn(1 - m_tabs->areaInUse()));
+    const Document *current = m_tabs->current();
+    const int inUse = isIn(1 - m_tabs->areaInUse(), current) && !isIn(m_tabs->areaInUse(), current) ? 1 - m_tabs->areaInUse() : m_tabs->areaInUse();
+    list.insert(QStringLiteral("inUse"), inUse);
+    const Document *otherCurrent = m_tabs->currentIn(1 - m_tabs->areaInUse());
+    const auto other = isIn(1 - inUse, otherCurrent) ? places.find(otherCurrent) : places.end();
     list.insert(QStringLiteral("otherCurrent"), other == places.end() ? -1 : other->second);
 }
 
@@ -555,10 +564,19 @@ bool SessionStore::store(const QString &folderPath, bool isAnswered)
     QStringList kept{listName};
     std::map<const Document *, int> places;
     int currentIndex = 0;
-    const std::vector<Document *> documents = m_tabs->documents();
+    // Where the tabs stand without the comparisons, each once.
+    const DocumentTabs::Lists lists = m_tabs->homeLists();
+    std::vector<Document *> documents = lists[0];
+    for (Document *document : lists[1]) {
+        if (std::find(lists[0].begin(), lists[0].end(), document) == lists[0].end())
+            documents.push_back(document);
+    }
+    const Document *current = m_tabs->current();
+    if (current != nullptr && current->isTemporary())
+        current = m_tabs->currentIn(1 - m_tabs->areaInUse());
     for (std::size_t index = 0; index < documents.size(); ++index) {
         Document *document = documents[index];
-        if (document == m_tabs->current())
+        if (document == current)
             currentIndex = static_cast<int>(tabs.size());
         const bool unsaved = !isAnswered && document->isUnsaved();
         const bool isThrownAway = isAnswered && document->isUnsaved();
@@ -594,7 +612,7 @@ bool SessionStore::store(const QString &folderPath, bool isAnswered)
     QJsonObject list;
     list.insert(QStringLiteral("tabs"), tabs);
     list.insert(QStringLiteral("current"), std::clamp<int>(currentIndex, 0, std::max<int>(0, static_cast<int>(tabs.size()) - 1)));
-    if (m_tabs->isSplit())
+    if (!lists[1].empty())
         keepSecondArea(list, places);
     if (writeWholeFile(folder.filePath(listName), QJsonDocument(list).toJson()) != WriteResult::Written)
         return false;

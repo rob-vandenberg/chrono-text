@@ -17,9 +17,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 2.0.197
+// test_main_window.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v2.0.197: The items of User Defined Languages work
 // v1.0.137: The standard text area scaling is +1
 // v1.0.133: Uses the Chrono C++ library
@@ -407,6 +408,8 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "Character &Panel", "Clipboard &History", "&Rename...", "Load Sess&ion...", "Import...", "Export...", "&Print...", "Print No&w",
                                    "Mar&k...", "Color 1", "Color 2", "Color 3", "Color 4", "Color 5", "Find Mark", "All Colors",
                                    "Clear Color 1", "Clear Color 2", "Clear Color 3", "Clear Color 4", "Clear Color 5", "Clear All Colors",
+                                   "Set as &First to Compare", "&Compare", "&Diff since last Save", "Compare with Clip&board", "&SVN Diff", "&Git Diff",
+                                   "&Ignore Spaces", "Ig&nore Empty Lines", "Igno&re Case", "Detect &Moves", "Navigati&on Bar",
                                    "Start &Recording", "Custom Text...", QString(QChar(0x26a0)), QString(QChar(0x2014)), "%date%"};
     // Every item of the Encoding menu works, and every language of the Language menu.
     QSet<QString> encodingItems;

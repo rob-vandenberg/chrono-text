@@ -1,9 +1,10 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 2.0.197 LANGUAGES CXX)
+project(chrono-text VERSION 2.0.198 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 2.0.197
+# CMakeLists.txt 2.0.198
 # --- Version history ----------------------------------------------------
+# v2.0.198: Compare: src/compare, line_gaps, text_stack, sample_compare, compare_page, Qt's Sql; test_compare, test_compare_repositories, test_compare_view, compare_lines
 # v2.0.197: User Defined Languages: src/user_languages, src/language_editor, test_user_languages, test_language_editor, language_styles; library 7.1.112
 # v2.0.196: The Theme Editor asks for which program a theme is exported: theme_target_dialog; library 7.1.111
 # v2.0.195: The files with shortcuts of the two other programs have the formats of those programs
@@ -210,7 +211,7 @@ set(CMAKE_AUTOMOC ON)
 
 option(CHRONO_TEXT_BUILD_TESTS "Build the tests" ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets PrintSupport Svg Network Core5Compat LinguistTools)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets PrintSupport Sql Svg Network Core5Compat LinguistTools)
 if(NOT WIN32)
     find_package(Qt6 REQUIRED COMPONENTS DBus)
     set(CHRONO_TEXT_DESKTOP_LIBRARIES Qt6::DBus)
@@ -266,6 +267,26 @@ add_library(chrono_text_core STATIC
     src/user_languages/user_language_file.cpp
     src/user_languages/user_language_lexer.cpp
     src/user_languages/user_languages.cpp
+    src/compare/block_places.cpp
+    src/compare/committed_text.cpp
+    src/compare/compare_commands.cpp
+    src/compare/compare_look.cpp
+    src/compare/compare_run.cpp
+    src/compare/compare_settings.cpp
+    src/compare/compare_sign.cpp
+    src/compare/compare_view.cpp
+    src/compare/compared_lines.cpp
+    src/compare/comparison.cpp
+    src/compare/comparisons.cpp
+    src/compare/git_objects.cpp
+    src/compare/line_moves.cpp
+    src/compare/line_partners.cpp
+    src/compare/line_words.cpp
+    src/compare/local_place.cpp
+    src/compare/navigation_bar.cpp
+    src/compare/old_text.cpp
+    src/compare/sequence_match.cpp
+    src/compare/tab_homes.cpp
     src/language_editor/existing_language_dialog.cpp
     src/language_editor/language_boxes.cpp
     src/language_editor/language_editor.cpp
@@ -396,12 +417,14 @@ add_library(chrono_text_core STATIC
     src/theme_editor/theme_page.cpp
     src/theme_editor/theme_sample.cpp
     src/theme_editor/user_language_sample.cpp
+    src/theme_editor/sample_compare.cpp
     src/theme_editor/sample_marks.cpp
     src/theme_editor/sample_pieces.cpp
     src/theme_editor/sample_spot.cpp
     src/documents/lexer_setup.cpp
     src/documents/text_styler.cpp
     src/documents/escape_sequence_lexer.cpp
+    src/documents/line_gaps.cpp
     src/documents/line_spacing.cpp
     src/documents/text_font.cpp
     src/documents/text_scaling.cpp
@@ -454,6 +477,7 @@ add_library(chrono_text_core STATIC
     src/settings_pages/font_family_list.cpp
     src/settings_pages/caret_page.cpp
     src/settings_pages/margins_page.cpp
+    src/settings_pages/compare_page.cpp
     src/settings_pages/highlighting_page.cpp
     src/settings_pages/special_characters_page.cpp
     src/preferences.cpp
@@ -597,6 +621,7 @@ add_library(chrono_text_core STATIC
     src/tabs/tab_menu.cpp
     src/tabs/tab_preview.cpp
     src/tabs/tab_switcher.cpp
+    src/tabs/text_stack.cpp
     src/view/browsers.cpp
     src/view/file_monitor.cpp
     src/view/file_view_commands.cpp
@@ -626,7 +651,7 @@ target_include_directories(chrono_text_core PUBLIC src)
 target_include_directories(chrono_text_core SYSTEM PRIVATE third_party/boost-regex/include)
 target_compile_definitions(chrono_text_core PUBLIC CHRONO_TEXT_VERSION="${PROJECT_VERSION}")
 target_compile_options(chrono_text_core PRIVATE ${CHRONO_TEXT_WARNINGS})
-target_link_libraries(chrono_text_core PUBLIC chrono_cpp Qt6::Widgets Qt6::PrintSupport Qt6::Svg Qt6::Network ${CHRONO_TEXT_DESKTOP_LIBRARIES} scintilla_qt lexilla ${UCHARDET_TARGET})
+target_link_libraries(chrono_text_core PUBLIC chrono_cpp Qt6::Widgets Qt6::PrintSupport Qt6::Sql Qt6::Svg Qt6::Network ${CHRONO_TEXT_DESKTOP_LIBRARIES} scintilla_qt lexilla ${UCHARDET_TARGET})
 # The application icon: its one source is art/chrono-text.svg (G-51)
 # The languages' names and extensions, the reference program's file unchanged (decision 19)
 qt_add_resources(chrono_text_core "languages" PREFIX "/data" BASE data FILES data/langs.xml data/more_langs.xml)
@@ -758,6 +783,10 @@ target_link_libraries(test_user_languages PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_user_languages COMMAND test_user_languages)
 set_tests_properties(test_user_languages PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 # Prints how the program colors and folds a text in a language of the user; no test of its own.
+add_executable(compare_lines tests/compare_lines.cpp)
+target_compile_options(compare_lines PRIVATE ${CHRONO_TEXT_WARNINGS})
+target_link_libraries(compare_lines PRIVATE chrono_text_core)
+
 add_executable(language_styles tests/language_styles.cpp)
 target_compile_options(language_styles PRIVATE ${CHRONO_TEXT_WARNINGS})
 target_link_libraries(language_styles PRIVATE chrono_text_core)
@@ -1134,6 +1163,23 @@ target_compile_options(test_document_list PRIVATE ${CHRONO_TEXT_WARNINGS})
 target_link_libraries(test_document_list PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_document_list COMMAND test_document_list)
 set_tests_properties(test_document_list PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_compare tests/test_compare.cpp)
+target_compile_options(test_compare PRIVATE ${CHRONO_TEXT_WARNINGS})
+target_link_libraries(test_compare PRIVATE chrono_text_core Qt6::Test)
+target_compile_definitions(test_compare PRIVATE CHRONO_TEXT_TEST_DATA="${CMAKE_SOURCE_DIR}/tests/data")
+add_test(NAME test_compare COMMAND test_compare)
+set_tests_properties(test_compare PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_compare_repositories tests/test_compare_repositories.cpp)
+target_compile_options(test_compare_repositories PRIVATE ${CHRONO_TEXT_WARNINGS})
+target_link_libraries(test_compare_repositories PRIVATE chrono_text_core Qt6::Test)
+target_link_libraries(test_compare_repositories PRIVATE Qt6::Sql)
+add_test(NAME test_compare_repositories COMMAND test_compare_repositories)
+set_tests_properties(test_compare_repositories PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_compare_view tests/test_compare_view.cpp)
+target_compile_options(test_compare_view PRIVATE ${CHRONO_TEXT_WARNINGS})
+target_link_libraries(test_compare_view PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_compare_view COMMAND test_compare_view)
+set_tests_properties(test_compare_view PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 add_executable(test_document_map tests/test_document_map.cpp)
 target_compile_options(test_document_map PRIVATE ${CHRONO_TEXT_WARNINGS})
 target_link_libraries(test_document_map PRIVATE chrono_text_core Qt6::Test)

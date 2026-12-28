@@ -91,6 +91,61 @@
     </message>
 </context>
 <context>
+    <name>Compare</name>
+    <message>
+        <location filename="../src/compare/compare_run.cpp" line="+52"/>
+        <source>Compare</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Comparing &quot;%1&quot; vs. &quot;%2&quot;...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/compare/old_text.cpp" line="+70"/>
+        <source>There is no text on the clipboard.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>File is not written to disk - nothing to compare with.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>File &quot;%1&quot; can&apos;t be read.
+
+%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>No Git data found.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>SVN data can&apos;t be read: Qt&apos;s SQLite plugin is missing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>No SVN data found.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Last Save</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Clipboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>CustomTexts</name>
     <message>
         <location filename="../src/custom_texts/text_words.cpp" line="+113"/>
@@ -192,17 +247,17 @@ Open it?</source>
 <context>
     <name>Documents</name>
     <message>
-        <location filename="../src/documents/document.cpp" line="+216"/>
+        <location filename="../src/documents/document.cpp" line="+238"/>
         <source>new %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/tabs/tab_area.cpp" line="+457"/>
+        <location filename="../src/tabs/tab_area.cpp" line="+459"/>
         <source>Large file: no language colors, and some functions are off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+22"/>
         <source>Unpin</source>
         <translation type="unfinished"></translation>
     </message>
@@ -237,7 +292,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/session_store.cpp" line="+220"/>
+        <location filename="../src/documents/session_store.cpp" line="+221"/>
         <source>%1 (previous)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -317,7 +372,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/chrono_text_parts.cpp" line="+300"/>
+        <location filename="../src/import_export/chrono_text_parts.cpp" line="+301"/>
         <source>Import</source>
         <translation type="unfinished"></translation>
     </message>
@@ -327,12 +382,13 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+212"/>
+        <location line="+237"/>
         <source>User Defined Language &quot;%1&quot;: a file in %2 can&apos;t be written</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+81"/>
+        <location filename="../src/user_languages/user_language_commands.cpp" line="+176"/>
         <source>Theme &quot;%1&quot;: the file %2 can&apos;t be written</source>
         <translation type="unfinished"></translation>
     </message>
@@ -431,12 +487,12 @@ Open it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+388"/>
+        <location filename="../src/main_window.cpp" line="+404"/>
         <source>Start or Stop Recording</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+295"/>
+        <location line="+299"/>
         <source>User Defined Language</source>
         <translation type="unfinished"></translation>
     </message>
@@ -448,7 +504,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+393"/>
+        <location line="+392"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2008,6 +2064,101 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
+        <source>Compar&amp;e</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Set as &amp;First to Compare</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Compare</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Compare Se&amp;lected Lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Clear Acti&amp;ve Compare</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Cl&amp;ear All Compares</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>&amp;Diff since last Save</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Compare with Clip&amp;board</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;SVN Diff</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Git Diff</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>&amp;Ignore Spaces</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Ig&amp;nore Empty Lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Igno&amp;re Case</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Detect &amp;Moves</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Navigati&amp;on Bar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>&amp;Previous</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Ne&amp;xt</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Firs&amp;t</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>L&amp;ast</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Ta&amp;b</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2310,12 +2461,12 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/language_menu.cpp" line="+31"/>
+        <location filename="../src/menus/language_menu.cpp" line="+32"/>
         <source>&amp;Language</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/languages.cpp" line="+109"/>
+        <location filename="../src/documents/languages.cpp" line="+110"/>
         <location filename="../src/menus/language_menu.cpp" line="+1"/>
         <source>None (Normal Text)</source>
         <translation type="unfinished"></translation>
@@ -3129,6 +3280,11 @@ Open it?</source>
         <source>Those in the &amp;folder</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location line="+2"/>
+        <source>C&amp;ompare</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RegularExpression</name>
@@ -3307,7 +3463,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/language_editor/language_style_dialog.cpp" line="+80"/>
+        <location filename="../src/language_editor/language_style_dialog.cpp" line="+87"/>
         <location filename="../src/settings_pages/theme_choice_page.cpp" line="+2"/>
         <location filename="../src/theme_editor/theme_page.cpp" line="+12"/>
         <source>Only monospaced</source>
@@ -4425,8 +4581,84 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/settings_pages/compare_page.cpp" line="+36"/>
+        <source>Compare</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <location filename="../src/settings_pages/files_section.cpp" line="+60"/>
         <source>Files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>First is:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Old file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>New file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Old file position:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Left or top</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Right or bottom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Without a first file, compare with:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Previous tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Next tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Warn when the encodings differ</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Differences</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Wrap around differences</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Go to the first difference after comparing again</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Compact navigation bar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6038,6 +6270,16 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location line="+2"/>
+        <source>Set as &amp;First to Compare</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Compare</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location line="+29"/>
         <source>&amp;Unpin</source>
         <translation type="unfinished"></translation>
@@ -6524,7 +6766,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/style_names.cpp" line="+45"/>
+        <location filename="../src/theme_editor/style_names.cpp" line="+46"/>
         <source>Your own tags, list %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8471,6 +8713,36 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
+        <source>Compare: added line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Compare: removed line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Compare: changed line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Compare: changed words</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Compare: moved line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Compare: empty space</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Margin of the change history</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8831,7 +9103,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/style_names.cpp" line="-290"/>
+        <location filename="../src/theme_editor/style_names.cpp" line="-296"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="+1"/>
         <location line="+138"/>
         <source>Comments after #</source>
@@ -10690,7 +10962,7 @@ Open it?</source>
 <context>
     <name>Themes</name>
     <message>
-        <location filename="../src/editor_themes/text_theme.cpp" line="+335"/>
+        <location filename="../src/editor_themes/text_theme.cpp" line="+336"/>
         <source>Chrono Light</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11044,6 +11316,120 @@ Open it?</source>
     </message>
 </context>
 <context>
+    <name>chrono_text::CompareCommands</name>
+    <message>
+        <location filename="../src/compare/compare_commands.cpp" line="+177"/>
+        <location line="+71"/>
+        <location line="+28"/>
+        <source>Compare</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-50"/>
+        <source>Only one file opened - nothing to compare.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>File &quot;%1&quot; can&apos;t be compared with itself.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>File &quot;%1&quot; is too large to be compared.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>The files have different encodings: %1 and %2. Only the texts are compared.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>File &quot;%1&quot; has not been modified since last Save.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>File &quot;%1&quot; has no changes against %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>The selected lines of &quot;%1&quot; and &quot;%2&quot; match, apart from what is ignored.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>The selected lines of &quot;%1&quot; and &quot;%2&quot; match.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Files &quot;%1&quot; and &quot;%2&quot; match, apart from what is ignored.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Files &quot;%1&quot; and &quot;%2&quot; match.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Close compared files?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>File &quot;%1&quot; has no selected lines.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::CompareSign</name>
+    <message>
+        <location filename="../src/compare/compare_sign.cpp" line="+69"/>
+        <source>Difference %1 of %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Outdated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Added lines: %1
+Removed lines: %2
+Changed lines: %3
+Moved lines: %4</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The text was changed after it was compared. Compare makes it new.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::Comparisons</name>
+    <message>
+        <location filename="../src/compare/comparisons.cpp" line="+266"/>
+        <source>Compared with &quot;%1&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Outdated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>First to compare</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>chrono_text::CustomTextDialog</name>
     <message>
         <location filename="../src/custom_texts/custom_text_dialog.cpp" line="+143"/>
@@ -11336,7 +11722,7 @@ Continue?</source>
 <context>
     <name>chrono_text::ExistingLanguageDialog</name>
     <message>
-        <location filename="../src/language_editor/existing_language_dialog.cpp" line="+43"/>
+        <location filename="../src/language_editor/existing_language_dialog.cpp" line="+49"/>
         <source>Import User Defined Language</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11364,7 +11750,7 @@ Continue?</source>
 <context>
     <name>chrono_text::ExistingThemeDialog</name>
     <message>
-        <location filename="../src/import_export/chrono_text_parts.cpp" line="-138"/>
+        <location filename="../src/import_export/chrono_text_parts.cpp" line="-163"/>
         <location filename="../src/theme_editor/existing_theme_dialog.cpp" line="+62"/>
         <source>Import Theme</source>
         <translation type="unfinished"></translation>
@@ -12593,7 +12979,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::LanguageBox</name>
     <message>
-        <location filename="../src/language_editor/language_boxes.cpp" line="+82"/>
+        <location filename="../src/language_editor/language_boxes.cpp" line="+77"/>
         <location line="+1"/>
         <source>Styler</source>
         <translation type="unfinished"></translation>
@@ -12602,7 +12988,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::LanguageEditor</name>
     <message>
-        <location filename="../src/language_editor/language_editor.cpp" line="+161"/>
+        <location filename="../src/language_editor/language_editor.cpp" line="+167"/>
         <source>User language:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12638,18 +13024,18 @@ Keep this file in editor?</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+145"/>
+        <location line="+149"/>
         <source>Undock</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-145"/>
-        <location line="+145"/>
+        <location line="-149"/>
+        <location line="+149"/>
         <source>Dock</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-144"/>
+        <location line="-148"/>
         <source>Ignore case</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12671,7 +13057,7 @@ Keep this file in editor?</source>
     </message>
     <message>
         <location line="+7"/>
-        <location filename="../src/language_editor/language_editor_windows.cpp" line="+109"/>
+        <location filename="../src/language_editor/language_editor_windows.cpp" line="+117"/>
         <source>User Defined Language</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12687,12 +13073,12 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+19"/>
         <source>Rename Current Language Name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+15"/>
         <source>Remove the current language</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12702,7 +13088,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+18"/>
         <source>Export</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12768,7 +13154,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::LanguageNameDialog</name>
     <message>
-        <location filename="../src/language_editor/language_name_dialog.cpp" line="+45"/>
+        <location filename="../src/language_editor/language_name_dialog.cpp" line="+51"/>
         <source>Name:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12807,12 +13193,12 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+24"/>
         <source>Font options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+11"/>
         <source>Name:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12877,7 +13263,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::LanguageTabs</name>
     <message>
-        <location filename="../src/language_editor/language_tabs.cpp" line="+61"/>
+        <location filename="../src/language_editor/language_tabs.cpp" line="+86"/>
         <source>Folder &amp; Default</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12897,7 +13283,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+63"/>
+        <location line="+64"/>
         <source>Documentation</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13194,7 +13580,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+225"/>
+        <location filename="../src/preferences.cpp" line="+228"/>
         <source>Imported settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13209,7 +13595,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+300"/>
+        <location line="+304"/>
         <source>Every setting will be deleted, your keyboard shortcuts, custom texts, macros, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13634,7 +14020,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::SessionCommands</name>
     <message>
-        <location filename="../src/sessions/session_commands.cpp" line="+76"/>
+        <location filename="../src/sessions/session_commands.cpp" line="+77"/>
         <source>and %1 more</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13659,7 +14045,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+115"/>
+        <location line="+120"/>
         <location line="+28"/>
         <source>Save Session</source>
         <translation type="unfinished"></translation>
@@ -13717,6 +14103,7 @@ The settings of now would replace those in the folder.</source>
     </message>
     <message>
         <location line="+8"/>
+        <location filename="../src/user_languages/user_language_commands.cpp" line="+38"/>
         <source>The folder can&apos;t be opened: &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13804,7 +14191,7 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::ThemeEditorWindow</name>
     <message>
-        <location filename="../src/theme_editor/theme_editor_window.cpp" line="+109"/>
+        <location filename="../src/theme_editor/theme_editor_window.cpp" line="+110"/>
         <source>Chrono Text theme (*.json)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14097,7 +14484,7 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::ThemeSample</name>
     <message>
-        <location filename="../src/theme_editor/theme_sample.cpp" line="+684"/>
+        <location filename="../src/theme_editor/theme_sample.cpp" line="+688"/>
         <source>This belongs to %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14146,12 +14533,14 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::UserLanguageCommands</name>
     <message>
-        <location filename="../src/user_languages/user_language_commands.cpp" line="+209"/>
+        <location filename="../src/user_languages/user_language_commands.cpp" line="+0"/>
+        <location line="+15"/>
+        <location line="+7"/>
         <source>User Defined Language</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-7"/>
         <source>The file can&apos;t be written. Your changes are still there.
 
 %1</source>

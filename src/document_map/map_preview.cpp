@@ -17,6 +17,7 @@
 
 #include "document_map/map_preview.h"
 
+#include "compare/compare_look.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/text_look.h"
@@ -32,9 +33,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// map_preview.cpp 1.3.186
+// map_preview.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.3.186: Every part of the text area can differ per language
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.84: Initial release
@@ -67,6 +69,7 @@ MapPreview::MapPreview(DocumentTabs *tabs, TextStyler *styler, QWidget *map)
     m_text->send(SCI_SETHSCROLLBAR, 0);
     for (Scintilla::uptr_t indicator = 0; indicator < INDICATOR_IME; ++indicator)
         m_text->send(SCI_INDICSETSTYLE, indicator, INDIC_HIDDEN);
+    compare_look::hide(m_text);
     m_moment.setSingleShot(true);
     m_moment.setInterval(moment);
     connect(&m_moment, &QTimer::timeout, this, &MapPreview::showText);

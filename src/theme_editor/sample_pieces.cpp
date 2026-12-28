@@ -41,9 +41,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// sample_pieces.cpp 1.3.186
+// sample_pieces.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.3.186: Every part of the text area can differ per language; borders
 // v1.2.160: Files with clear names and places
 // v1.2.155: The standard colors
@@ -122,6 +123,7 @@ std::vector<SamplePieces::Piece> SamplePieces::take(QByteArray &text)
 SamplePieces::SamplePieces(ScintillaEditBase *area, std::vector<Piece> pieces)
     : m_area(area)
     , m_pieces(std::move(pieces))
+    , m_compare(area, {lineOf(QStringLiteral("@added")), lineOf(QStringLiteral("@removed")), lineOf(QStringLiteral("@different")), lineOf(QStringLiteral("@moved"))})
     , m_listRoom(new QWidget(area->viewport()))
     , m_boxRoom(new QWidget(area->viewport()))
     , m_list(new CompletionList(m_listRoom))
@@ -249,6 +251,8 @@ void SamplePieces::showWords(const TextStyler &styler)
         }
         if (piece.name == own_parts::inputMethod)
             fill(INDICATOR_IME, piece);
+        if (piece.name == own_parts::compareWords)
+            compare_look::light(m_area, piece.start, piece.end - piece.start);
     }
     for (const Piece &piece : m_pieces) {
         if (const int kind = markOf(piece.name); kind != 0)
@@ -276,6 +280,7 @@ void SamplePieces::show(const TextStyler &styler)
     const TextTheme &theme = styler.theme();
     showStandardColors(theme);
     showWords(styler);
+    m_compare.show(theme);
     ask(m_area, SCI_SETEDGEMODE, EDGE_LINE);
     m_caretColor = elementOf(m_area, SC_ELEMENT_CARET_ADDITIONAL).value_or(theme.normalText());
     // Where a line starts, and the end of one line: a sign at every space would leave nothing to read.
@@ -373,6 +378,8 @@ std::vector<SampleSpot> SamplePieces::spots() const
         for (const QRect &place : sample_place::around(m_area, piece.start, piece.end))
             spots.push_back({piece.name, place, piece.start, sample_place::besideWords});
     }
+    const std::vector<SampleSpot> compared = m_compare.spots();
+    spots.insert(spots.end(), compared.begin(), compared.end());
     const auto column = static_cast<int>(std::ceil(sample_place::columnWidth(m_area)));
     const QString spaces = QStringLiteral("White space symbol");
     for (int line = 0; line < sample_place::lines(m_area); ++line) {

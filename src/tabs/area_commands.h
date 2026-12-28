@@ -31,9 +31,10 @@ class QAction;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// area_commands.h 0.2.121
+// area_commands.h 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v0.2.121: Synchronize Zoom is gone: the zoom is one level for all
 // v0.2.83: Initial release
 
@@ -51,7 +52,8 @@ public:
     AreaCommands(DocumentTabs *tabs, QSettings *settings, const std::map<Command, QAction *> &actions, QObject *parent);
 
     bool run(Command command);
-
+    // While a comparison is in view its two texts always scroll together: both items show that, and can't be changed.
+    void setCompared(bool isCompared);
 private:
     bool isOn(Command command) const;
     void showUsable();
@@ -72,6 +74,8 @@ private:
     };
     Axis m_vertical;
     Axis m_horizontal;
+    bool m_isCompared = false;
+    std::map<Command, bool> m_ticksBefore;
 };
 
 } // namespace chrono_text

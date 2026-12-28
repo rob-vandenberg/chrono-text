@@ -1,0 +1,22 @@
+first line
+second line stays
+int count = 25;
+the quick red fox jumped
+alpha
+an added line
+another added line
+beta
+    indented   text
+upper case line
+after an empty line
+word one three two
+tail 1
+twice
+tail 2
+xyzzy plugh nothing alike 42
+tail 3
+gamma block one
+gamma block two
+gamma block three
+twice
+end

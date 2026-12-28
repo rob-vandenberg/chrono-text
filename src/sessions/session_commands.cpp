@@ -42,9 +42,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// session_commands.cpp 2.0.197
+// session_commands.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v2.0.197: Sessions with the languages of the user
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: On Windows a path of Windows is one of its own
@@ -279,17 +280,22 @@ SessionFile SessionCommands::sessionNow(bool withFolders, QStringList &left) con
 {
     const DocumentTabs *tabs = m_parts.tabs;
     SessionFile session;
-    session.areaInUse = tabs->isSplit() ? tabs->areaInUse() : 0;
+    // A comparison has some tabs elsewhere for a while.
+    const DocumentTabs::Lists lists = tabs->homeLists();
+    const auto isIn = [&lists](std::size_t area, const Document *document) { return std::find(lists[area].begin(), lists[area].end(), document) != lists[area].end(); };
+    session.areaInUse = lists[1].empty() ? 0 : isIn(static_cast<std::size_t>(tabs->areaInUse()), tabs->current()) ? tabs->areaInUse() : 1 - tabs->areaInUse();
     for (std::size_t area = 0; area < session.areas.size(); ++area) {
         SessionFile::Area &saved = session.areas[area];
-        for (const Document *document : tabs->documentsIn(static_cast<int>(area))) {
+        for (const Document *document : lists[area]) {
             if (document->isNew()) {
                 if (!document->isEmptyUnchangedNew() && !left.contains(document->displayName()))
                     left << document->displayName();
                 continue;
             }
             ScintillaEditBase *text = tabs->textAreaOf(document, static_cast<int>(area));
-            if (document == tabs->currentIn(static_cast<int>(area)))
+            if (text == nullptr)
+                text = document->textArea();
+            if (document == tabs->currentIn(static_cast<int>(area)) || (document == tabs->current() && !tabs->isCloned(document)))
                 saved.current = static_cast<int>(saved.tabs.size());
             SessionTab tab;
             tab.path = document->path();

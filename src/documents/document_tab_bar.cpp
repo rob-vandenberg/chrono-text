@@ -42,9 +42,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// document_tab_bar.cpp 1.3.181
+// document_tab_bar.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.3.181: Big tabs as the small ones were, small tabs 12% smaller with text 6% smaller, and a smallest width for both
 // v1.1.153: The tabs in the two tab colours of the theme; the others are dimmed with their own colour
 // v1.0.133: Uses the Chrono C++ library
@@ -241,7 +242,10 @@ void DocumentTabBar::rememberPress(int index, const QMouseEvent *event)
     m_pressedAt = event->globalPosition();
     m_pressedTime = event->timestamp();
     m_isDragged = false;
+    const bool isCurrent = index >= 0 && index == currentIndex() && event->button() == Qt::LeftButton;
     emit pressed();
+    if (isCurrent)
+        emit currentPressed();
 }
 
 void DocumentTabBar::mouseMoveEvent(QMouseEvent *event)

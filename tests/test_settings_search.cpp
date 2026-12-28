@@ -44,9 +44,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_search.cpp 1.2.171
+// test_settings_search.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.2.171: The section is called Programming Languages
 // v1.2.156: It waits until the width of the list has settled
 // v1.0.139: Localization is called Regional Formats
@@ -238,11 +239,11 @@ void TestSettingsSearch::theFieldStandsAboveTheListAndIsAsWide()
 
 void TestSettingsSearch::typingLeavesTheSectionsThatMatchAndEmptyingBringsThemBack()
 {
-    const QStringList all{"General", "Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Toolbar and menus", "Tabs", "Multi-instance", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Regional Formats", "Programming Languages", "Printing"};
+    const QStringList all{"General", "Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Compare", "Window", "Toolbar and menus", "Tabs", "Multi-instance", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Regional Formats", "Programming Languages", "Printing"};
     QCOMPARE(rows(*m_window), all);
     type("tHOUSANDS");
     QCOMPARE(rows(*m_window), QStringList({"Regional Formats"}));
-    QCOMPARE(m_window->currentSection(), 24);
+    QCOMPARE(m_window->currentSection(), 25);
     type("text area");  // by its name, with nothing to mark
     QCOMPARE(rows(*m_window), QStringList({"Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters"}));
     QCOMPARE(m_window->currentSection(), 2);
@@ -328,9 +329,9 @@ void TestSettingsSearch::theArrowsMoveBetweenTheSectionsThatAreLeft()
     QCOMPARE(rows(*m_window), QStringList({"General", "Regional Formats"}));
     QCOMPARE(m_window->currentSection(), 0);
     QTest::keyClick(m_window->searchField(), Qt::Key_Down);
-    QCOMPARE(m_window->currentSection(), 24);
+    QCOMPARE(m_window->currentSection(), 25);
     QTest::keyClick(m_window->searchField(), Qt::Key_PageDown);
-    QCOMPARE(m_window->currentSection(), 24);
+    QCOMPARE(m_window->currentSection(), 25);
     QTest::keyClick(m_window->searchField(), Qt::Key_PageUp);
     QCOMPARE(m_window->currentSection(), 0);
     QCOMPARE(m_window->searchField()->text(), QString("follow the system"));

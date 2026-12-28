@@ -28,9 +28,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// document_tab_bar.h 1.3.181
+// document_tab_bar.h 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.3.181: roomAround
 // v0.3.127: A tab dragged out of the window can go to another instance
 // v0.2.83: Whether its area is in use, and a tab dragged away
@@ -85,6 +86,8 @@ public:
 signals:
     // Any button, on a tab or beside the tabs.
     void pressed();
+    // On the current tab, with the left button: the user chooses it, though no other one becomes current.
+    void currentPressed();
     // The tab was dragged out of the window, and may leave it: the drag to another instance runs, and is over when this returns.
     void draggedOut(int index);
     // The tab was dragged away from these tabs, and let go there.

@@ -40,6 +40,8 @@
 #include "settings_pages/appearance_section.h"
 #include "settings_pages/editing_section.h"
 #include "settings_pages/files_section.h"
+#include "compare/compare_commands.h"
+#include "settings_pages/compare_page.h"
 #include "settings_pages/kept_part.h"
 #include "settings_pages/languages_page.h"
 #include "settings_pages/printing_page.h"
@@ -68,9 +70,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 2.0.197
+// preferences.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v2.0.197: The languages of the user share the changes of the Theme Editor
 // v2.0.193: Three files with shortcuts for Import... in Keyboard Shortcuts
 // v2.0.187: One import and one export for every Chrono program
@@ -240,6 +243,9 @@ const CSettingsPart *Preferences::addParts(CSettingsWindow &window)
         .show = [styler = m_mainWindow.textStyler()](const AllStyles &styles) { styler->setAllStyles(styles); }, .shown = {}});
     window.addPart(allStyles);
     window.addPart(new KeptPart<ColumnChoices>(m_settings, {.kept = keptColumnChoices, .keep = keepColumnChoices, .show = {}, .shown = {}}));
+    window.addPart(new KeptPart<CompareMenuTicks>(m_settings, {.kept = keptCompareTicks, .keep = keepCompareTicks,
+        .show = [compare = m_mainWindow.compareCommands()](const CompareMenuTicks &ticks) { compare->setTicks(ticks); },
+        .shown = [compare = m_mainWindow.compareCommands()] { return compare->ticks(); }}));
     // The choices in the Find window, without the texts: those are the last search.
     using FindChoices = std::pair<SearchOptions, WindowTransparency>;
     window.addPart(new KeptPart<FindChoices>(m_settings, {
@@ -350,6 +356,7 @@ std::pair<CSettingsWindow *, const CSettingsPart *> Preferences::makeWindow()
     window->addSection(general);
     addAppearancePages(*window, *m_mainWindow.textStyler(), *m_mainWindow.textHighlights(), m_settings);
     addEditingPages(*window, *m_mainWindow.textEditing(), *m_mainWindow.autoCompletion(), m_settings);
+    window->addSection(new ComparePage(*m_mainWindow.compareCommands(), m_settings));
     addWindowPages(*window, m_mainWindow, m_settings);
     addFilesPages(*window, m_mainWindow, m_settings);
     window->addSection(new SearchPage(*m_mainWindow.finder(), m_settings));

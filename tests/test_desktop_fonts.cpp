@@ -17,6 +17,7 @@
 
 #include "application_setup.h"
 #include "main_window.h"
+#include "documents/document_tab_bar.h"
 #include "settings/appearance.h"
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
@@ -34,9 +35,10 @@
 #include <qpa/qwindowsysteminterface.h>
 
 // --- Version ------------------------------------------------------------
-// test_desktop_fonts.cpp 1.0.133
+// test_desktop_fonts.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: The tabs have a size of their own
 // v1.0.133: Uses the Chrono C++ library
 // v0.0.35: Initial release
 
@@ -148,6 +150,16 @@ void TestDesktopFonts::checkFonts(const char *when) const
     int seen = 0;
     for (const QWidget *widget : QApplication::allWidgets()) {
         const QString name = QString("%1: %2 %3").arg(when, widget->metaObject()->className(), widget->font().toString());
+        // The tabs have the program's font in a size of their own, and the exact font of a size can have a name of its own.
+        bool isOfTabs = false;
+        for (const QWidget *outer = widget; outer != nullptr && !isOfTabs; outer = outer->parentWidget())
+            isOfTabs = qobject_cast<const chrono_text::DocumentTabBar *>(outer) != nullptr;
+        if (isOfTabs) {
+            QVERIFY2(widget->font().family().startsWith("Noto Sans") && !widget->font().family().contains("Mono"), qPrintable(name));
+            QVERIFY2(QFontInfo(widget->font()).pixelSize() <= QFontInfo(QApplication::font()).pixelSize(), qPrintable(name));
+            ++seen;
+            continue;
+        }
         QVERIFY2(widget->font().family() == QApplication::font().family(), qPrintable(name));
         QVERIFY2(QFontInfo(widget->font()).pixelSize() == QFontInfo(QApplication::font()).pixelSize(), qPrintable(name));
         ++seen;

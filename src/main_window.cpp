@@ -2,6 +2,10 @@
 #include "files_on_disk/shown_path.h"
 #include "main_window.h"
 
+#include "compare/compare_commands.h"
+#include "compare/compare_sign.h"
+#include "compare/comparisons.h"
+#include "compare/navigation_bar.h"
 #include "tabs/area_commands.h"
 #include "chrono/updates/c_update_steps.h"
 #include "documents/text_scaling.h"
@@ -106,15 +110,17 @@
 #include <QSettings>
 #include <QStatusBar>
 #include <QTimer>
+#include <QHBoxLayout>
 #include <QVBoxLayout>
 
 #include <algorithm>
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 2.0.197
+// main_window.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v2.0.197: User Defined Languages
 // v2.0.194: Ctrl+Shift+R starts and stops recording (D-009)
 // v1.3.186: High contrast, and Custom with the UI colors of an imported VS Code theme
@@ -226,7 +232,10 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     auto *column = new QVBoxLayout(center);  // the bar of Incremental Search comes above or below the tabs
     column->setContentsMargins(0, 0, 0, 0);
     column->setSpacing(0);
-    column->addWidget(m_tabs, 1);
+    auto *texts = new QHBoxLayout;  // beside them comes the navigation bar of a comparison
+    texts->setSpacing(0);
+    texts->addWidget(m_tabs, 1);
+    column->addLayout(texts, 1);
     setCentralWidget(center);
     m_tabs->setSettings(chrono_text::keptTabSettings(settings));
     m_files->useSettings(settings);
@@ -355,6 +364,13 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     connect(m_modes, &chrono_text::WindowModes::textAlone, this, [this] { m_incremental->close(); });
     m_tabCommands = new chrono_text::TabCommands({.tabs = m_tabs, .files = m_files, .styler = m_styler, .settings = m_settings, .window = this}, m_actions, this);
     m_areaCommands = new chrono_text::AreaCommands(m_tabs, m_settings, m_actions, this);
+    m_compare = new chrono_text::CompareCommands({.tabs = m_tabs, .files = m_files, .styler = m_styler, .window = this, .settings = m_settings}, m_actions);
+    connect(m_compare->comparisons(), &chrono_text::Comparisons::changed, this, [this] { m_areaCommands->setCompared(m_compare->comparisons()->inView() != nullptr); });
+    m_navigationBar = new chrono_text::NavigationBar(m_compare, m_tabs, m_styler, m_settings);
+    texts->addWidget(m_navigationBar);
+    m_compareSign = new chrono_text::CompareSign(m_compare);
+    m_compareSign->setRegionalFormats(m_regionalFormats);
+    statusBar()->addPermanentWidget(m_compareSign);
     m_instanceTabs = new chrono_text::InstanceTabs({.tabs = m_tabs, .files = m_files, .window = this, .leave = [this] { exit(); },
                                                      .copiesFolder = [this] { return m_backupFolder; }}, m_actions);
     // Two panels at one side share it with tabs, never one above the other.
@@ -432,8 +448,11 @@ MainWindow::~MainWindow()
 {
     // Panels tell that they are hidden, and what listens needs a whole window.
     hide();
+    // It has text areas of the tabs in use.
+    delete m_compareSign;
+    delete m_navigationBar;
+    delete m_compare;
 }
-
 void MainWindow::comeToFront(const QByteArray &activationToken)
 {
     if (!activationToken.isEmpty()) {
@@ -533,8 +552,8 @@ void MainWindow::setRegionalFormats(const CRegionalFormats &regionalFormats)
     m_documentCommands->setRegionalFormats(m_regionalFormats);
     m_fileView->setRegionalFormats(m_regionalFormats);
     m_keyboardCommands->setRegionalFormats(m_regionalFormats);
+    m_compareSign->setRegionalFormats(m_regionalFormats);
 }
-
 void MainWindow::changeEvent(QEvent *event)
 {
     QMainWindow::changeEvent(event);
@@ -1071,7 +1090,7 @@ void MainWindow::run(Command command)
         m_files->reloadFromDisk(m_tabs->current());
         return;
     default:
-        if (m_macroCommands->run(command) || m_marks->run(command) || m_tabCommands->run(command) || m_areaCommands->run(command) || m_instanceTabs->run(command) || m_modes->run(command) || m_fileView->run(command) || m_disk->run(command) || m_sessions->run(command) || m_printing->run(command) || m_view->run(command) || m_completion->run(command) || m_documentCommands->run(command))
+        if (m_macroCommands->run(command) || m_marks->run(command) || m_tabCommands->run(command) || m_areaCommands->run(command) || m_compare->run(command) || m_instanceTabs->run(command) || m_modes->run(command) || m_fileView->run(command) || m_disk->run(command) || m_sessions->run(command) || m_printing->run(command) || m_view->run(command) || m_completion->run(command) || m_documentCommands->run(command))
             return;
         if (const std::optional<std::ptrdiff_t> line = chrono_text::runEditCommand(textArea(), command)) {
             constexpr int moment = 8000;  // milliseconds

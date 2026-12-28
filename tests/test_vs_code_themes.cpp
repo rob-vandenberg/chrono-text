@@ -29,9 +29,10 @@
 #include <functional>
 #include <vector>
 // --- Version ------------------------------------------------------------
-// test_vs_code_themes.cpp 2.0.196
+// test_vs_code_themes.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v2.0.196: The Theme Editor asks first for which program a theme is exported
 // v2.0.189: Activate theme after import in File > Import...; library 7.1.105
 // v2.0.188: Preview in File > Import...; library 7.1.104
@@ -292,10 +293,25 @@ void TestVsCodeThemes::theEditorColors()
     QCOMPARE(theme.general.at("Line number margin").text, QColor("#8090A0"));
     // The background in a row for the syntax isn't one of VS Code.
     QVERIFY(theme.standard.at(StandardColor::Keywords).background.value_or(QColor("#102030")) == QColor("#102030"));
+    // Added and removed lines, half over the background; a color that can't be seen is none.
+    const QByteArray differences = R"({"type": "dark", "colors": {"editor.background": "#102030", "diffEditor.insertedLineBackground": "#00000000", "diffEditor.insertedTextBackground": "#30604080",
+                                        "diffEditor.removedLineBackground": "#602020"}})";
+    const LayeredTheme compared = vs_code_editor_colors::from(*vs_code_theme::read(differences));
+    QCOMPARE(compared.general.at("Compare added line").background, QColor("#204038"));
+    QCOMPARE(compared.general.at("Compare removed line").background, QColor("#602020"));
+    // An export gives them see-through, and they come back the same.
+    for (const bool isDark : {true, false}) {
+        VsCodeTheme exported;
+        vs_code_editor_colors::addTo(exported, layered_theme::root(isDark));
+        QVERIFY(exported.colors.at("diffEditor.insertedLineBackground").alpha() < 255 && exported.colors.at("diffEditor.removedLineBackground").alpha() < 255);
+        const LayeredTheme again = vs_code_editor_colors::from(exported);
+        for (const char *line : {"Compare added line", "Compare removed line"})
+            QCOMPARE(again.general.at(line).background, layered_theme::root(isDark).general.at(line).background);
+    }
     const TextTheme complete = layered_theme::complete(theme);
-    // Only the tab colors are those of the program.
+    // Only the tab colors are those of the program, and those of a comparison that the file doesn't name.
     for (const auto &[name, values] : layered_theme::root(true).general)
-        QCOMPARE(theme.general.contains(name), !name.startsWith("Tab color"));
+        QCOMPARE(theme.general.contains(name), !name.startsWith("Tab color") && !name.startsWith("Compare "));
     // One language alone, and the italic of the comments.
     const auto look = [&complete](const char *language, StandardColor standard) {
         const theme_parts::Language *known = theme_parts::language(language);

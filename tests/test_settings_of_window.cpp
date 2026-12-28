@@ -58,9 +58,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_window.cpp 1.3.181
+// test_settings_of_window.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.3.181: Smaller tabs
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.156: The boxes are a CDialogBox
@@ -232,20 +233,20 @@ void TestSettingsOfWindow::thePagesStandUnderWindow()
 {
     m_preferences->open();
     const CSettingsWindow *window = m_preferences->window();
-    QCOMPARE(window->section(11)->title(), QString("Window"));
-    QCOMPARE(window->section(12)->title(), QString("Toolbar and menus"));
-    QCOMPARE(window->section(13)->title(), QString("Tabs"));
-    QCOMPARE(window->section(14)->title(), QString("Multi-instance"));
-    QCOMPARE(window->section(15)->title(), QString("Files"));
+    QCOMPARE(window->section(12)->title(), QString("Window"));
+    QCOMPARE(window->section(13)->title(), QString("Toolbar and menus"));
+    QCOMPARE(window->section(14)->title(), QString("Tabs"));
+    QCOMPARE(window->section(15)->title(), QString("Multi-instance"));
+    QCOMPARE(window->section(16)->title(), QString("Files"));
     const auto headings = [window](int section) {
         QStringList all;
         for (int group = 0; group < window->section(section)->groupCount(); ++group)
             all << window->section(section)->groupHeading(group)->text();
         return all;
     };
-    QCOMPARE(headings(13), QStringList({"Tab bar", "The active tab", "Buttons", "Closing", "Ctrl+Tab", "Preview"}));
-    QCOMPARE(headings(12), QStringList({"Toolbar", "Menu bar", "Status bar", "Title bar", "Side panels that open again at the next start"}));
-    QCOMPARE(headings(14), QStringList({"More than one instance", "System tray"}));
+    QCOMPARE(headings(14), QStringList({"Tab bar", "The active tab", "Buttons", "Closing", "Ctrl+Tab", "Preview"}));
+    QCOMPARE(headings(13), QStringList({"Toolbar", "Menu bar", "Status bar", "Title bar", "Side panels that open again at the next start"}));
+    QCOMPARE(headings(15), QStringList({"More than one instance", "System tray"}));
 }
 
 void TestSettingsOfWindow::whatComesLaterIsGrey()

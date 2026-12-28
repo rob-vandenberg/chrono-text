@@ -38,9 +38,10 @@ class ColourTable;
 }
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 2.0.197
+// text_styler.h 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v2.0.197: Shows a look for a language before it is kept, says when the mode changed
 // v2.0.189: Activate theme after import in File > Import...; library 7.1.105
 // v2.0.188: Preview in File > Import...; library 7.1.104
@@ -165,6 +166,8 @@ public:
     void setOwnKeywords(const own_words::Keywords &keywords);
     // Colours every tab with another theme.
     void setTheme(const QString &themeName);
+    // Gives the text areas of one document the look of the theme, where something else changed it.
+    void showThemeAgain(const Document *document) const;
     // The level of text area scaling, the same in every tab.
     TextScaling &scaling() const { return *m_scaling; }
 
@@ -194,7 +197,6 @@ private:
     void useDarkLanguages() const;
     // Other fonts are on this computer than before.
     void showFontsAgain();
-    void showThemeAgain(const Document *document) const;
     void styleBackslash(const Document *document) const;
 
     DocumentTabs *m_tabs;

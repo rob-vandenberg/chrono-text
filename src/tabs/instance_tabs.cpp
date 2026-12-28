@@ -45,9 +45,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// instance_tabs.cpp 1.2.174
+// instance_tabs.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.2.174: Windows are placed by the program on Windows too
 // v1.2.160: Files with clear names and places
 // v1.2.156: One refusal of a drop, which the other window learns of (decisions 230 and 584); our own modal in place of Qt's
@@ -145,7 +146,7 @@ bool needsCopy(const Document *document)
 
 bool InstanceTabs::canLeave(const Document *document) const
 {
-    return document != nullptr && (!needsCopy(document) || (m_parts.copiesFolder && !m_parts.copiesFolder().isEmpty()));
+    return document != nullptr && !document->isTemporary() && (!needsCopy(document) || (m_parts.copiesFolder && !m_parts.copiesFolder().isEmpty()));
 }
 
 std::optional<QString> InstanceTabs::handOver(Document *document, int area)

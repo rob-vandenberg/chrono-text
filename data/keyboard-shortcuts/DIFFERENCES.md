@@ -2,16 +2,16 @@
 
 The three files in this folder come with the program, in its folder `keyboard-shortcuts`, and Import... in Keyboard Shortcuts offers them:
 
-1. `chrono-text.json`: the default keys of Chrono Text, 183 commands. It is an export file of Chrono Text.
+1. `chrono-text.json`: the default keys of Chrono Text, 193 commands. It is an export file of Chrono Text.
 2. `vs-code.json`: the default keys of VS Code for the commands that both programs have, 123 commands. It is a list of keybindings, as VS Code writes them.
 3. `reference-program.xml`: the default keys of the reference program for the commands that both programs have, 176 commands. It has the format of that program. Its name beside the program is that of the program itself.
 
 A command that isn't in a file keeps the keys it has, unless the file needs one of them for another command. The custom texts and macros are in none of the files.
-Two keys of VS Code are left out on purpose: F1 stays with About, and `Ctrl+Alt+-` with User-interface scaling, Smaller.
+Two keys of VS Code are left out on purpose: F1 stays with About, and `Ctrl+Alt+-` with User-interface scaling, Smaller. With this set `Ctrl+Alt+C` copies the path of the file, so View > Compare > Compare has no key.
 
 ## Chrono Text and the reference program
 
-Everything that differs, 8 commands. The text area has the same keys in both.
+Everything that differs, 18 commands. The text area has the same keys in both.
 
 | Command | Chrono Text | VS Code | Reference program |
 |---|---|---|---|
@@ -20,6 +20,16 @@ Everything that differs, 8 commands. The text area has the same keys in both.
 | Previous section | `PgUp` | (not in the file) | (not in the file) |
 | Search settings | `F3` or `Ctrl+F` | (not in the file) | (not in the file) |
 | Settings > Preferences... | `Ctrl+,` | `Ctrl+,` | (not in the file) |
+| View > Compare > Clear Active Compare | `Ctrl+Alt+X` | (not in the file) | (not in the file) |
+| View > Compare > Clear All Compares | `Ctrl+Alt+Shift+X` | (not in the file) | (not in the file) |
+| View > Compare > Compare | `Ctrl+Alt+C` | (not in the file) | (not in the file) |
+| View > Compare > First | `Ctrl+Alt+PgUp` | (not in the file) | (not in the file) |
+| View > Compare > Git Diff | `Ctrl+Alt+G` | (not in the file) | (not in the file) |
+| View > Compare > Last | `Ctrl+Alt+PgDown` | (not in the file) | (not in the file) |
+| View > Compare > Next | `Alt+PgDown` | (not in the file) | (not in the file) |
+| View > Compare > Previous | `Alt+PgUp` | (not in the file) | (not in the file) |
+| View > Compare > SVN Diff | `Ctrl+Alt+V` | (not in the file) | (not in the file) |
+| View > Compare > Set as First to Compare | `Ctrl+Alt+1` | (not in the file) | (not in the file) |
 | Back to 100% | `Ctrl+Alt+0` | (not in the file) | (not in the file) |
 | Larger | `Ctrl+Alt++` or `Ctrl+Alt+=` | (not in the file) | (not in the file) |
 | Smaller | `Ctrl+Alt+-` | (not in the file) | (not in the file) |
@@ -107,7 +117,7 @@ Everything that differs, 8 commands. The text area has the same keys in both.
 
 ## Not in the set of VS Code
 
-84 commands of our own set.
+94 commands of our own set.
 
 | Command | Chrono Text | VS Code | Reference program |
 |---|---|---|---|
@@ -184,6 +194,16 @@ Everything that differs, 8 commands. The text area has the same keys in both.
 | Back to 100% | `Ctrl+Alt+0` | (not in the file) | (not in the file) |
 | Larger | `Ctrl+Alt++` or `Ctrl+Alt+=` | (not in the file) | (not in the file) |
 | Smaller | `Ctrl+Alt+-` | (not in the file) | (not in the file) |
+| View > Compare > Clear Active Compare | `Ctrl+Alt+X` | (not in the file) | (not in the file) |
+| View > Compare > Clear All Compares | `Ctrl+Alt+Shift+X` | (not in the file) | (not in the file) |
+| View > Compare > Compare | `Ctrl+Alt+C` | (not in the file) | (not in the file) |
+| View > Compare > First | `Ctrl+Alt+PgUp` | (not in the file) | (not in the file) |
+| View > Compare > Git Diff | `Ctrl+Alt+G` | (not in the file) | (not in the file) |
+| View > Compare > Last | `Ctrl+Alt+PgDown` | (not in the file) | (not in the file) |
+| View > Compare > Next | `Alt+PgDown` | (not in the file) | (not in the file) |
+| View > Compare > Previous | `Alt+PgUp` | (not in the file) | (not in the file) |
+| View > Compare > SVN Diff | `Ctrl+Alt+V` | (not in the file) | (not in the file) |
+| View > Compare > Set as First to Compare | `Ctrl+Alt+1` | (not in the file) | (not in the file) |
 | View > Fold Level > 8 | `Alt+8` | (not in the file) | `Alt+8` |
 | View > Hide Lines | `Alt+H` | (not in the file) | `Alt+H` |
 | View > Post-It | `F12` | (not in the file) | `F12` |

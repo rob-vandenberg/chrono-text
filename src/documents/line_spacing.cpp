@@ -24,9 +24,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// line_spacing.cpp 1.0.148
+// line_spacing.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.0.148: Line spacing: pixels added at the normal zoom, scaled with the text when it is zoomed
 // v0.2.114: Initial release
 
@@ -43,6 +44,23 @@ void set(ScintillaEditBase *area, int pixels)
         own = new LineSpacing(area);
     }
     own->setPixels(pixels);
+}
+
+void setLeastLine(ScintillaEditBase *area, int height)
+{
+    LineSpacing *own = LineSpacing::find(area);
+    if (own == nullptr) {
+        if (height == 0)
+            return;
+        own = new LineSpacing(area);
+    }
+    own->setLeast(height);
+}
+
+int ownLine(const ScintillaEditBase *area)
+{
+    const LineSpacing *own = LineSpacing::find(area);
+    return ofText(area) + (own == nullptr ? 0 : own->extra());
 }
 
 int ofText(const ScintillaEditBase *area)
@@ -77,14 +95,26 @@ void LineSpacing::setPixels(int pixels)
     fit();
 }
 
-void LineSpacing::fit()
+void LineSpacing::setLeast(int height)
+{
+    m_least = height;
+    fit();
+}
+
+int LineSpacing::extra() const
 {
     // The zoom adds whole points to every size, never below one point, as Scintilla does: the room grows with the letters.
     constexpr double perPoint = SC_FONT_SIZE_MULTIPLIER;
     constexpr double leastZoomed = 1;  // points
     const double normal = static_cast<double>(m_area->send(SCI_STYLEGETSIZEFRACTIONAL, STYLE_DEFAULT)) / perPoint;
     const double zoomed = std::max(normal + static_cast<double>(m_area->send(SCI_GETZOOM)), leastZoomed);
-    const int extra = normal > 0 ? static_cast<int>(std::lround(m_pixels * zoomed / normal)) : m_pixels;
+    return normal > 0 ? static_cast<int>(std::lround(m_pixels * zoomed / normal)) : m_pixels;
+}
+
+void LineSpacing::fit()
+{
+    const int own = this->extra();
+    const int extra = std::max(own, m_least - line_spacing::ofText(m_area));
     const int above = extra / 2;
     const int below = extra - above;
     if (m_area->send(SCI_GETEXTRAASCENT) != above)

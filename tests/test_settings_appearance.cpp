@@ -56,9 +56,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 1.3.186
+// test_settings_appearance.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.3.186: Two kinds of high contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.3.177: The two default themes name Cascadia Mono
 // v1.2.174: The font is free on Windows too
@@ -317,7 +318,7 @@ void TestSettingsAppearance::theSectionsStandInTheirOrder()
 {
     QCOMPARE(m_preferences->window()->section(0)->title(), QString("General"));
     QCOMPARE(m_preferences->window()->section(1)->title(), QString("Text area"));
-    QCOMPARE(m_preferences->window()->section(24)->title(), QString("Regional Formats"));
+    QCOMPARE(m_preferences->window()->section(25)->title(), QString("Regional Formats"));
     const QStringList pages{"Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing"};
     for (int page = 0; page < pages.size(); ++page)
         QCOMPARE(m_preferences->window()->section(2 + page)->title(), pages[page]);

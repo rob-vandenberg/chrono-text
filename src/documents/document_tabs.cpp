@@ -27,6 +27,7 @@
 #include <ScintillaEditBase.h>
 
 #include <QApplication>
+#include <QPointer>
 #include <QTimer>
 #include <QVBoxLayout>
 
@@ -34,9 +35,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// document_tabs.cpp 1.0.133
+// document_tabs.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.127: A tab dragged out of the window can go to another instance
 // v0.2.92: Where a file is dropped; a text larger than 2 GB
@@ -82,6 +84,7 @@ DocumentTabs::DocumentTabs(QWidget *parent)
                 emit otherChanged();
         });
         connect(area, &TabArea::used, this, [this, area] { useArea(areaOf(area)); });
+        connect(area, &TabArea::currentPressed, this, [this] { emit chosen(current()); });
         connect(area, &TabArea::arrangementChanged, this, &DocumentTabs::arrangementChanged);
         connect(area, &TabArea::closeRequested, this, [this, area](Document *document) {
             if (isCloned(document))
@@ -193,6 +196,7 @@ void DocumentTabs::change(const std::function<void()> &run)
 
 void DocumentTabs::remove(Document *document)
 {
+    emit closing(document, -1);
     change([this, document] {
         for (TabArea *area : m_areas)
             area->remove(document);
@@ -235,12 +239,14 @@ void DocumentTabs::setCurrent(Document *document, int area)
         return;
     if (where == m_inUse) {
         m_areas.at(static_cast<std::size_t>(where))->setCurrent(document);
+        emit chosen(document);
         return;
     }
     m_isQuiet = true;
     m_areas.at(static_cast<std::size_t>(where))->setCurrent(document);
     m_isQuiet = false;
     useArea(where);
+    emit chosen(document);
 }
 
 std::vector<Document *> DocumentTabs::documents() const
@@ -306,7 +312,7 @@ bool DocumentTabs::isCloned(const Document *document) const
 
 bool DocumentTabs::mayMove() const
 {
-    return current() != nullptr && (m_inUse == 1 || m_areas[0]->count() > 1);
+    return current() != nullptr && !isFixed(current()) && (m_inUse == 1 || m_areas[0]->count() > 1);
 }
 
 // The tab goes to the other area: with its text area, or, when the document has a tab there too, by closing this one.
@@ -314,7 +320,7 @@ void DocumentTabs::take(Document *document, int from, int index)
 {
     TabArea *here = m_areas.at(static_cast<std::size_t>(from));
     TabArea *there = m_areas.at(static_cast<std::size_t>(1 - from));
-    if (!here->has(document))
+    if (!here->has(document) || isFixed(document))
         return;
     change([&] {
         ScintillaEditBase *textArea = here->textAreaOf(document);
@@ -338,7 +344,7 @@ void DocumentTabs::moveToOther()
 void DocumentTabs::cloneToOther()
 {
     Document *document = current();
-    if (document == nullptr || isCloned(document))
+    if (document == nullptr || isCloned(document) || isFixed(document))
         return;
     const int other = 1 - m_inUse;
     addClone(document);
@@ -359,10 +365,52 @@ void DocumentTabs::addClone(Document *document, int index)
     emit arrangementChanged();
 }
 
+DocumentTabs::Lists DocumentTabs::homeLists() const
+{
+    Lists home = m_home ? m_home() : lists();
+    // A text that a comparison made itself is gone with it.
+    for (std::vector<Document *> &row : home)
+        std::erase_if(row, [](const Document *document) { return document->isTemporary(); });
+    return home;
+}
+
+void DocumentTabs::setLists(const Lists &lists)
+{
+    const QPointer<Document> wasCurrent = current();
+    change([&] {
+        for (std::size_t area = 0; area < lists.size(); ++area) {
+            TabArea *there = m_areas.at(area);
+            TabArea *here = m_areas.at(1 - area);
+            for (std::size_t index = 0; index < lists[area].size(); ++index) {
+                Document *document = lists[area][index];
+                if (!there->has(document)) {
+                    ScintillaEditBase *textArea = here->textAreaOf(document);
+                    here->remove(document);
+                    there->add(document, textArea, static_cast<int>(index));
+                }
+                there->move(document, static_cast<int>(index));
+            }
+        }
+        // The user goes on with the same text.
+        if (wasCurrent != nullptr) {
+            if (!m_areas.at(static_cast<std::size_t>(m_inUse))->has(wasCurrent))
+                m_inUse = 1 - m_inUse;
+            m_areas.at(static_cast<std::size_t>(m_inUse))->setCurrent(wasCurrent);
+        }
+    });
+    emit arrangementChanged();
+}
+
+void DocumentTabs::showIn(Document *document, int area)
+{
+    m_areas.at(static_cast<std::size_t>(area))->setCurrent(document);
+}
+
 void DocumentTabs::closeClone(Document *document, int area)
 {
     if (!isCloned(document))
         return;
+    emit closing(document, area < 0 ? m_inUse : area);
     TabArea *here = m_areas.at(static_cast<std::size_t>(area < 0 ? m_inUse : area));
     ScintillaEditBase *closed = here->textAreaOf(document);
     change([&] { here->remove(document); });
@@ -388,6 +436,7 @@ void DocumentTabs::setAlone(bool isAlone)
 {
     m_isAlone = isAlone;
     arrange();
+    emit aloneChanged();
 }
 
 void DocumentTabs::arrange()

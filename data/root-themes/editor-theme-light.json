@@ -58,6 +58,12 @@
       "EOL custom color": {"text": "#D6D6D6"},
       "Non-printing characters custom color": {"text": "#D6D6D6"},
       "Bookmark sign": {"text": "#1F5F9F", "background": "#4A90D9"},
+      "Compare added line": {"text": "#187A34", "background": "#DFF7E3"},
+      "Compare changed line": {"text": "#8A5A00", "background": "#FFF7D6"},
+      "Compare changed words": {"background": "#FFE79C"},
+      "Compare empty space": {"text": "#C4C4C4", "background": "#F0F0F0"},
+      "Compare moved line": {"text": "#2F5FC4", "background": "#E3EDFF"},
+      "Compare removed line": {"text": "#B3261E", "background": "#FFE4E4"},
       "Input method text": {"text": "#0000FF"}
     },
     "standard": {

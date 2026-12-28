@@ -1,0 +1,21 @@
+first line
+second line stays
+this one goes away
+int count = 1;
+the quick brown fox jumps
+gamma block one
+gamma block two
+gamma block three
+alpha
+beta
+	indented text
+Upper Case Line
+
+after an empty line
+word one two three
+tail 1
+tail 2
+completely different words here
+tail 3
+twice
+end

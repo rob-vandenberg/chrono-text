@@ -17,6 +17,7 @@
 
 #include "documents/document.h"
 
+#include "compare/compare_look.h"
 #include "chrono/dialog/file_name.h"
 #include "documents/bookmarks.h"
 #include "documents/changed_lines.h"
@@ -40,9 +41,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// document.cpp 1.3.186
+// document.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.174: Windows: a name that a file can have is suggested
 // v0.2.101: Each text area marks its own brackets
@@ -113,6 +115,7 @@ void Document::setUp(ScintillaEditBase *textArea)
     for (Scintilla::uptr_t indicator = INDICATOR_CONTAINER; indicator < INDICATOR_IME; ++indicator)
         textArea->send(SCI_INDICSETSTYLE, indicator, INDIC_HIDDEN);
     text_marks::setUp(textArea);
+    compare_look::hide(textArea);
     // Both tell the same: the first one counts.
     connect(textArea, &ScintillaEditBase::savePointChanged, this, [this, textArea] {
         if (textArea == m_textAreas.front())
@@ -180,9 +183,29 @@ void Document::setPath(const QString &path)
     m_path = path;
     m_newNumber = 0;
     m_givenName.clear();
+    if (m_isTemporary) {
+        m_isTemporary = false;
+        setReadOnly(false);
+    }
     emit stateChanged();
 }
 
+void Document::setTemporary(const QString &name)
+{
+    m_givenName = name;
+    m_isTemporary = true;
+    m_isReadOnly = true;
+    showReadOnly();
+    emit stateChanged();
+}
+
+void Document::setTabNote(const TabNote &note)
+{
+    if (note == m_tabNote)
+        return;
+    m_tabNote = note;
+    emit stateChanged();
+}
 bool Document::isNew() const
 {
     return m_path.isEmpty();
@@ -268,7 +291,7 @@ void Document::setUnreachable(bool isUnreachable)
 
 void Document::setReadOnly(bool isReadOnly)
 {
-    if (isReadOnly == m_isReadOnly)
+    if (isReadOnly == m_isReadOnly || m_isTemporary)
         return;
     m_isReadOnly = isReadOnly;
     showReadOnly();
@@ -335,7 +358,7 @@ void Document::markUnsaved()
 
 bool Document::isEmptyUnchangedNew() const
 {
-    return isNew() && !isUnsaved() && m_textArea->send(SCI_GETLENGTH) == 0;
+    return isNew() && !m_isTemporary && !isUnsaved() && m_textArea->send(SCI_GETLENGTH) == 0;
 }
 
 bool Document::isReadOnlyOnDisk() const
@@ -420,6 +443,7 @@ void Document::markSaved()
     m_markedUnsaved = false;
     m_textArea->send(SCI_SETSAVEPOINT);
     emit stateChanged();
+    emit saved();
 }
 
 Document::DiskState Document::diskState() const

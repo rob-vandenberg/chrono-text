@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# build_in_container.sh 1.3.176
+# build_in_container.sh 2.0.198
 #
 # --- Version history ----------------------------------------------------
+# v2.0.198: Qt's SQLite plugin, for SVN Diff
 # v1.3.176: The licence of the Japanese font
 # v1.2.154: The theme files, which stand with the tests now
 # v1.0.137: Qt's tls plugins, so the update reaches GitHub
@@ -76,6 +77,7 @@ copy_plugins xcbglintegrations '*.so'
 copy_plugins imageformats 'libqsvg.so'
 copy_plugins iconengines 'libqsvgicon.so'
 copy_plugins printsupport 'libcupsprintersupport.so'
+copy_plugins sqldrivers 'libqsqlite.so'
 for kind in "$QT"/plugins/wayland-*; do
     copy_plugins "$(basename "$kind")" '*.so'
 done

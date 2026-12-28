@@ -22,9 +22,10 @@
 #include <QCoreApplication>
 
 // --- Version ------------------------------------------------------------
-// questions.cpp 1.2.163
+// questions.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.2.163: Icons on OK, Cancel, Yes and No
 // v1.2.156: The shared CDialogBox
 // v1.0.133: Uses the Chrono C++ library
@@ -64,6 +65,8 @@ CDialogBox::Button buttonOf(Answer answer)
         return QCoreApplication::translate("Questions", "&The settings of now");
     case Answer::ThoseInFolder:
         return QCoreApplication::translate("Questions", "Those in the &folder");
+    case Answer::Compare:
+        return QCoreApplication::translate("Questions", "C&ompare");
     }
     return {};
 }

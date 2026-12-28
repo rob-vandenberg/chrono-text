@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "document_map/map_picture.h"
+#include "documents/line_gaps.h"
 #include "marks/text_marks.h"
 
 #include <Scintilla.h>
@@ -31,9 +32,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// map_picture.cpp 1.3.186
+// map_picture.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.164: A comment says why its two colors stand in the code
 // v0.2.94: Mark
@@ -84,13 +86,27 @@ int columnsInView(const ScintillaEditBase *area, double characterWidth)
 
 } // namespace
 
+// What is empty beside a comparison isn't in the map: its rows are those of the text alone.
+std::int64_t MapPlace::textRow(const ScintillaEditBase *area, std::int64_t shownRow)
+{
+    const LineGaps *gaps = LineGaps::find(area);
+    return gaps == nullptr ? shownRow : gaps->textRow(shownRow);
+}
+
+std::int64_t MapPlace::shownRow(const ScintillaEditBase *area, std::int64_t textRow)
+{
+    const LineGaps *gaps = LineGaps::find(area);
+    return gaps == nullptr ? textRow : gaps->shownRow(textRow);
+}
+
 MapPlace MapPlace::of(const ScintillaEditBase *area, int height, int rowHeight)
 {
     MapPlace place;
     place.rowHeight = rowHeight;
-    place.rows = std::max<std::int64_t>(1, ask(area, SCI_VISIBLEFROMDOCLINE, ask(area, SCI_GETLINECOUNT)));
-    place.rowsInView = std::max<std::int64_t>(1, ask(area, SCI_LINESONSCREEN));
-    place.firstRow = ask(area, SCI_GETFIRSTVISIBLELINE);
+    place.rows = std::max<std::int64_t>(1, textRow(area, ask(area, SCI_VISIBLEFROMDOCLINE, ask(area, SCI_GETLINECOUNT))));
+    const std::int64_t shown = ask(area, SCI_GETFIRSTVISIBLELINE);
+    place.firstRow = textRow(area, shown);
+    place.rowsInView = std::max<std::int64_t>(1, textRow(area, shown + ask(area, SCI_LINESONSCREEN)) - place.firstRow);
     const bool stopsAtEnd = ask(area, SCI_GETENDATLASTLINE) != 0;
     place.lastFirst = std::max({std::int64_t(0), place.firstRow, stopsAtEnd ? place.rows - place.rowsInView : place.rows - 1});
     const auto beyond = static_cast<double>(place.extent() * rowHeight - height);
@@ -228,8 +244,8 @@ std::optional<QImage> MapPicture::draw(const ScintillaEditBase *area, QSize size
 
     const auto firstRow = static_cast<std::int64_t>(place.top / height);
     const std::int64_t endRow = std::min<std::int64_t>(place.rows, firstRow + size.height() / height + 2);
-    const sptr_t firstLine = ask(area, SCI_DOCLINEFROMVISIBLE, firstRow);
-    const sptr_t lastLine = ask(area, SCI_DOCLINEFROMVISIBLE, std::max(firstRow, endRow - 1));
+    const sptr_t firstLine = ask(area, SCI_DOCLINEFROMVISIBLE, MapPlace::shownRow(area, firstRow));
+    const sptr_t lastLine = ask(area, SCI_DOCLINEFROMVISIBLE, MapPlace::shownRow(area, std::max(firstRow, endRow - 1)));
     // Long lines count as far as they show, lines that are folded away not at all.
     const double characterWidth = std::max<double>(1, static_cast<double>(ask(area, SCI_TEXTWIDTH, STYLE_DEFAULT, reinterpret_cast<sptr_t>("0000000000")))) / 10;
     const bool isWrapped = ask(area, SCI_GETWRAPMODE) != SC_WRAP_NONE;
@@ -261,10 +277,10 @@ std::optional<QImage> MapPicture::draw(const ScintillaEditBase *area, QSize size
     std::vector<Cell> cells;
     std::vector<std::size_t> starts;
     for (std::int64_t row = firstRow; row < endRow; ++row) {
-        const sptr_t line = ask(area, SCI_DOCLINEFROMVISIBLE, row);
+        const sptr_t line = ask(area, SCI_DOCLINEFROMVISIBLE, MapPlace::shownRow(area, row));
         if (line != shownLine) {
             shownLine = line;
-            lineRow = ask(area, SCI_VISIBLEFROMDOCLINE, line);
+            lineRow = MapPlace::textRow(area, ask(area, SCI_VISIBLEFROMDOCLINE, line));
             const sptr_t lineStart = ask(area, SCI_POSITIONFROMLINE, line);
             const sptr_t lineEnd = ask(area, SCI_GETLINEENDPOSITION, line);
             cells = cellsOf(styledText(area, lineStart, lineEnd), tabWidth, marksOf(area, lineStart, lineEnd));

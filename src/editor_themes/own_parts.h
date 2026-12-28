@@ -24,9 +24,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// own_parts.h 1.2.160
+// own_parts.h 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.2.160: Files with clear names and places
 // v0.2.101: The colors of a part that is switched off
 // v0.2.99: Initial release
@@ -42,7 +43,8 @@ namespace own_parts {
 struct Part {
     QString name;                 // in the theme file
     QString after;                // the part it stands behind in the list of parts
-    bool hasBackground = false;  // every part has a text colour
+    bool hasBackground = false;
+    bool hasText = true;
 };
 
 extern const QString bookmarkSign;  // the text colour is its edge, the background what is inside
@@ -54,7 +56,13 @@ extern const QString chosenInList;
 extern const QString box;
 extern const QString parameterInBox;
 extern const QString inputMethod;
-
+// Of two files that are compared: the text colour is that of the sign in the margin.
+extern const QString compareAdded;
+extern const QString compareRemoved;
+extern const QString compareChanged;
+extern const QString compareMoved;
+extern const QString compareWords;  // of a changed line, only a background
+extern const QString compareSpace;  // where the other text has lines; the text colour is that of its pattern
 const std::vector<Part> &all();
 // Null when it is no such part.
 const Part *find(const QString &name);

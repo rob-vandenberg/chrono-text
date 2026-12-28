@@ -39,9 +39,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// document_map.cpp 1.3.186
+// document_map.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.3.186: Every part of the text area can differ per language
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.98: What a theme gives no color has that of normal text
@@ -202,7 +203,7 @@ void DocumentMap::changeEvent(QEvent *event)
 
 void DocumentMap::scrollTo(std::int64_t row) const
 {
-    m_area->send(SCI_SETFIRSTVISIBLELINE, static_cast<Scintilla::uptr_t>(std::clamp<std::int64_t>(row, 0, m_place.lastFirst)));
+    m_area->send(SCI_SETFIRSTVISIBLELINE, static_cast<Scintilla::uptr_t>(MapPlace::shownRow(m_area, std::clamp<std::int64_t>(row, 0, m_place.lastFirst))));
 }
 
 void DocumentMap::mousePressEvent(QMouseEvent *event)
@@ -251,7 +252,7 @@ void DocumentMap::point(const QPointF &place)
         m_preview->leave();
         return;
     }
-    m_preview->point(m_area, m_area->send(SCI_DOCLINEFROMVISIBLE, static_cast<Scintilla::uptr_t>(row)), mapToGlobal(place.toPoint()).y());
+    m_preview->point(m_area, m_area->send(SCI_DOCLINEFROMVISIBLE, static_cast<Scintilla::uptr_t>(MapPlace::shownRow(m_area, row))), mapToGlobal(place.toPoint()).y());
 }
 
 // As in the text itself: the settings of the wheel, sideways, and with Ctrl the zoom.
@@ -276,7 +277,7 @@ void DocumentMap::keyPressEvent(QKeyEvent *event)
         return;
     }
     m_preview->leave();
-    scrollTo(m_area->send(SCI_GETFIRSTVISIBLELINE) + step->second);
+    scrollTo(MapPlace::textRow(m_area, m_area->send(SCI_GETFIRSTVISIBLELINE)) + step->second);
 }
 
 } // namespace chrono_text

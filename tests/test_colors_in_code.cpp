@@ -22,9 +22,10 @@
 #include <QTest>
 
 // --- Version ------------------------------------------------------------
-// test_colors_in_code.cpp 1.2.164
+// test_colors_in_code.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: The black and white that letters go towards in a comparison
 // v1.2.164: The colors of the text may not stand in the code either
 // v1.2.161: Initial release: no color of the interface stands in the code
 
@@ -51,6 +52,9 @@ void TestColorsInCode::theInterfaceHasNone()
         // No colors: the last character there is, and the bits of a color without its opacity.
         {"search/character_range_window.cpp", {"lastOfAll = 0x10FFFF"}},
         {"highlights/bracket_look.cpp", {"& 0xFFFFFF"}},
+        {"user_languages/user_language_file.cpp", {"value <= 0xFFFFFF"}},
+        // The ends that letters go towards until they can be read on the background of a compared line.
+        {"compare/compare_look.cpp", {"lowest(Qt::black) > lowest(Qt::white) ? Qt::black : Qt::white"}},
     });
     QVERIFY2(found.isEmpty(), qPrintable(found.join('\n')));
 }

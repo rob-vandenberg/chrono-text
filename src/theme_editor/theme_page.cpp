@@ -51,9 +51,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 1.3.186
+// theme_page.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.3.186: Every part of the text area can differ per language; borders
 // v1.3.179: Tick boxes for the font, size and line spacing of normal text
 // v1.2.174: Paths are shown as Windows writes them
@@ -135,7 +136,7 @@ int colorsOf(const ThemePart &part)
         return known == nullptr ? theme_parts::bothColors : known->colors;
     }
     if (const own_parts::Part *ours = own_parts::find(part.name))
-        return ours->hasBackground ? theme_parts::bothColors : part_colors::Text;
+        return !ours->hasText ? static_cast<int>(part_colors::Background) : ours->hasBackground ? theme_parts::bothColors : part_colors::Text;
     const theme_parts::General *known = theme_parts::general(part.name);
     return known == nullptr ? theme_parts::bothColors : known->colors;
 }

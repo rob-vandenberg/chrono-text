@@ -49,9 +49,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_editing.cpp 1.2.162
+// test_settings_editing.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.2.162: Comment: the window is called Preferences
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.117: Localization stands between Search and Languages
@@ -157,7 +158,7 @@ void TestSettingsEditing::endProgram()
 
 void TestSettingsEditing::thePagesStandUnderEditing()
 {
-    const QStringList titles{"Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window"};
+    const QStringList titles{"Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Compare", "Window"};
     for (int page = 0; page < titles.size(); ++page)
         QCOMPARE(m_preferences->window()->section(7 + page)->title(), titles[page]);
     m_preferences->window()->setCurrentSection(7);  // has no page of its own

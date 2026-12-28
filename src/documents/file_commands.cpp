@@ -37,6 +37,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QLocale>
+#include <QPointer>
 #include <QSettings>
 #include <QWidget>
 
@@ -44,9 +45,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// file_commands.cpp 1.2.174
+// file_commands.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Closing several tabs skips one that is gone by then: the old text of a comparison
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.156: The order of the buttons of Save with several files is written out
 // v0.3.128: A tab that came from another instance, and one that went there
@@ -660,11 +662,15 @@ bool FileCommands::closeDocuments(const std::vector<Document *> &documents, bool
         unsaved += document->isUnsaved() ? 1 : 0;
     const bool several = unsaved > 1;
     // A question shows its tab; afterwards the tab the user was in becomes current again, when it is still open.
-    Document *wasCurrent = m_tabs->current();
+    QPointer<Document> wasCurrent = m_tabs->current();
     const int wasArea = m_tabs->areaInUse();
+    // While a question is open the old text of a comparison can close, because the file it belongs to is gone.
+    const std::vector<QPointer<Document>> known(documents.begin(), documents.end());
     bool yesToAll = false;
     bool noToAll = false;
-    for (Document *document : documents) {
+    for (const QPointer<Document> &document : known) {
+        if (document == nullptr)
+            continue;
         if (document->isUnsaved()) {
             Answer answer = yesToAll ? Answer::Yes : noToAll ? Answer::No : Answer::Cancel;
             if (!yesToAll && !noToAll) {

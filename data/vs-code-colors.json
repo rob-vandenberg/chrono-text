@@ -55,6 +55,8 @@
     {"part": "Mark Style 3", "color": "background", "names": ["charts.yellow"]},
     {"part": "Mark Style 4", "color": "background", "names": ["charts.purple"]},
     {"part": "Mark Style 5", "color": "background", "names": ["charts.green"]},
+    {"part": "Compare added line", "color": "background", "names": ["diffEditor.insertedLineBackground", "diffEditor.insertedTextBackground"]},
+    {"part": "Compare removed line", "color": "background", "names": ["diffEditor.removedLineBackground", "diffEditor.removedTextBackground"]},
     {"part": "Change History modified", "names": ["editorGutter.modifiedBackground"]},
     {"part": "Change History saved", "names": ["editorGutter.addedBackground"]},
     {"part": "Change History revert modified", "names": ["charts.yellow"]},

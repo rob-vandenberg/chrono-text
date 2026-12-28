@@ -29,9 +29,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_documents.cpp 1.2.174
+// test_documents.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: The tab with the dot is wider than the least width
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
@@ -475,9 +476,10 @@ void TestDocuments::aTabShowsAnAmpersandAsItIs()
 
 void TestDocuments::aDotMarksUnsavedChanges()
 {
-    for (const char *name : {"saved.txt", "locked.txt"})
+    // Wider than the least width of a tab.
+    for (const char *name : {"saved with a longer name.txt", "locked.txt"})
         writeFile(path(name), "x");
-    files()->openPath(path("saved.txt"));
+    files()->openPath(path("saved with a longer name.txt"));
     files()->openPath(path("locked.txt"));
     Document *saved = tabs()->documents()[0];
     Document *locked = tabs()->documents()[1];

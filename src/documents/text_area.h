@@ -24,9 +24,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// text_area.h 1.3.186
+// text_area.h 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.3.186: Initial release
 
 namespace chrono_text {
@@ -41,7 +42,9 @@ public:
 
     // Without a color there is no frame. It is drawn where Scintilla draws the line of the caret.
     void setLineFrame(const std::optional<QColor> &color, int width);
-
+    // Pixels that the text leaves free above it and at its right.
+    void setRoomBeside(int pixels) { setViewportMargins(0, 0, pixels, 0); }
+    int roomBeside() const { return viewportMargins().right(); }
 protected:
     void paintEvent(QPaintEvent *event) override;
 

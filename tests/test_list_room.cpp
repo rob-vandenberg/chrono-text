@@ -41,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_list_room.cpp 1.2.172
+// test_list_room.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: The section Compare; whether the list scrolls follows its room
 // v1.2.172: Also runs on Windows
 // v1.2.159: The Theme Editor is ThemeEditorWindow
 // v1.0.151: Initial release: the lists of the Settings window, the Theme Editor and Keyboard Shortcuts divide their room at all 31
@@ -90,7 +91,6 @@ struct AtFullSize {
     CSectionsWindow *window;
     int row;
     double rest;
-    bool scrolls;  // whether the rows are higher than the room at 100%: then at every scale
 };
 
 // At `percent`: the window states the list's room at 100% as its height at 100% less the rest of it at 100%; the rows
@@ -106,8 +106,9 @@ void checkRows(const AtFullSize &list, int percent, const QString &name)
     const int room = rows.viewport()->height();
     const auto exact = static_cast<int>(std::floor(rows.count() * list.row * room / roomAtFullSize(rows) + 1e-9));
     QTRY_COMPARE(rowsHeight(rows), exact);
-    QVERIFY2(list.scrolls || rowsHeight(rows) <= room, qPrintable(where));
-    QVERIFY2(rows.verticalScrollBar()->isVisible() == list.scrolls, qPrintable(where + QStringLiteral(": rows %1, room %2, bar maximum %3, room at 100%% %4").arg(rowsHeight(rows)).arg(room).arg(rows.verticalScrollBar()->maximum()).arg(roomAtFullSize(rows), 0, 'f', 4)));
+    const bool scrolls = rows.count() * list.row > roomAtFullSize(rows) + 0.001;  // the rows are higher than the room at 100%: then at every scale
+    QVERIFY2(scrolls || rowsHeight(rows) <= room, qPrintable(where));
+    QVERIFY2(rows.verticalScrollBar()->isVisible() == scrolls, qPrintable(where + QStringLiteral(": rows %1, room %2, bar maximum %3, room at 100%% %4").arg(rowsHeight(rows)).arg(room).arg(rows.verticalScrollBar()->maximum()).arg(roomAtFullSize(rows), 0, 'f', 4)));
 }
 
 } // namespace
@@ -161,7 +162,7 @@ void TestListRoom::theRowsDivideTheListsRoom()
         const bool scrolls = rowsHeight(rows) > rows.viewport()->height();
         QCOMPARE(rows.verticalScrollBar()->isVisible(), scrolls);
         qInfo("%s at 100%%: %d rows of %d in a room of %d", qPrintable(name), rows.count(), rowsHeight(rows) / rows.count(), rows.viewport()->height());
-        lists.push_back({window, rowsHeight(rows) / rows.count(), window->height() - roomAtFullSize(rows), scrolls});
+        lists.push_back({window, rowsHeight(rows) / rows.count(), window->height() - roomAtFullSize(rows)});
     }
     constexpr int taller = 40;  // at 100%
     for (int percent = 50; percent <= 200; percent += 5) {

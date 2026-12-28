@@ -57,9 +57,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_find_window.cpp 1.2.172
+// test_find_window.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.2.172: Also runs on Windows
 // v1.2.162: Comment: the window is called Preferences
 // v1.0.139: Localization is called Regional Formats
@@ -136,7 +137,7 @@ private:
     }
     void press(const QString &text) const { button<QPushButton>(text)->click(); }
     void tick(const QString &text, bool isOn) const { button<QCheckBox>(text)->setChecked(isOn); }
-    SearchPage *page() const { return qobject_cast<SearchPage *>(m_preferences->window()->section(23)); }
+    SearchPage *page() const { return qobject_cast<SearchPage *>(m_preferences->window()->section(24)); }
 
     std::unique_ptr<QTemporaryDir> m_folder;
     std::unique_ptr<QSettings> m_settings;

@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 2.0.197
+// menu_table.h 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v2.0.197: User Defined Languages
 // v0.3.127: Move to New Instance and Open in New Instance
 // v0.2.121: Synchronize Zoom is gone
@@ -338,6 +339,24 @@ enum class Command {
     EditMacros,
     MoveToNewInstance,
     OpenInNewInstance,
+    CompareSetFirst,
+    CompareFiles,
+    CompareSelections,
+    CompareClear,
+    CompareClearAll,
+    CompareLastSave,
+    CompareClipboard,
+    CompareSvn,
+    CompareGit,
+    CompareIgnoreSpaces,
+    CompareIgnoreEmptyLines,
+    CompareIgnoreCase,
+    CompareDetectMoves,
+    CompareNavigationBar,
+    ComparePrevious,
+    CompareNext,
+    CompareFirst,
+    CompareLast,
 };
 
 // The text of a separator line.

@@ -17,15 +17,17 @@
 
 #include "documents/text_area.h"
 
+#include "documents/line_gaps.h"
 #include <QPainter>
 #include <Scintilla.h>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_area.cpp 1.3.186
+// text_area.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.3.186: Initial release
 
 namespace chrono_text {
@@ -42,6 +44,10 @@ void TextArea::setLineFrame(const std::optional<QColor> &color, int width)
 void TextArea::paintEvent(QPaintEvent *event)
 {
     ScintillaEditBase::paintEvent(event);
+    if (const LineGaps *gaps = LineGaps::find(this); gaps != nullptr) {
+        QPainter painter(viewport());
+        gaps->paint(painter);
+    }
     if (!m_frame || (send(SCI_GETFOCUS) == 0 && send(SCI_GETCARETLINEVISIBLEALWAYS) == 0))
         return;
     const auto ask = [this](unsigned int message, Scintilla::sptr_t value = 0) { return static_cast<int>(send(message, static_cast<Scintilla::uptr_t>(value))); };

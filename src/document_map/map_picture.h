@@ -29,9 +29,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// map_picture.h 1.3.186
+// map_picture.h 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.3.186: High-contrast light and dark, borders in themes
 // v0.2.94: Mark
 // v0.2.84: Initial release
@@ -49,6 +50,9 @@ struct MapPlace {
     double top = 0;              // of the map, from the start of the text, in pixels of the picture
     int rowHeight = 1;
 
+    // A row of the text area as one of the map, and back.
+    static std::int64_t textRow(const ScintillaEditBase *area, std::int64_t shownRow);
+    static std::int64_t shownRow(const ScintillaEditBase *area, std::int64_t textRow);
     static MapPlace of(const ScintillaEditBase *area, int height, int rowHeight);
     double boxTop() const { return static_cast<double>(firstRow * rowHeight) - top; }
     double boxHeight() const { return static_cast<double>(rowsInView * rowHeight); }

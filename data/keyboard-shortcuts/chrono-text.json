@@ -1,7 +1,7 @@
 {
     "Application": {
         "Name": "Chrono Text",
-        "Version": "2.0.197"
+        "Version": "2.0.198"
     },
     "Programs": {
         "Chrono Text": {
@@ -150,6 +150,16 @@
                     "UI scaling/Back to 100%": ["Ctrl+Alt+0"],
                     "UI scaling/Larger": ["Ctrl+Alt++", "Ctrl+Alt+="],
                     "UI scaling/Smaller": ["Ctrl+Alt+-"],
+                    "View/Compare/Clear Active Compare": ["Ctrl+Alt+X"],
+                    "View/Compare/Clear All Compares": ["Ctrl+Alt+Shift+X"],
+                    "View/Compare/Compare": ["Ctrl+Alt+C"],
+                    "View/Compare/First": ["Ctrl+Alt+PgUp"],
+                    "View/Compare/Git Diff": ["Ctrl+Alt+G"],
+                    "View/Compare/Last": ["Ctrl+Alt+PgDown"],
+                    "View/Compare/Next": ["Alt+PgDown"],
+                    "View/Compare/Previous": ["Alt+PgUp"],
+                    "View/Compare/SVN Diff": ["Ctrl+Alt+V"],
+                    "View/Compare/Set as First to Compare": ["Ctrl+Alt+1"],
                     "View/Focus on Another View": ["F8"],
                     "View/Fold All": ["Alt+0"],
                     "View/Fold Current Level": ["Ctrl+Alt+F"],
@@ -192,7 +202,7 @@
                     "View/Zoom/Zoom Out (Ctrl+Mouse Wheel Down)": ["Ctrl+Num+-"]
                 }
             },
-            "Version": "2.0.197"
+            "Version": "2.0.198"
         }
     }
 }

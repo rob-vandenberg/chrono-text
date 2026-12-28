@@ -38,9 +38,10 @@
 #include <cstring>
 
 // --- Version ------------------------------------------------------------
-// read_only_commands.cpp 1.2.174
+// read_only_commands.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: The old text of a comparison stays read-only
 // v1.2.174: Long paths on Windows
 // v1.2.172: The read-only attribute of Windows
 // v0.2.76: Initial release
@@ -68,6 +69,7 @@ void ReadOnlyCommands::showState()
 {
     const Document *document = m_tabs->current();
     m_current->setChecked(document != nullptr && document->isReadOnly());
+    m_current->setEnabled(document == nullptr || !document->isTemporary());  // what was typed there would go with the comparison
     m_permission->setChecked(document != nullptr && document->isReadOnlyOnDisk());
     m_permission->setEnabled(document != nullptr && !document->isNew() && QFileInfo::exists(document->path()));
 }

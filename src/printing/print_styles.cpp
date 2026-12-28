@@ -17,6 +17,7 @@
 
 #include "printing/print_styles.h"
 
+#include "compare/compare_look.h"
 #include "tabs/tab_look.h"
 
 #include <ScintillaEditBase.h>
@@ -27,9 +28,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// print_styles.cpp 1.2.164
+// print_styles.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.2.164: A comment says why its two colors stand in the code
 // v0.2.91: Initial release
 
@@ -99,7 +101,7 @@ PrintStyles::PrintStyles(ScintillaEditBase *area, PrintSettings::Colors colors, 
         font.setHintingPreference(QFont::PreferNoHinting);
         QTextCharFormat format;
         format.setFont(font);
-        format.setForeground(foreOnPaper(colorOf(area->send(SCI_STYLEGETFORE, style))));
+        format.setForeground(foreOnPaper(colorOf(CompareLook::lettersOf(area, static_cast<int>(style)))));
         if (const QColor back = backOnPaper(colorOf(area->send(SCI_STYLEGETBACK, style))); back != m_paper && style != STYLE_LINENUMBER)
             format.setBackground(back);
         m_formats.push_back(format);

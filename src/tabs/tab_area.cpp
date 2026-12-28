@@ -24,6 +24,7 @@
 #include "files_on_disk/shown_path.h"
 #include "tabs/tab_board.h"
 #include "tabs/tab_look.h"
+#include "tabs/text_stack.h"
 #include "chrono/look/toolbar_icon.h"
 
 #include <ScintillaEditBase.h>
@@ -35,16 +36,16 @@
 #include <QPainter>
 #include <QPixmap>
 #include <QSplitter>
-#include <QStackedWidget>
 #include <QToolButton>
 #include <QVBoxLayout>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// tab_area.cpp 1.3.181
+// tab_area.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.3.181: Comment: small tabs have the smaller text
 // v1.2.174: Paths are shown as Windows writes them
 // v1.0.133: Uses the Chrono C++ library
@@ -89,7 +90,7 @@ TabArea::TabArea(QWidget *parent)
     , m_tabBar(new DocumentTabBar(this))
     , m_board(new TabBoard(m_tabBar, this))
     , m_splitter(new QSplitter(this))
-    , m_stack(new QStackedWidget(m_splitter))
+    , m_stack(new TextStack(m_splitter))
 {
     auto *layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
@@ -130,6 +131,7 @@ TabArea::TabArea(QWidget *parent)
     });
     connect(m_tabBar, &QTabBar::tabMoved, this, &TabArea::arrangementChanged);
     connect(m_tabBar, &DocumentTabBar::pressed, this, &TabArea::used);
+    connect(m_tabBar, &DocumentTabBar::currentPressed, this, &TabArea::currentPressed);
     connect(m_tabBar, &DocumentTabBar::letGo, this, [this](int index, const QPoint &place) { emit letGo(documentAt(index), place); });
     connect(m_tabBar, &DocumentTabBar::draggedOut, this, [this](int index) { emit draggedOut(documentAt(index)); });
     whenScaled(m_tabBar, [this] {
@@ -294,7 +296,7 @@ bool TabArea::eventFilter(QObject *watched, QEvent *event)
 
 void TabArea::setBorder(int pixels)
 {
-    m_stack->setContentsMargins(pixels, pixels, pixels, pixels);
+    m_stack->setBorder(pixels);
 }
 
 void TabArea::add(Document *document, ScintillaEditBase *textArea, int index)
@@ -451,10 +453,14 @@ void TabArea::showState(Document *document)
     if (index < 0)
         return;
     QString name = tab_look::shortened(document->displayName(), m_settings.longestName);
+    if (const QString &sign = document->tabNote().sign; !sign.isEmpty())
+        name += QLatin1Char(' ') + sign;
     m_tabBar->setTabText(index, name.replace(QLatin1Char('&'), QStringLiteral("&&")));  // never a mnemonic
     QString hint = document->isNew() ? document->displayName() : shownPath(document->path());
     if (document->limits().has_value() || document->isForLargeText())
         hint += QLatin1Char('\n') + QCoreApplication::translate("Documents", "Large file: no language colors, and some functions are off");
+    if (const QString &note = document->tabNote().hint; !note.isEmpty())
+        hint += QLatin1Char('\n') + note;
     m_tabBar->setTabToolTip(index, hint);
     const QString icon = stateIconName(document, m_settings.hasOtherIcons);
     m_tabBar->setTabIcon(index, icon.isEmpty() ? QIcon() : toolbarIcon(icon));

@@ -29,9 +29,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// area_commands.cpp 0.2.121
+// area_commands.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v0.2.121: Synchronize Zoom is gone: the zoom is one level for all
 // v0.2.83: Initial release
 
@@ -75,11 +76,13 @@ void AreaCommands::showUsable()
 {
     const bool isSplit = m_tabs->isSplit();
     m_actions.at(Command::MoveToOtherView)->setEnabled(m_tabs->mayMove());
-    m_actions.at(Command::CloneToOtherView)->setEnabled(m_tabs->current() != nullptr && !m_tabs->isCloned(m_tabs->current()));
+    m_actions.at(Command::CloneToOtherView)->setEnabled(m_tabs->current() != nullptr && !m_tabs->isCloned(m_tabs->current()) && !m_tabs->isFixed(m_tabs->current()));
     m_actions.at(Command::FocusOtherView)->setEnabled(isSplit);
     for (const Command command : {Command::SynchronizeVertical, Command::SynchronizeHorizontal}) {
-        m_actions.at(command)->setEnabled(isSplit);
-        if (!isSplit)
+        m_actions.at(command)->setEnabled(isSplit && !m_isCompared);
+        if (m_isCompared)
+            m_actions.at(command)->setChecked(true);
+        else if (!isSplit)
             m_actions.at(command)->setChecked(false);
     }
 }
@@ -102,6 +105,23 @@ void AreaCommands::follow()
         connect(text, &ScintillaEditBase::updateUi, this, [this, area](Scintilla::Update updated) { scrolled(area, updated); });
     }
     if (isOther)
+        measure();
+}
+
+void AreaCommands::setCompared(bool isCompared)
+{
+    if (isCompared == m_isCompared)
+        return;
+    m_isCompared = isCompared;
+    for (const Command command : {Command::SynchronizeVertical, Command::SynchronizeHorizontal}) {
+        QAction *action = m_actions.at(command);
+        if (isCompared)
+            m_ticksBefore[command] = action->isChecked();
+        else
+            action->setChecked(m_ticksBefore[command]);
+    }
+    showUsable();
+    if (!isCompared)
         measure();
 }
 
@@ -138,7 +158,7 @@ void AreaCommands::moveTo(int area, bool isVertical, long long place)
 
 void AreaCommands::scrolled(int area, Scintilla::Update updated)
 {
-    if (m_texts[0] == nullptr || m_texts[1] == nullptr)
+    if (m_isCompared || m_texts[0] == nullptr || m_texts[1] == nullptr)
         return;
     for (const bool isVertical : {true, false}) {
         if (!Scintilla::FlagSet(updated, isVertical ? Scintilla::Update::VScroll : Scintilla::Update::HScroll)

@@ -78,9 +78,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_at_work.cpp 1.2.172
+// test_settings_at_work.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v1.2.172: Also runs on Windows
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
@@ -567,7 +568,7 @@ void TestMissingSettings::theLanguageListFillsThePage()
 {
     LanguagesPage *languages = page<LanguagesPage>();
     CSettingsWindow *settings = m_preferences->window();
-    settings->setCurrentSection(25);
+    settings->setCurrentSection(26);
     const auto *scroll = qobject_cast<const QScrollArea *>(languages->parentWidget()->parentWidget());
     QVERIFY(scroll != nullptr);
     for (const int scale : {100, 200}) {

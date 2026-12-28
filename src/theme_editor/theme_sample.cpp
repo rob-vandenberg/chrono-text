@@ -54,9 +54,10 @@
 #include <limits>
 
 // --- Version ------------------------------------------------------------
-// theme_sample.cpp 2.0.197
+// theme_sample.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v2.0.197: A sample made of the words of a language of the user
 // v1.3.186: Every part of the text area can differ per language; borders
 // v1.2.165: The sample of all languages keeps its height with one value for all styles too
@@ -154,6 +155,7 @@ protected:
         constexpr int middle = 140;
         const QColor color = qGray(shown.rgb()) > middle ? applicationColor("sample_frame_on_light") : applicationColor("sample_frame_on_dark");
         if (m_sample->m_pieces != nullptr) {
+            m_sample->m_pieces->paint(painter);
             for (const QRect &caret : m_sample->m_pieces->carets())
                 painter.fillRect(caret, m_sample->m_pieces->caretColor());
         }
@@ -536,8 +538,10 @@ ThemePart ThemeSample::partAt(const QPoint &place) const
         if (spot.place.adjusted(spot.beside, 0, -spot.beside, 0).contains(place))
             return global(spot.part);
     }
-    if (place.x() < sample_place::leftOfText(m_area))
+    if (place.x() < sample_place::leftOfText(m_area) - static_cast<int>(m_area->send(SCI_GETMARGINWIDTHN, compare_look::margin)))
         return global(numbersName);
+    if (place.x() < sample_place::leftOfText(m_area))
+        return normalText();  // the margin of the signs of a comparison
     if (position >= m_selectionStart && position < m_selectionEnd)
         return global(selectedName);
     const ThemePart text = position < 0 ? normalText() : partOfText(position);

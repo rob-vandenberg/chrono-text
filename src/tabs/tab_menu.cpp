@@ -26,9 +26,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// tab_menu.cpp 0.3.127
+// tab_menu.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v0.3.127: Move to New Instance and Open in New Instance
 // v0.2.91: Print
 // v0.2.89: File Manager, Terminal, Default Viewer, Rename and Move to Trash
@@ -94,6 +95,9 @@ const std::vector<Line> &lines()
         {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Apply Color &4"), Command::TabColor4},
         {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Apply Color &5"), Command::TabColor5},
         {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "&Remove Color"), Command::RemoveTabColor},
+        {0, Kind::Separator},
+        {0, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Set as &First to Compare"), Command::CompareSetFirst},
+        {0, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Compare"), Command::CompareFiles},
     };
     return all;
 }

@@ -22,18 +22,21 @@
 #include "chrono/vs_code_themes/vs_code_theme.h"
 #include "chrono_library.h"
 #include "editor_themes/layered_theme.h"
+#include "editor_themes/own_parts.h"
 #include "editor_themes/text_theme.h"
 #include "editor_themes/theme_parts.h"
 #include "editor_themes/vs_code_editor_table.h"
 
 #include <algorithm>
+#include <array>
 #include <map>
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vs_code_editor_colors.cpp 2.0.187
+// vs_code_editor_colors.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Initial release
 
@@ -192,11 +195,39 @@ bool isOnlyByDefaultBesideABackground(const VsCodeTheme &theme, const vs_code_ed
     return border.part == currentLine && theme.colors.contains(currentLineBackground) && !theme.colors.contains(border.names.constFirst());
 }
 
+// The backgrounds of added and removed lines. VS Code can have a color for the whole line and one for its text; one that can't be seen marks nothing.
+std::optional<QColor> comparedColor(const VsCodeColours &colors, const vs_code_editor_table::EditorColor &each)
+{
+    for (const QString &name : each.names) {
+        if (const std::optional<QColor> color = colors.color(name); color && color->alpha() > 0)
+            return color;
+    }
+    return std::nullopt;
+}
+
 // The color of a mark that looks like this one when it lies over the background with the strength of a mark.
 QColor asMark(const QColor &color, const QColor &behind)
 {
     const auto part = [&color](int above, int below) { return std::clamp(below + qRound((above - below) * color.alphaF() * opaque / markStrength), 0, 255); };
     return {part(color.red(), behind.red()), part(color.green(), behind.green()), part(color.blue(), behind.blue())};
+}
+
+// A see-through color that looks like this one over the background: what VS Code draws below it, such as selected text, stays visible.
+QColor seeThrough(const QColor &color, const QColor &behind)
+{
+    for (int alpha = markStrength; alpha < static_cast<int>(opaque); ++alpha) {
+        const auto part = [alpha](int shown, int below) { return qRound(below + (shown - below) * opaque / alpha); };
+        const std::array<int, 3> parts{part(color.red(), behind.red()), part(color.green(), behind.green()), part(color.blue(), behind.blue())};
+        const auto [least, most] = std::minmax_element(parts.begin(), parts.end());
+        if (*least >= 0 && *most <= static_cast<int>(opaque))
+            return {parts[0], parts[1], parts[2], alpha};
+    }
+    return color;
+}
+
+bool isComparedLine(const QString &part)
+{
+    return part == own_parts::compareAdded || part == own_parts::compareRemoved;
 }
 
 // Gives the parts of the language that have this standard color a look of their own.
@@ -355,6 +386,17 @@ LayeredTheme from(const VsCodeTheme &theme)
     const QColor behind = vs_code_theme::over(colors.color(backgroundColor).value_or(ofVsCode), ofVsCode);
     const QColor letters = plain(colors.color(textColor), behind).value_or(layered_theme::root(theme.isDark()).general.at(normalText).text.value());
     for (const vs_code_editor_table::EditorColor &each : vs_code_editor_table::editorColors()) {
+        if (isComparedLine(each.part)) {
+            // Without one the line looks as in the program's own themes. The sign on it stays readable.
+            if (const std::optional<QColor> color = comparedColor(colors, each)) {
+                const QColor background = vs_code_theme::over(*color, behind);
+                const QColor sign = layered_theme::root(theme.isDark()).general.at(each.part).text.value_or(letters);
+                PartValues &own = result.general[each.part];
+                own.text = chrono::readable(sign, {background}, leastContrast);
+                own.background = background;
+            }
+            continue;
+        }
         const std::optional<QColor> color = colors.first(each.names);
         PartValues &values = result.general[each.part];
         if (each.isBorder) {
@@ -444,6 +486,8 @@ void addTo(VsCodeTheme &result, const LayeredTheme &theme)
             continue;
         if (isMark(each.part))
             color->setAlpha(markStrength);
+        if (isComparedLine(each.part))
+            color = seeThrough(*color, complete.normalBackground());
         // More parts of this program can have one name: the first of them is written.
         result.colors.emplace(name, *color);
     }

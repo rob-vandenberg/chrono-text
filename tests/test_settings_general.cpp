@@ -64,9 +64,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 2.0.187
+// test_settings_general.cpp 2.0.198
 
 // --- Version history ----------------------------------------------------
+// v2.0.198: Compare
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.184: A list or a table on a page keeps PgUp and PgDn
 // v1.2.172: Also runs on Windows
@@ -320,7 +321,7 @@ void TestSettingsGeneral::pageUpAndPageDownChangeTheSectionFromEveryField()
     m_preferences->open();
     CSettingsWindow *window = m_preferences->window();
     // The fields of a group that follows the system are grey, and a grey field has no keyboard.
-    for (QCheckBox *follow : window->page(24)->findChildren<QCheckBox *>()) {
+    for (QCheckBox *follow : window->page(25)->findChildren<QCheckBox *>()) {
         if (follow->isChecked())
             follow->click();
     }
@@ -337,7 +338,7 @@ void TestSettingsGeneral::pageUpAndPageDownChangeTheSectionFromEveryField()
             QTest::keyClick(field, isFirst ? Qt::Key_PageDown : Qt::Key_PageUp);
             const bool keepsKeys = qobject_cast<QComboBox *>(field) != nullptr || qobject_cast<QAbstractSpinBox *>(field) != nullptr || isList;
             // Moving passes over the row of a section that has sub-sections: Appearance, Editing, Window and Files.
-            const int above = section - 1 == 1 || section - 1 == 7 || section - 1 == 11 || section - 1 == 15 ? section - 2 : section - 1;
+            const int above = section - 1 == 1 || section - 1 == 7 || section - 1 == 12 || section - 1 == 16 ? section - 2 : section - 1;
             const int expected = keepsKeys ? section : isFirst ? 2 : above;
             QVERIFY2(window->currentSection() == expected, qPrintable(QString("%1 in section %2").arg(field->metaObject()->className()).arg(section)));
             if (!keepsKeys)
@@ -465,7 +466,7 @@ void TestSettingsGeneral::theStatusBarFollowsRegionalFormats()
     QCOMPARE(size(), QString("length: %1    lines: 1").arg(computers));
     m_preferences->open();
     CSettingsWindow *window = m_preferences->window();
-    auto *regionalFormats = qobject_cast<CRegionalFormatsSection *>(window->section(24));
+    auto *regionalFormats = qobject_cast<CRegionalFormatsSection *>(window->section(25));
     QVERIFY(regionalFormats->longDateFormat() != nullptr);
     regionalFormats->followSystem(CRegionalFormats::Group::Numbers)->click();
     const auto choose = [regionalFormats](const QString &separator) {
@@ -494,7 +495,7 @@ void TestSettingsGeneral::theStatusBarFollowsRegionalFormats()
     m_mainWindow->textArea()->send(SCI_ADDTEXT, static_cast<Scintilla::uptr_t>(text.size()), reinterpret_cast<Scintilla::sptr_t>(text.constData()));
     QCOMPARE(size(), QString("length: 12_345    lines: 1"));
     m_preferences->open();
-    m_preferences->window()->section(24)->restoreDefaults();
+    m_preferences->window()->section(25)->restoreDefaults();
     QCOMPARE(m_mainWindow->documentStatusBar()->fieldTexts()[1], QString("length: %1    lines: 1").arg(computers));
 }
 
