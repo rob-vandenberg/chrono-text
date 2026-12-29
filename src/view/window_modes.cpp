@@ -42,7 +42,7 @@
 #include <QWindow>
 
 // --- Version ------------------------------------------------------------
-// window_modes.cpp 1.0.133
+// window_modes.cpp 2.0.201
 
 // --- Version history ----------------------------------------------------
 // v1.0.133: Uses the Chrono C++ library
@@ -142,8 +142,7 @@ void WindowModes::enter(Mode mode)
         WindowPlace::pause(window, true);  // also when the program stops in the mode, the next start has the window of now
         m_flags = window->windowFlags();
         m_states = window->windowState();
-        m_place = window->pos();
-        m_inside = window->geometry();
+        rememberPlace();
         hidePanels();
         m_parts.statusBar->setAllowed(false);
         m_parts.toolbar->setAllowed(false);
@@ -162,6 +161,25 @@ void WindowModes::enter(Mode mode)
     showAround();
     if (const Document *document = m_parts.tabs->current(); document != nullptr)
         document->textArea()->setFocus();
+}
+
+// Asked of the window itself: the widget keeps the answer of its last move, and on a busy computer the window manager tells the size of the title bar later.
+void WindowModes::rememberPlace()
+{
+    const QWindow *window = m_parts.window->windowHandle();
+    if (window == nullptr) {
+        m_place = m_parts.window->pos();
+        m_inside = m_parts.window->geometry();
+        return;
+    }
+    // Still on its way back from the last mode: it goes to the place that is known.
+    if (m_onItsWay.has_value() && window->geometry() == *m_onItsWay)
+        return;
+    m_inside = window->geometry();
+    // None: the title bar can be on its way too, as it was before the last mode.
+    if (const QMargins frame = window->frameMargins(); !frame.isNull())
+        m_frame = frame;
+    m_place = m_inside.topLeft() - QPoint(m_frame.left(), m_frame.top());
 }
 
 void WindowModes::leave()
@@ -194,6 +212,8 @@ void WindowModes::end(bool isNewWindow)
     } else {
         window->setWindowState(m_states);
     }
+    if (window->windowHandle() != nullptr)
+        m_onItsWay = window->windowHandle()->geometry();
     m_parts.menuBar->setAllowed(true);
     m_parts.tabs->setTabBarShown(true);
     m_parts.tabs->setAlone(false);
@@ -281,8 +301,12 @@ bool WindowModes::leavesWith(QObject *receiver) const
 
 bool WindowModes::eventFilter(QObject *watched, QEvent *event)
 {
-    if (m_mode == Mode::None)
+    if (m_mode == Mode::None) {
+        const QWindow *window = m_onItsWay.has_value() && watched == m_parts.window ? m_parts.window->windowHandle() : nullptr;
+        if (window != nullptr && (event->type() == QEvent::Move || event->type() == QEvent::Resize) && window->geometry() != *m_onItsWay)
+            m_onItsWay.reset();  // it arrived, or somebody moves it
         return false;
+    }
     switch (event->type()) {
     case QEvent::KeyPress: {
         const auto *press = static_cast<const QKeyEvent *>(event);

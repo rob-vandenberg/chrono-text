@@ -20,6 +20,7 @@
 #include "menu_table.h"
 
 #include <QByteArray>
+#include <QMargins>
 #include <QObject>
 #include <QPoint>
 #include <QRect>
@@ -27,6 +28,7 @@
 
 #include <functional>
 #include <map>
+#include <optional>
 #include <vector>
 
 class QAction;
@@ -35,9 +37,10 @@ class QMainWindow;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// window_modes.h 0.2.88
+// window_modes.h 2.0.201
 
 // --- Version history ----------------------------------------------------
+// v2.0.201: The place a window is on its way to
 // v0.2.88: The menu bar hides itself
 // v0.2.87: The toolbar is gone in every mode
 // v0.2.81: Initial release
@@ -90,6 +93,7 @@ protected:
 
 private:
     void enter(Mode mode);
+    void rememberPlace();
     void end(bool isNewWindow);
     void hidePanels();
     void showPanels();
@@ -106,6 +110,8 @@ private:
     Qt::WindowStates m_states;
     QPoint m_place;             // of the frame
     QRect m_inside;             // without the frame
+    QMargins m_frame;           // the title bar and the borders
+    std::optional<QRect> m_onItsWay;  // where the window was when it was asked to go back, until it moves
     std::vector<QDockWidget *> m_panels;  // that were open
     std::vector<std::pair<QDockWidget *, QSize>> m_front;  // in front of the others at their side, and how large
 };

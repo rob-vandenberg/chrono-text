@@ -966,3 +966,7 @@ Shortcuts with Shift and a sign (D-014): kept as Ctrl+Shift+8, by the key on the
 ## 2.0.200 (29 December 2026)
 
 Library 7.1.114: a window opens in exactly the same place, also when the computer was busy (it could come a title bar lower). On a French keyboard, where a digit needs Shift, Ctrl+1 runs its own command in the text and in pairs too, and a kept Ctrl+Shift+1 is not lost. `test_shift_and_signs` presses the French keys, on a closed screen with real ones; it waits until the X server gives the keys to the window, because Qt can call it active before that.
+
+## 2.0.201 (29 December 2026)
+
+After Full Screen, Distraction Free and Post-It the window comes back in exactly the same place, also on a busy computer and when one mode follows another at once. The place was asked of Qt's widget, which on X11 can answer from before the title bar was there; after Post-It the window stood a title bar too low. The program now asks the window itself, and keeps the place it knows while the window is still on its way back. `test_place_after_modes_x11` checks it with a real KWin on a closed screen, with a title bar that is told late.

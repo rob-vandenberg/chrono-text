@@ -1,9 +1,10 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 2.0.200 LANGUAGES CXX)
+project(chrono-text VERSION 2.0.201 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 2.0.200
+# CMakeLists.txt 2.0.201
 # --- Version history ----------------------------------------------------
+# v2.0.201: test_place_after_modes
 # v2.0.200: Library 7.1.114
 # v2.0.199: test_shift_and_signs; library 7.1.113
 # v2.0.198: Compare: src/compare, line_gaps, text_stack, sample_compare, compare_page, Qt's Sql; test_compare, test_compare_repositories, test_compare_view, compare_lines
@@ -1360,6 +1361,11 @@ if(UNIX AND NOT APPLE)
         add_test(NAME test_kept_window_places_${kind} COMMAND ${library_tests}/under_kwin.sh ${kind} $<TARGET_FILE:test_kept_window_places>)
         set_tests_properties(test_kept_window_places_${kind} PROPERTIES TIMEOUT 60 SKIP_RETURN_CODE 77)
     endforeach()
+    add_executable(test_place_after_modes tests/test_place_after_modes.cpp)
+    target_compile_options(test_place_after_modes PRIVATE ${CHRONO_TEXT_WARNINGS})
+    target_link_libraries(test_place_after_modes PRIVATE chrono_text_core Qt6::Test)
+    add_test(NAME test_place_after_modes_x11 COMMAND ${library_tests}/under_kwin.sh x11 $<TARGET_FILE:test_place_after_modes>)
+    set_tests_properties(test_place_after_modes_x11 PROPERTIES TIMEOUT 60 SKIP_RETURN_CODE 77)
     add_test(NAME test_shift_and_signs_x11 COMMAND ${library_tests}/under_kwin.sh x11 $<TARGET_FILE:test_shift_and_signs>)
     set_tests_properties(test_shift_and_signs_x11 PROPERTIES TIMEOUT 60 SKIP_RETURN_CODE 77)
 endif()
