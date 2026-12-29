@@ -1427,7 +1427,8 @@ it. Commands are named by their Scintilla names.
    Ctrl+Shift+*. It is kept, exported and shown so, and runs in the menus and in the text, alone and in a pair. Keys that
    an earlier version kept with the sign are corrected when they are read, also from a file; they give way to a key
    that worked. Two ways to write one press, such as Ctrl++ and Ctrl+Shift+= on a US keyboard, are the same key. The
-   defaults keep their form, and run with either.
+   defaults keep their form, and run with either. Ctrl+1 and Ctrl+Shift+1 are always two shortcuts. On a keyboard where
+   a digit needs Shift, such as the French one, Ctrl, Shift and that key is Ctrl+1, in the menus, in the text and in a pair.
 6. Ctrl+Shift+Up and Ctrl+Shift+Down belong to the menu (Move Up and Move Down Current Line); Ctrl+Shift+T belongs to
    File › Restore Recent Closed File, which works while the recent files list is not empty.
 7. The user can change these keys (Settings › Keyboard Shortcuts...), except Esc; the table is the default.

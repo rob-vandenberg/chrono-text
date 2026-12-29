@@ -22,20 +22,30 @@
 #include <QString>
 
 // --- Version ------------------------------------------------------------
-// us_keyboard.h 2.0.199
+// us_keyboard.h 2.0.200
 
 // --- Version history ----------------------------------------------------
+// v2.0.200: The French keyboard
 // v2.0.199: Initial release
 
-// Without a screen there is no keyboard layout: a test that presses signs hands in the US one.
-inline void useUsKeyboard()
+// Without a screen there is no keyboard layout: a test that presses signs hands one in.
+inline void useKeyboard(const QString &plain, const QString &withShift)
 {
-    const QString plain = QStringLiteral("`1234567890-=[]\\;',./");
-    const QString withShift = QStringLiteral("~!@#$%^&*()_+{}|:\"<>?");
     CKeyboardLayout layout;
     for (qsizetype place = 0; place < plain.size(); ++place) {
         layout.plain.insert(plain[place].unicode());
         layout.withShift.insert(withShift[place].unicode(), plain[place].unicode());
     }
     CKeyboardLayout::useForTests(&layout);
+}
+
+inline void useUsKeyboard()
+{
+    useKeyboard(QStringLiteral("`1234567890-=[]\\;',./"), QStringLiteral("~!@#$%^&*()_+{}|:\"<>?"));
+}
+
+// The digits need Shift.
+inline void useFrenchKeyboard()
+{
+    useKeyboard(QStringLiteral("&\u00e9\"'(-\u00e8_\u00e7\u00e0)=$\u00f9*,;:!"), QStringLiteral("1234567890\u00b0+\u00a3%\u00b5?./\u00a7"));
 }

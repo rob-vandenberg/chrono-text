@@ -1,9 +1,10 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 2.0.199 LANGUAGES CXX)
+project(chrono-text VERSION 2.0.200 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 2.0.199
+# CMakeLists.txt 2.0.200
 # --- Version history ----------------------------------------------------
+# v2.0.200: Library 7.1.114
 # v2.0.199: test_shift_and_signs; library 7.1.113
 # v2.0.198: Compare: src/compare, line_gaps, text_stack, sample_compare, compare_page, Qt's Sql; test_compare, test_compare_repositories, test_compare_view, compare_lines
 # v2.0.197: User Defined Languages: src/user_languages, src/language_editor, test_user_languages, test_language_editor, language_styles; library 7.1.112
@@ -244,8 +245,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.113.tar.gz
-    URL_HASH SHA256=e9efb5f43b7d23b1519d5b4fb2819939429f4dccf2b81bef7de994171650dc30)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.114.tar.gz
+    URL_HASH SHA256=75199de9eafa791e774fd0689f59e10a6e98c8d52a12084947b1279803848a9b)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()

@@ -39,9 +39,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.cpp 2.0.199
+// keyboard_commands.cpp 2.0.200
 
 // --- Version history ----------------------------------------------------
+// v2.0.200: A digit that needs Shift: Ctrl+1 before Ctrl+Shift+1 (a French keyboard)
 // v2.0.199: A shortcut with Shift and a sign is kept by its key: Ctrl+Shift+8 (D-014)
 // v2.0.194: Ctrl+Shift+R starts and stops recording (D-009)
 // v1.3.176: Chrono Text in twelve more languages
@@ -111,6 +112,16 @@ QList<QKeySequence> fromText(const QString &text)
             keys.append(QKeySequence(first[0], second[0]));
     }
     return keys;
+}
+
+// Whether nothing but digits got another name, as on a French keyboard, where they need Shift: Ctrl+Shift+6 becomes Ctrl+Shift+-.
+bool isOnlyOfDigits(const QKeySequence &kept, const QKeySequence &corrected)
+{
+    for (uint place = 0; place < static_cast<uint>(kept.count()); ++place) {
+        if (kept[place] != corrected[place] && (kept[place].key() < Qt::Key_0 || kept[place].key() > Qt::Key_9))
+            return false;
+    }
+    return true;
 }
 
 } // namespace
@@ -370,7 +381,8 @@ bool KeyboardCommands::isReserved(const Entry &entry, const QKeySequence &keys) 
 QKeySequence KeyboardCommands::corrected(const QString &id, const QKeySequence &key) const
 {
     const Entry *entry = find(id);
-    return entry != nullptr && entry->defaults.contains(key) ? key : CKeyPairs::corrected(key);
+    const QKeySequence right = CKeyPairs::corrected(key);
+    return isOnlyOfDigits(key, right) || (entry != nullptr && entry->defaults.contains(key)) ? key : right;
 }
 
 bool KeyboardCommands::mayShareKey(const QString &a, const QString &b) const
@@ -622,6 +634,7 @@ void KeyboardCommands::takeKeys(const QSettings &settings)
         std::size_t index;
         QList<QKeySequence> all;
         QList<QKeySequence> neverRan;  // kept by an earlier version with the sign: Ctrl+Shift+*
+        QList<QKeySequence> digits;    // with a digit that needs Shift on this keyboard
     };
     std::vector<Own> own;
     std::vector<bool> isOwn(m_entries.size());
@@ -631,7 +644,7 @@ void KeyboardCommands::takeKeys(const QSettings &settings)
             continue;
         isOwn[index] = true;
         entry.keys.clear();
-        Own one{index, {}, {}};
+        Own one{index, {}, {}, {}};
         for (const QKeySequence &kept : fromText(settings.value(settingsKey(entry.id)).toString())) {
             const QKeySequence key = corrected(entry.id, kept);
             one.all.append(key);
@@ -640,8 +653,10 @@ void KeyboardCommands::takeKeys(const QSettings &settings)
                 one.neverRan.append(key);
             else
                 give(entry, key);
+            if (CKeyPairs::corrected(key) != key && !entry.defaults.contains(key) && entry.keys.contains(key))
+                one.digits.append(key);
         }
-        if (!one.neverRan.isEmpty())
+        if (!one.neverRan.isEmpty() || !one.digits.isEmpty())
             own.push_back(one);
     }
     for (std::size_t index = 0; index < m_entries.size(); ++index) {
@@ -661,6 +676,19 @@ void KeyboardCommands::takeKeys(const QSettings &settings)
         for (const QKeySequence &key : one.neverRan)
             give(entry, key);
         std::stable_sort(entry.keys.begin(), entry.keys.end(), [&one](const QKeySequence &a, const QKeySequence &b) { return one.all.indexOf(a) < one.all.indexOf(b); });
+    }
+    // Ctrl+Shift+6 becomes what can be pressed there, Ctrl+Shift+-, when nobody has that press. Otherwise it stays: on most keyboards it is a key of its own.
+    for (const Own &one : own) {
+        Entry &entry = m_entries[one.index];
+        for (const QKeySequence &key : one.digits) {
+            const QKeySequence right = CKeyPairs::corrected(key);
+            takenInMainWindow.removeOne(key);
+            takenInSettingsWindow.removeOne(key);
+            const bool isFree = !isTaken(entry, right) && !isReserved(entry, right);
+            if (isFree)
+                entry.keys.replace(entry.keys.indexOf(key), right);
+            take(entry, isFree ? right : key);
+        }
     }
 }
 

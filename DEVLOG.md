@@ -962,3 +962,7 @@ Two older tests were out of date since the smaller tabs of an earlier version an
 
 Shortcuts with Shift and a sign (D-014): kept as Ctrl+Shift+8, by the key on the keyboard in use, and they run in the menus too. The library names the key; the tables of the US keyboard are gone from the program. Keys kept in the old form are corrected when they are read. `test_shift_and_signs` checks it, on a closed screen with real key presses on a US and a German keyboard.
 `test_kept_window_places` asks a window itself for its frame: on X11, on a busy computer, Qt's widget kept an answer from before the frame was there, and the test failed now and then. The program was right.
+
+## 2.0.200 (29 December 2026)
+
+Library 7.1.114: a window opens in exactly the same place, also when the computer was busy (it could come a title bar lower). On a French keyboard, where a digit needs Shift, Ctrl+1 runs its own command in the text and in pairs too, and a kept Ctrl+Shift+1 is not lost. `test_shift_and_signs` presses the French keys, on a closed screen with real ones; it waits until the X server gives the keys to the window, because Qt can call it active before that.
