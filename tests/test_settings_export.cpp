@@ -59,9 +59,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_export.cpp 2.0.187
+// test_settings_export.cpp 2.0.202
 
 // --- Version history ----------------------------------------------------
+// v2.0.202: A file with the setting that is gone
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.174: Paths are shown as Windows writes them
@@ -312,7 +313,9 @@ void TestSettingsExport::aRoundTripOfEverySection()
         other[key] = value;
     write(folder() + "themes/My own.json", changedTheme("123456"));
     write(folder() + "themes/chrono-light.json", changedTheme("654321"));
-    import(other);  // nothing is skipped
+    QJsonObject older = other;
+    older["files/recent-submenu"] = false;  // of an older version, gone since
+    import(older);  // nothing is skipped
     window()->applyButton()->click();
     QVERIFY(!window()->hasChanges());
     const QJsonObject changed = exported();

@@ -2491,8 +2491,8 @@ msgstr "Vider la liste des fichiers récents"
 
 #: ../src/documents/recent_files_menu.cpp:84
 msgctxt "Menu|"
-msgid "Recent Files"
-msgstr "Fichiers récents"
+msgid "Open Recent Files..."
+msgstr "Ouvrir les fichiers récents..."
 
 #: ../src/menus/language_menu.cpp:32
 msgctxt "Menu|"
@@ -4865,11 +4865,6 @@ msgstr "En retenir au plus :"
 msgctxt "Settings|"
 msgid "files"
 msgstr "fichiers"
-
-#: ../src/settings_pages/recent_files_page.cpp:41
-msgctxt "Settings|"
-msgid "In a submenu"
-msgstr "Dans un sous-menu"
 
 #: ../src/settings_pages/recent_files_page.cpp:42
 msgctxt "Settings|"

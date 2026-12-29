@@ -28,9 +28,10 @@ class QAction;
 class QMenu;
 
 // --- Version ------------------------------------------------------------
-// recent_files_menu.h 0.1.55
+// recent_files_menu.h 2.0.202
 
 // --- Version history ----------------------------------------------------
+// v2.0.202: Always in the submenu Open Recent Files..., below Open...
 // v0.1.55: In a submenu, and how the files are shown
 // v0.0.12: Initial release
 
@@ -39,17 +40,20 @@ namespace chrono_text {
 class FileCommands;
 class RecentFiles;
 
-// The recent files part of the File menu, just above Exit: the numbered entries, then Restore Recent Closed File,
-// Open All Recent Files and Empty Recent Files List. It is only there while the list is not empty.
+// The submenu "Open Recent Files..." of the File menu, below Open...: the numbered entries, then Restore Recent Closed
+// File, Open All Recent Files and Empty Recent Files List. It is only there while the list is not empty.
 class RecentFilesMenu : public QObject
 {
     Q_OBJECT
 
 public:
-    RecentFilesMenu(QMenu *fileMenu, QAction *before, RecentFiles *recent, FileCommands *files);
+    // The three commands stand in the File menu itself at first: they get their names from it ("File/Restore Recent Closed
+    // File"), and the kept and imported shortcuts find them by these. moveBelow() then puts all of it in its place.
+    RecentFilesMenu(QMenu *fileMenu, RecentFiles *recent, FileCommands *files);
+    void moveBelow(const QAction *open);
 
-    // Whether the entries and their commands stand in the submenu "Recent Files", and how a file is shown.
-    void setLook(bool hasSubmenu, FileSettings::RecentShown shown, int length);
+    // How a file is shown.
+    void setLook(FileSettings::RecentShown shown, int length);
     QMenu *submenu() const { return m_submenu; }
     // The path in at most `length` characters: its end, with "..." in front; of a longer file name the middle gives way.
     // At least the first character of the file name stays, however low the length.
@@ -63,15 +67,12 @@ public:
 
 private:
     void rebuild();
-    void place();
     QString shownPath(const QString &path) const;
 
     QMenu *m_menu;
     QMenu *m_submenu;
-    bool m_hasSubmenu = false;
     FileSettings::RecentShown m_shown = FileSettings::RecentShown::FullPath;
     int m_length = FileSettings().recentLength;
-    QAction *m_before;
     RecentFiles *m_recent;
     FileCommands *m_files;
     std::vector<QAction *> m_entries;
@@ -79,7 +80,6 @@ private:
     QAction *m_restore;
     QAction *m_openAll;
     QAction *m_empty;
-    QAction *m_separatorAfterCommands;
 };
 
 } // namespace chrono_text

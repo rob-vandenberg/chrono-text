@@ -2476,8 +2476,8 @@ msgstr "最近のファイルの一覧を空にする"
 
 #: ../src/documents/recent_files_menu.cpp:84
 msgctxt "Menu|"
-msgid "Recent Files"
-msgstr "最近のファイル"
+msgid "Open Recent Files..."
+msgstr "最近のファイルを開く..."
 
 #: ../src/menus/language_menu.cpp:32
 msgctxt "Menu|"
@@ -4842,11 +4842,6 @@ msgstr "最大記憶数:"
 msgctxt "Settings|"
 msgid "files"
 msgstr "ファイル"
-
-#: ../src/settings_pages/recent_files_page.cpp:41
-msgctxt "Settings|"
-msgid "In a submenu"
-msgstr "サブメニューに表示"
 
 #: ../src/settings_pages/recent_files_page.cpp:42
 msgctxt "Settings|"

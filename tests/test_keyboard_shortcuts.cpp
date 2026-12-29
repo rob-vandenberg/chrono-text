@@ -43,9 +43,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_keyboard_shortcuts.cpp 2.0.199
+// test_keyboard_shortcuts.cpp 2.0.202
 
 // --- Version history ----------------------------------------------------
+// v2.0.202: The names of all commands of the recent files
 // v2.0.199: A shortcut with Shift and a sign is kept by its key: Ctrl+Shift+8 (D-014)
 // v2.0.194: Ctrl+Shift+R starts and stops recording (D-009)
 // v1.2.156: The boxes are a CDialogBox
@@ -230,7 +231,8 @@ void TestKeyboardShortcuts::everyWorkingCommandIsInTheListOnce()
     QCOMPARE(names.value(save), QString("Save"));
     QCOMPARE(names.value("Edit/Convert Case to/UPPERCASE"), QString::fromUtf8("Convert Case to › UPPERCASE"));
     QCOMPARE(names.value(duplicate), QString("Duplicate the selection or the line"));
-    QVERIFY(ids.contains("File/Restore Recent Closed File"));
+    for (const char *recent : {"File/Restore Recent Closed File", "File/Open All Recent Files", "File/Empty Recent Files List"})
+        QVERIFY2(ids.contains(recent), recent);
     QVERIFY(ids.contains("Encoding/Convert to UTF-8"));
     QVERIFY(ids.contains("Settings/Preferences..."));
     QVERIFY(ids.contains("Search/Find Previous"));

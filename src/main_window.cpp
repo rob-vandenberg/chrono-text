@@ -117,9 +117,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 2.0.198
+// main_window.cpp 2.0.202
 
 // --- Version history ----------------------------------------------------
+// v2.0.202: The submenu Open Recent Files... below Open...
 // v2.0.198: Compare
 // v2.0.197: User Defined Languages
 // v2.0.194: Ctrl+Shift+R starts and stops recording (D-009)
@@ -297,7 +298,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     }
     if (QAction *exit = actionFor(Command::Exit); exit != nullptr) {
         if (auto *fileMenu = qobject_cast<QMenu *>(exit->parent()))
-            m_recentMenu = new chrono_text::RecentFilesMenu(fileMenu, exit, m_recent, m_files);
+            m_recentMenu = new chrono_text::RecentFilesMenu(fileMenu, m_recent, m_files);
     }
     m_statusBar = new chrono_text::DocumentStatusBar(statusBar(), m_tabs, m_settings);
     if (m_settings != nullptr)
@@ -417,7 +418,9 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     new chrono_text::MenuBarKeys(menuBar(), *m_keyboardCommands);
     tellWaiting(*m_keyboardCommands->pairs());
     connect(m_tabs, &chrono_text::DocumentTabs::currentChanged, m_keyboardCommands->pairs(), &CKeyPairs::end);
-    // Now that every command has its name, by its place in the menus, the recent files may move to their submenu.
+    // Now that every command has its name, by its place in the menus, the recent files move to their submenu.
+    if (m_recentMenu != nullptr)
+        m_recentMenu->moveBelow(actionFor(Command::Open));
     connect(m_files, &chrono_text::FileCommands::settingsChanged, this, &MainWindow::takeFileSettings);
     takeFileSettings();
     setLanguageSettings(chrono_text::keptLanguageSettings(m_settings));
@@ -655,7 +658,7 @@ void MainWindow::takeFileSettings()
     m_finder->setOldVersionRules(chrono_text::oldVersionRules(settings));
     m_recent->setMost(settings.recentFiles);
     if (m_recentMenu != nullptr)
-        m_recentMenu->setLook(settings.hasRecentSubmenu, settings.recentShown, settings.recentLength);
+        m_recentMenu->setLook(settings.recentShown, settings.recentLength);
 }
 
 bool MainWindow::askBeforeLogOut()

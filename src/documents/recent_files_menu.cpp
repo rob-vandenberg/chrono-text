@@ -34,9 +34,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// recent_files_menu.cpp 1.2.174
+// recent_files_menu.cpp 2.0.202
 
 // --- Version history ----------------------------------------------------
+// v2.0.202: Always in the submenu Open Recent Files..., below Open...
 // v1.2.174: Paths are shown as Windows writes them
 // v0.1.55: In a submenu, and how the files are shown
 // v0.0.31: Marks the items that work, for the Keyboard shortcuts section
@@ -57,31 +58,30 @@ QString entryText(int number, QString path)
 
 } // namespace
 
-RecentFilesMenu::RecentFilesMenu(QMenu *fileMenu, QAction *before, RecentFiles *recent, FileCommands *files)
+RecentFilesMenu::RecentFilesMenu(QMenu *fileMenu, RecentFiles *recent, FileCommands *files)
     : QObject(fileMenu)
     , m_menu(fileMenu)
     , m_submenu(new QMenu(fileMenu))
-    , m_before(before)
     , m_recent(recent)
     , m_files(files)
     , m_separatorAfterEntries(new QAction(fileMenu))
     , m_restore(new QAction(fileMenu))
     , m_openAll(new QAction(fileMenu))
     , m_empty(new QAction(fileMenu))
-    , m_separatorAfterCommands(new QAction(fileMenu))
 {
     m_separatorAfterEntries->setSeparator(true);
-    m_separatorAfterCommands->setSeparator(true);
+    m_submenu->addAction(m_separatorAfterEntries);
     m_restore->setShortcut(QKeySequence(QStringLiteral("Ctrl+Shift+T"), QKeySequence::PortableText));
     markWorking(m_restore, QStringLiteral("Restore Recent Closed File"));
     markWorking(m_openAll, QStringLiteral("Open All Recent Files"));
     markWorking(m_empty, QStringLiteral("Empty Recent Files List"));
-    m_menu->insertActions(m_before, {m_separatorAfterEntries, m_restore, m_openAll, m_empty, m_separatorAfterCommands});
+    const QList<QAction *> inMenu = m_menu->actions();
+    m_menu->insertActions(inMenu.isEmpty() ? nullptr : inMenu.last(), {m_restore, m_openAll, m_empty});  // above Exit, until moveBelow()
     showTranslated(m_menu, [this] {
         m_restore->setText(QCoreApplication::translate("Menu", "Restore Recent Closed File"));
         m_openAll->setText(QCoreApplication::translate("Menu", "Open All Recent Files"));
         m_empty->setText(QCoreApplication::translate("Menu", "Empty Recent Files List"));
-        m_submenu->setTitle(QCoreApplication::translate("Menu", "Recent Files"));
+        m_submenu->setTitle(QCoreApplication::translate("Menu", "Open Recent Files..."));
     });
     connect(m_restore, &QAction::triggered, this, [this] {
         if (!m_recent->paths().isEmpty())
@@ -96,32 +96,24 @@ RecentFilesMenu::RecentFilesMenu(QMenu *fileMenu, QAction *before, RecentFiles *
     rebuild();
 }
 
-void RecentFilesMenu::setLook(bool hasSubmenu, FileSettings::RecentShown shown, int length)
+void RecentFilesMenu::setLook(FileSettings::RecentShown shown, int length)
 {
-    if (hasSubmenu == m_hasSubmenu && shown == m_shown && length == m_length)
+    if (shown == m_shown && length == m_length)
         return;
-    const bool isMoved = hasSubmenu != m_hasSubmenu;
-    m_hasSubmenu = hasSubmenu;
     m_shown = shown;
     m_length = length;
-    if (isMoved)
-        place();
     rebuild();
 }
 
 // The commands keep their keys: these belong to the action, wherever it stands.
-void RecentFilesMenu::place()
+void RecentFilesMenu::moveBelow(const QAction *open)
 {
-    const QList<QAction *> commands{m_separatorAfterEntries, m_restore, m_openAll, m_empty};
+    const QList<QAction *> commands{m_restore, m_openAll, m_empty};
     for (QAction *command : commands)
-        (m_hasSubmenu ? m_menu : m_submenu)->removeAction(command);
-    if (m_hasSubmenu) {
-        m_submenu->addActions(commands);
-        m_menu->insertMenu(m_separatorAfterCommands, m_submenu);
-    } else {
-        m_menu->removeAction(m_submenu->menuAction());
-        m_menu->insertActions(m_separatorAfterCommands, commands);
-    }
+        m_menu->removeAction(command);
+    m_submenu->addActions(commands);
+    const QList<QAction *> inMenu = m_menu->actions();
+    m_menu->insertMenu(inMenu.value(inMenu.indexOf(open) + 1), m_submenu);
 }
 
 QString RecentFilesMenu::shownPath(const QString &path) const
@@ -179,22 +171,20 @@ void RecentFilesMenu::rebuild()
 {
     // An entry may be rebuilt away while its own click is being handled: it leaves the menu now and goes later.
     for (QAction *entry : m_entries) {
-        m_menu->removeAction(entry);
         m_submenu->removeAction(entry);
         entry->deleteLater();
     }
     m_entries.clear();
-    QMenu *menu = m_hasSubmenu ? m_submenu : m_menu;
     const QStringList paths = m_recent->paths();
     for (int index = 0; index < paths.size(); ++index) {
-        auto *entry = new QAction(entryText(index + 1, shownPath(paths[index])), menu);
+        auto *entry = new QAction(entryText(index + 1, shownPath(paths[index])), m_submenu);
         connect(entry, &QAction::triggered, this, [this, path = paths[index]] { m_files->openPath(path); });
-        menu->insertAction(m_separatorAfterEntries, entry);
+        m_submenu->insertAction(m_separatorAfterEntries, entry);
         m_entries.push_back(entry);
     }
     const bool shown = !paths.isEmpty();
     m_submenu->menuAction()->setVisible(shown);
-    for (QAction *part : {m_separatorAfterEntries, m_restore, m_openAll, m_empty, m_separatorAfterCommands})
+    for (QAction *part : {m_separatorAfterEntries, m_restore, m_openAll, m_empty})
         part->setVisible(shown);
 }
 

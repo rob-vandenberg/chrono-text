@@ -26,9 +26,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// file_settings.cpp 1.2.174
+// file_settings.cpp 2.0.202
 
 // --- Version history ----------------------------------------------------
+// v2.0.202: The recent files are always in a submenu
 // v1.2.174: The line ending of the system for a new file
 // v0.3.126: More than one instance
 // v0.2.92: Backup, large files and dropped folders
@@ -85,7 +86,6 @@ void forEach(Settings &files, One one)
     one("new-language", files.language);
     one("first-line-names-tab", files.firstLineNamesTab);
     one("recent-files", files.recentFiles, 0, Files::mostRecentFiles);
-    one("recent-submenu", files.hasRecentSubmenu);
     one("recent-shown", files.recentShown, 2);
     one("recent-length", files.recentLength, Files::leastPathLength, Files::mostPathLength);
     one("check-recent", files.checksRecentFiles);

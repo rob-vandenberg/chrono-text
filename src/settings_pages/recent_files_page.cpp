@@ -25,9 +25,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// recent_files_page.cpp 0.1.55
+// recent_files_page.cpp 2.0.202
 
 // --- Version history ----------------------------------------------------
+// v2.0.202: Without "In a submenu"
 // v0.1.55: Initial release
 
 namespace chrono_text {
@@ -38,7 +39,6 @@ RecentFilesPage::RecentFilesPage(FileCommands &files, QSettings &settings, Recen
 {
     QVBoxLayout *list = group(QT_TRANSLATE_NOOP("Settings", "The list in the File menu"));
     m_count = number(list, QT_TRANSLATE_NOOP("Settings", "Remember at most:"), QT_TRANSLATE_NOOP("Settings", "files"), 0, FileSettings::mostRecentFiles, 0);
-    m_submenu = tick(list, QT_TRANSLATE_NOOP("Settings", "In a submenu"));
     m_check = tick(list, QT_TRANSLATE_NOOP("Settings", "Check at the start whether they exist"));
     QVBoxLayout *look = group(QT_TRANSLATE_NOOP("Settings", "Show"));
     m_shown = choice(look, {QT_TRANSLATE_NOOP("Settings", "Only the name"), QT_TRANSLATE_NOOP("Settings", "The full path"),
@@ -48,8 +48,7 @@ RecentFilesPage::RecentFilesPage(FileCommands &files, QSettings &settings, Recen
     showInUse();
     for (QSpinBox *box : {m_count, m_length})
         connect(box, &QSpinBox::valueChanged, this, &RecentFilesPage::take);
-    for (QCheckBox *box : {m_submenu, m_check})
-        connect(box, &QCheckBox::toggled, this, &RecentFilesPage::take);
+    connect(m_check, &QCheckBox::toggled, this, &RecentFilesPage::take);
     connect(m_shown, &QButtonGroup::idToggled, this, [this](int, bool isOn) {
         if (isOn)
             take();
@@ -59,7 +58,6 @@ RecentFilesPage::RecentFilesPage(FileCommands &files, QSettings &settings, Recen
 void RecentFilesPage::show(const FileSettings &files)
 {
     m_count->setValue(files.recentFiles);
-    m_submenu->setChecked(files.hasRecentSubmenu);
     m_shown->button(static_cast<int>(files.recentShown))->setChecked(true);
     m_length->setValue(files.recentLength);
     m_check->setChecked(files.checksRecentFiles);
@@ -68,7 +66,6 @@ void RecentFilesPage::show(const FileSettings &files)
 void RecentFilesPage::read(FileSettings &files) const
 {
     files.recentFiles = m_count->value();
-    files.hasRecentSubmenu = m_submenu->isChecked();
     files.recentShown = static_cast<FileSettings::RecentShown>(m_shown->checkedId());
     files.recentLength = m_length->value();
     files.checksRecentFiles = m_check->isChecked();

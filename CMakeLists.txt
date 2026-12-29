@@ -1,9 +1,10 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 2.0.201 LANGUAGES CXX)
+project(chrono-text VERSION 2.0.202 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 2.0.201
+# CMakeLists.txt 2.0.202
 # --- Version history ----------------------------------------------------
+# v2.0.202: Only the version
 # v2.0.201: test_place_after_modes
 # v2.0.200: Library 7.1.114
 # v2.0.199: test_shift_and_signs; library 7.1.113

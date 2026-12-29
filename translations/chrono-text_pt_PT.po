@@ -2489,8 +2489,8 @@ msgstr "Esvaziar a lista de ficheiros recentes"
 
 #: ../src/documents/recent_files_menu.cpp:84
 msgctxt "Menu|"
-msgid "Recent Files"
-msgstr "Ficheiros recentes"
+msgid "Open Recent Files..."
+msgstr "Abrir ficheiros recentes..."
 
 #: ../src/menus/language_menu.cpp:32
 msgctxt "Menu|"
@@ -4862,11 +4862,6 @@ msgstr "Lembrar no máximo:"
 msgctxt "Settings|"
 msgid "files"
 msgstr "ficheiros"
-
-#: ../src/settings_pages/recent_files_page.cpp:41
-msgctxt "Settings|"
-msgid "In a submenu"
-msgstr "Num submenu"
 
 #: ../src/settings_pages/recent_files_page.cpp:42
 msgctxt "Settings|"

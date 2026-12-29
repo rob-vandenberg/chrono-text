@@ -2483,8 +2483,8 @@ msgstr "Tøm listen over nylige filer"
 
 #: ../src/documents/recent_files_menu.cpp:84
 msgctxt "Menu|"
-msgid "Recent Files"
-msgstr "Nylige filer"
+msgid "Open Recent Files..."
+msgstr "Åpne nylige filer..."
 
 #: ../src/menus/language_menu.cpp:32
 msgctxt "Menu|"
@@ -4852,11 +4852,6 @@ msgstr "Husk høyst:"
 msgctxt "Settings|"
 msgid "files"
 msgstr "filer"
-
-#: ../src/settings_pages/recent_files_page.cpp:41
-msgctxt "Settings|"
-msgid "In a submenu"
-msgstr "I en undermeny"
 
 #: ../src/settings_pages/recent_files_page.cpp:42
 msgctxt "Settings|"

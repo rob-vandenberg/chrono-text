@@ -24,9 +24,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// file_settings.h 1.2.174
+// file_settings.h 2.0.202
 
 // --- Version history ----------------------------------------------------
+// v2.0.202: The recent files are always in a submenu
 // v1.2.174: The line ending of the system for a new file
 // v1.2.162: Comment: the window is called Preferences
 // v0.3.126: More than one instance
@@ -99,7 +100,6 @@ struct FileSettings {
     bool firstLineNamesTab = false;
     // Recent files
     int recentFiles = 10;
-    bool hasRecentSubmenu = false;
     RecentShown recentShown = RecentShown::FullPath;
     int recentLength = 60;
     bool checksRecentFiles = false;

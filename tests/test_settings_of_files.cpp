@@ -62,9 +62,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_files.cpp 2.0.198
+// test_settings_of_files.cpp 2.0.202
 
 // --- Version history ----------------------------------------------------
+// v2.0.202: The recent files always in the submenu Open Recent Files..., below Open...
 // v2.0.198: Compare
 // v1.3.175: Which windows ask at a log out
 // v1.2.174: Paths are shown as Windows writes them
@@ -118,6 +119,7 @@ private slots:
     void howANewFileStarts();
     void theFirstLineNamesTheTab();
     void theRecentFilesFollow();
+    void theRecentFilesStandBelowOpen();
     void theMostRecentFilesWorksAtOnce();
     void aLowerNumberOfRecentFilesCanBeTakenBack();
     void aPathIsShortened_data();
@@ -262,7 +264,7 @@ void TestSettingsOfFiles::whatComesLaterIsGrey()
     }
     QCOMPARE(works, QStringList({"Reopen the files of last time on", "Restore unsaved changes too on", "Also show files that can't be reached off",
                                  "Always open a new file too off", "Keep the settings in another folder off", "Opens its files off", "Reload without asking off", "Go to the last line after it off", "Detect the encoding on",
-                                 "Save As starts with All types off", "Ask before Save All on", "Follow symbolic links in Folder as Workspace off", "The first line becomes the tab's name off", "Open ANSI files as UTF-8 on", "In a submenu off",
+                                 "Save As starts with All types off", "Ask before Save All on", "Follow symbolic links in Folder as Workspace off", "The first line becomes the tab's name off", "Open ANSI files as UTF-8 on",
                                  "Check at the start whether they exist off", "Limit what large files do on", "Turn word wrap off on", "Matching brackets off", "Completion off",
                                  "Highlighting the same word off", "Links off", "Open them without a warning off"}));
     QVERIFY(window->section(20)->canRestoreDefaults());
@@ -806,28 +808,48 @@ void TestSettingsOfFiles::theRecentFilesFollow()
     recent->shownChoice()->button(2)->setChecked(true);
     recent->lengthBox()->setValue(12);
     QCOMPARE(menu->entryTexts()[0], "&1: ..." + shownPath("er/14.txt"));
-    recent->submenuBox()->setChecked(true);
-    QCOMPARE(menu->submenu()->title(), QString("Recent Files"));
-    QVERIFY(menu->submenu()->menuAction()->isVisible());
-    QCOMPARE(menu->submenu()->actions().size(), 16);  // twelve files, a line and three commands
-    QVERIFY(menu->submenu()->actions().contains(menu->restoreAction()));
-    auto *fileMenu = qobject_cast<QMenu *>(m_window->actionFor(Command::Exit)->parent());
-    QVERIFY(!fileMenu->actions().contains(menu->restoreAction()));
-    QCOMPARE(menu->restoreAction()->shortcut(), keys);
     applySettings();
+    m_settings->setValue("files/recent-submenu", false);  // of an older version: it changes nothing
     startProgram();
-    QCOMPARE(m_window->recentFilesMenu()->submenu()->actions().size(), 16);
-    QCOMPARE(m_window->recentFilesMenu()->restoreAction()->shortcut(), keys);
-    page<RecentFilesPage>()->submenuBox()->setChecked(false);
-    fileMenu = qobject_cast<QMenu *>(m_window->actionFor(Command::Exit)->parent());
-    const QList<QAction *> actions = fileMenu->actions();
-    const qsizetype exit = actions.indexOf(m_window->actionFor(Command::Exit));
-    QCOMPARE(actions[exit - 2], m_window->recentFilesMenu()->emptyAction());
-    QCOMPARE(actions[exit - 4], m_window->recentFilesMenu()->restoreAction());
-    QVERIFY(actions[exit - 6]->text().startsWith("12: "));
-    m_window->recentFiles()->clear();
-    page<RecentFilesPage>()->submenuBox()->setChecked(true);
-    QVERIFY(!m_window->recentFilesMenu()->submenu()->menuAction()->isVisible());
+    menu = m_window->recentFilesMenu();
+    QCOMPARE(menu->submenu()->actions().size(), 16);  // twelve files, a line and three commands
+    QCOMPARE(menu->restoreAction()->shortcut(), keys);
+    const auto *fileMenu = qobject_cast<QMenu *>(m_window->actionFor(Command::Exit)->parent());
+    for (QAction *command : {menu->restoreAction(), menu->openAllAction(), menu->emptyAction()}) {
+        QVERIFY(menu->submenu()->actions().contains(command));
+        QVERIFY(!fileMenu->actions().contains(command));
+    }
+}
+
+void TestSettingsOfFiles::theRecentFilesStandBelowOpen()
+{
+    const auto *fileMenu = qobject_cast<QMenu *>(m_window->actionFor(Command::Exit)->parent());
+    const auto shown = [fileMenu] {
+        QStringList texts;
+        for (const QAction *each : fileMenu->actions()) {
+            if (each->isVisible())
+                texts.append(each->isSeparator() ? QString("-") : each->text().remove('&'));
+        }
+        return texts;
+    };
+    const QStringList without = shown();
+    QCOMPARE(without.mid(0, 3), QStringList({"New", "Open...", "Open Containing Folder"}));
+    QCOMPARE(without.mid(without.size() - 3), QStringList({"Print Now", "-", "Exit"}));
+    QTemporaryDir folder;
+    const QString path = folder.filePath("closed.txt");
+    QFile file(path);
+    QVERIFY(file.open(QIODevice::WriteOnly));
+    file.close();
+    m_window->recentFiles()->add(path);
+    QStringList with = without;
+    with.insert(2, "Open Recent Files...");
+    QCOMPARE(shown(), with);
+    // The key works from the submenu too; then the list is empty, and the submenu is gone.
+    m_window->activateWindow();
+    QVERIFY(QTest::qWaitForWindowActive(m_window.get()));
+    QTest::keyClick(m_window->textArea(), Qt::Key_T, Qt::ControlModifier | Qt::ShiftModifier);
+    QVERIFY(m_window->recentFiles()->paths().isEmpty());
+    QCOMPARE(shown(), without);
 }
 
 void TestSettingsOfFiles::aLowerNumberOfRecentFilesCanBeTakenBack()
@@ -902,7 +924,6 @@ void TestSettingsOfFiles::everythingIsKeptForTheNextStart()
     other.language = "cpp";
     other.firstLineNamesTab = true;
     other.recentFiles = 20;
-    other.hasRecentSubmenu = true;
     other.recentShown = FileSettings::RecentShown::Shortened;
     other.recentLength = 33;
     other.checksRecentFiles = true;

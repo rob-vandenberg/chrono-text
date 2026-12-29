@@ -2485,8 +2485,8 @@ msgstr "Töm listan över senaste filer"
 
 #: ../src/documents/recent_files_menu.cpp:84
 msgctxt "Menu|"
-msgid "Recent Files"
-msgstr "Senaste filer"
+msgid "Open Recent Files..."
+msgstr "Öppna senaste filer..."
 
 #: ../src/menus/language_menu.cpp:32
 msgctxt "Menu|"
@@ -4854,11 +4854,6 @@ msgstr "Kom ihåg högst:"
 msgctxt "Settings|"
 msgid "files"
 msgstr "filer"
-
-#: ../src/settings_pages/recent_files_page.cpp:41
-msgctxt "Settings|"
-msgid "In a submenu"
-msgstr "I en undermeny"
 
 #: ../src/settings_pages/recent_files_page.cpp:42
 msgctxt "Settings|"

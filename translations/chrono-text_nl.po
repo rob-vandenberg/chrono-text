@@ -2490,8 +2490,8 @@ msgstr "Lijst met recente bestanden legen"
 
 #: ../src/documents/recent_files_menu.cpp:84
 msgctxt "Menu|"
-msgid "Recent Files"
-msgstr "Recente bestanden"
+msgid "Open Recent Files..."
+msgstr "Recente bestanden openen..."
 
 #: ../src/menus/language_menu.cpp:32
 msgctxt "Menu|"
@@ -4865,11 +4865,6 @@ msgstr "Hoogstens onthouden:"
 msgctxt "Settings|"
 msgid "files"
 msgstr "bestanden"
-
-#: ../src/settings_pages/recent_files_page.cpp:41
-msgctxt "Settings|"
-msgid "In a submenu"
-msgstr "In een submenu"
 
 #: ../src/settings_pages/recent_files_page.cpp:42
 msgctxt "Settings|"

@@ -24,9 +24,10 @@ class QCheckBox;
 class QSpinBox;
 
 // --- Version ------------------------------------------------------------
-// recent_files_page.h 0.1.55
+// recent_files_page.h 2.0.202
 
 // --- Version history ----------------------------------------------------
+// v2.0.202: Without "In a submenu"
 // v0.1.55: Initial release
 
 namespace chrono_text {
@@ -42,7 +43,6 @@ public:
     RecentFilesPage(FileCommands &files, QSettings &settings, RecentFiles &recent);
     void save() override;  // a lower number forgets files only now
     QSpinBox *countBox() const { return m_count; }
-    QCheckBox *submenuBox() const { return m_submenu; }
     QButtonGroup *shownChoice() const { return m_shown; }
     QSpinBox *lengthBox() const { return m_length; }
     QCheckBox *checkBox() const { return m_check; }
@@ -55,7 +55,6 @@ protected:
 private:
     RecentFiles &m_recent;
     QSpinBox *m_count;
-    QCheckBox *m_submenu;
     QButtonGroup *m_shown;
     QSpinBox *m_length;
     QCheckBox *m_check;

@@ -141,8 +141,8 @@ The detailed features are worked out with the owner in brainstorms, and added he
    becomes "Move to Trash"; "Read-Only Attribute in Windows" becomes "Read-Only Permission", which changes the file's
    write permission; the browsers Edge and IE are left out. The item that names the reference program names Chrono
    Text instead.
-3. The recent files list and its commands are in the File menu just above Exit, while the list is not empty (see
-   Documents and tabs).
+3. The recent files list and its commands are in the File menu in the submenu "Open Recent Files...", directly below
+   "Open...", while the list is not empty (see Documents and tabs).
 4. An item whose behaviour is not built yet is shown greyed out (the owner, 14 December 2026). An item whose behaviour
    already works is enabled (the owner, 14 December 2026).
 5. Edit › Cut, Copy and Paste also work with Shift+Del, Ctrl+Insert and Shift+Insert; the menu shows only the first
@@ -230,7 +230,7 @@ to 4), and the owner's decisions.
 7. The recent files list (02a section 8; how many and how they show is set in Preferences › Files › Recent files): the files closed most
    recently, newest first, at most 10, each once; an
    open file is never in it, and a file saved under a new name puts its old path in it. It is kept between starts.
-   While it is not empty the File menu shows it just above Exit: the entries "&1: <path>" to "1&0: <path>", then
+   While it is not empty the File menu has the submenu "Open Recent Files..." directly below "Open...": the entries "&1: <path>" to "1&0: <path>", then
    Restore Recent Closed File (Ctrl+Shift+T, opens the top entry), Open All Recent Files and Empty Recent Files List.
    An entry opens its file as Open does.
 8. A file changed or deleted by another program (02a section 9): the current file is checked when its tab becomes
@@ -724,8 +724,7 @@ to 4), and the owner's decisions.
       language, the file keeps it. The first line becomes the tab's name (off): for new files until they are saved, at most 60 characters,
       also as the name Save As starts with; without text in the first line it is "new <n>". Open ANSI files as UTF-8 (on): off, a file with only
       plain ASCII opens as ANSI.
-   4. Recent files. At most 0 to 30 (10), at once in the File menu; a lower number forgets files only at Apply or OK, and Cancel brings the number back. In a submenu (off): "Recent Files", with the files and
-      their commands, which keep their keys. Show only the name, the full path (the default), or at most 1 to 259 characters (60): the path loses its
+   4. Recent files. At most 0 to 30 (10), at once in the File menu; a lower number forgets files only at Apply or OK, and Cancel brings the number back. Show only the name, the full path (the default), or at most 1 to 259 characters (60): the path loses its
       beginning, "...folder/notes.txt"; a file name that just fits stands alone, and of a longer one the middle gives way; at least its first character stays. Check at the start
       whether they exist (off): those that don't are forgotten.
 15. Languages, after Regional Formats. Its changes work at once.

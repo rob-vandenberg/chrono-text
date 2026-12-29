@@ -76,9 +76,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 2.0.195
+// test_import_export.cpp 2.0.202
 
 // --- Version history ----------------------------------------------------
+// v2.0.202: Without the setting that is gone
 // v2.0.195: The places of two keys, and the macro commands
 // v2.0.193: Three files with shortcuts for Import... in Keyboard Shortcuts
 // v2.0.191: The title bar of the Import window names the file; library 7.1.107
@@ -510,6 +511,8 @@ void TestImportExport::aFileOfTheVersionBefore()
     QVERIFY(!textName.isEmpty());
     for (auto each = given.begin(); each != given.end(); ++each) {
         if (each.key() == "custom-texts/1/id" || each.key().startsWith("themes/"))  // the themes are JSON files now, below
+            continue;
+        if (each.key() == "files/recent-submenu")  // gone since 2.0.202
             continue;
         if (each.key().endsWith("-mode-colors")) {
             QCOMPARE(now.settings().value(each.key()).toString(), text_themes::savedName(each.value().toString()));

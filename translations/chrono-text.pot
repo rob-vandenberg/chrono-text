@@ -104,17 +104,17 @@ msgctxt "Compare|"
 msgid "Comparing \"%1\" vs. \"%2\"..."
 msgstr ""
 
-#: ../src/compare/old_text.cpp:70
+#: ../src/compare/old_text.cpp:77
 msgctxt "Compare|"
 msgid "There is no text on the clipboard."
 msgstr ""
 
-#: ../src/compare/old_text.cpp:76
+#: ../src/compare/old_text.cpp:83
 msgctxt "Compare|"
 msgid "File is not written to disk - nothing to compare with."
 msgstr ""
 
-#: ../src/compare/old_text.cpp:78
+#: ../src/compare/old_text.cpp:85
 #, qt-format
 msgctxt "Compare|"
 msgid ""
@@ -123,27 +123,27 @@ msgid ""
 "%2"
 msgstr ""
 
-#: ../src/compare/old_text.cpp:84
+#: ../src/compare/old_text.cpp:91
 msgctxt "Compare|"
 msgid "No Git data found."
 msgstr ""
 
-#: ../src/compare/old_text.cpp:89
+#: ../src/compare/old_text.cpp:96
 msgctxt "Compare|"
 msgid "SVN data can't be read: Qt's SQLite plugin is missing."
 msgstr ""
 
-#: ../src/compare/old_text.cpp:92
+#: ../src/compare/old_text.cpp:99
 msgctxt "Compare|"
 msgid "No SVN data found."
 msgstr ""
 
-#: ../src/compare/old_text.cpp:101
+#: ../src/compare/old_text.cpp:108
 msgctxt "Compare|"
 msgid "Last Save"
 msgstr ""
 
-#: ../src/compare/old_text.cpp:101
+#: ../src/compare/old_text.cpp:108
 msgctxt "Compare|"
 msgid "Clipboard"
 msgstr ""
@@ -249,28 +249,28 @@ msgctxt "DesktopOpener|"
 msgid "No terminal was found on this computer."
 msgstr ""
 
-#: ../src/documents/document.cpp:238
+#: ../src/documents/document.cpp:239
 #, qt-format
 msgctxt "Documents|"
 msgid "new %1"
 msgstr ""
 
-#: ../src/tabs/tab_area.cpp:459
+#: ../src/tabs/tab_area.cpp:461
 msgctxt "Documents|"
 msgid "Large file: no language colors, and some functions are off"
 msgstr ""
 
-#: ../src/tabs/tab_area.cpp:481
+#: ../src/tabs/tab_area.cpp:483
 msgctxt "Documents|"
 msgid "Unpin"
 msgstr ""
 
-#: ../src/tabs/tab_area.cpp:482
+#: ../src/tabs/tab_area.cpp:484
 msgctxt "Documents|"
 msgid "Pin"
 msgstr ""
 
-#: ../src/tabs/tab_area.cpp:485
+#: ../src/tabs/tab_area.cpp:487
 msgctxt "Documents|"
 msgid "Close"
 msgstr ""
@@ -295,7 +295,7 @@ msgctxt "Documents|"
 msgid "All types (*)"
 msgstr ""
 
-#: ../src/documents/session_store.cpp:221
+#: ../src/documents/session_store.cpp:222
 #, qt-format
 msgctxt "Documents|"
 msgid "%1 (previous)"
@@ -501,17 +501,17 @@ msgid ""
 "Can't insert this text: the encoding %1 doesn't have the character \"%2\"."
 msgstr ""
 
-#: ../src/main_window.cpp:404
+#: ../src/main_window.cpp:406
 msgctxt "MainWindow|"
 msgid "Start or Stop Recording"
 msgstr ""
 
-#: ../src/main_window.cpp:703
+#: ../src/main_window.cpp:707
 msgctxt "MainWindow|"
 msgid "User Defined Language"
 msgstr ""
 
-#: ../src/main_window.cpp:704
+#: ../src/main_window.cpp:708
 #, qt-format
 msgctxt "MainWindow|"
 msgid ""
@@ -521,31 +521,31 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/main_window.cpp:1096
+#: ../src/main_window.cpp:1100
 #, qt-format
 msgctxt "MainWindow|"
 msgid "Line %1 has no number. Nothing was sorted."
 msgstr ""
 
-#: ../src/main_window.cpp:1109
+#: ../src/main_window.cpp:1113
 msgctxt "MainWindow|"
 msgid "Clear Change History"
 msgstr ""
 
-#: ../src/main_window.cpp:1110
+#: ../src/main_window.cpp:1114
 msgctxt "MainWindow|"
 msgid ""
 "The marks of changed lines go, and Undo can't go back any more. The text "
 "stays as it is."
 msgstr ""
 
-#: ../src/main_window.cpp:1149
+#: ../src/main_window.cpp:1153
 #, qt-format
 msgctxt "MainWindow|"
 msgid "%1 was pressed. Waiting for the second key..."
 msgstr ""
 
-#: ../src/main_window.cpp:1154
+#: ../src/main_window.cpp:1158
 #, qt-format
 msgctxt "MainWindow|"
 msgid "%1 is no shortcut"
@@ -1937,492 +1937,492 @@ msgctxt "Menu|"
 msgid "Find characters in rang&e..."
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:22
+#: ../src/menus/view_menu.cpp:23
 msgctxt "Menu|"
 msgid "&View"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:23
+#: ../src/menus/view_menu.cpp:24
 msgctxt "Menu|"
 msgid "Always on &Top"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:24
+#: ../src/menus/view_menu.cpp:25
 msgctxt "Menu|"
 msgid "To&ggle Full Screen Mode"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:25
+#: ../src/menus/view_menu.cpp:26
 msgctxt "Menu|"
 msgid "&Post-It"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:26
+#: ../src/menus/view_menu.cpp:27
 msgctxt "Menu|"
 msgid "D&istraction Free Mode"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:28
+#: ../src/menus/view_menu.cpp:29
 msgctxt "Menu|"
 msgid "&View Current File in"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:29
+#: ../src/menus/view_menu.cpp:30
 msgctxt "Menu|"
 msgid "&Default Browser"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:30
+#: ../src/menus/view_menu.cpp:31
 msgctxt "Menu|"
 msgid "&Firefox"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:31
+#: ../src/menus/view_menu.cpp:32
 msgctxt "Menu|"
 msgid "&Chrome"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:33
+#: ../src/menus/view_menu.cpp:34
 msgctxt "Menu|"
 msgid "Show S&ymbol"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:34
+#: ../src/menus/view_menu.cpp:35
 msgctxt "Menu|"
 msgid "Show Space and Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:35
+#: ../src/menus/view_menu.cpp:36
 msgctxt "Menu|"
 msgid "Show End of Line"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:36
+#: ../src/menus/view_menu.cpp:37
 msgctxt "Menu|"
 msgid "Show Non-Printing Characters"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:37
+#: ../src/menus/view_menu.cpp:38
 msgctxt "Menu|"
 msgid "Show Control Characters && Unicode EOL"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:38
+#: ../src/menus/view_menu.cpp:39
 msgctxt "Menu|"
 msgid "Show All Characters"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:40
+#: ../src/menus/view_menu.cpp:41
 msgctxt "Menu|"
 msgid "Show Indent Guide"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:41
+#: ../src/menus/view_menu.cpp:42
 msgctxt "Menu|"
 msgid "Show Wrap Symbol"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:42
+#: ../src/menus/view_menu.cpp:43
 msgctxt "Menu|"
 msgid "&Zoom"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:43
+#: ../src/menus/view_menu.cpp:44
 msgctxt "Menu|"
 msgid "Zoom &In (Ctrl+Mouse Wheel Up)"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:44
+#: ../src/menus/view_menu.cpp:45
 msgctxt "Menu|"
 msgid "Zoom &Out (Ctrl+Mouse Wheel Down)"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:45
+#: ../src/menus/view_menu.cpp:46
 msgctxt "Menu|"
 msgid "&Restore Default Zoom"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:46
+#: ../src/menus/view_menu.cpp:47
 msgctxt "Menu|"
 msgid "&Move/Clone Current Document"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:47
+#: ../src/menus/view_menu.cpp:48
 msgctxt "Menu|"
 msgid "&Move to Other View"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:48
+#: ../src/menus/view_menu.cpp:49
 msgctxt "Menu|"
 msgid "&Clone to Other View"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:49
+#: ../src/menus/view_menu.cpp:50
 msgctxt "Menu|"
 msgid "Mo&ve to New Instance"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:50
+#: ../src/menus/view_menu.cpp:51
 msgctxt "Menu|"
 msgid "&Open in New Instance"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:51
+#: ../src/menus/view_menu.cpp:52
 msgctxt "Menu|"
 msgid "Compar&e"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:52
+#: ../src/menus/view_menu.cpp:53
 msgctxt "Menu|"
 msgid "Set as &First to Compare"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:53
+#: ../src/menus/view_menu.cpp:54
 msgctxt "Menu|"
 msgid "&Compare"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:54
+#: ../src/menus/view_menu.cpp:55
 msgctxt "Menu|"
 msgid "Compare Se&lected Lines"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:55
+#: ../src/menus/view_menu.cpp:56
 msgctxt "Menu|"
 msgid "Clear Acti&ve Compare"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:56
+#: ../src/menus/view_menu.cpp:57
 msgctxt "Menu|"
 msgid "Cl&ear All Compares"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:58
+#: ../src/menus/view_menu.cpp:59
 msgctxt "Menu|"
 msgid "&Diff since last Save"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:59
+#: ../src/menus/view_menu.cpp:60
 msgctxt "Menu|"
 msgid "Compare with Clip&board"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:60
+#: ../src/menus/view_menu.cpp:61
 msgctxt "Menu|"
 msgid "&SVN Diff"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:61
+#: ../src/menus/view_menu.cpp:62
 msgctxt "Menu|"
 msgid "&Git Diff"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:63
+#: ../src/menus/view_menu.cpp:64
 msgctxt "Menu|"
 msgid "&Ignore Spaces"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:64
+#: ../src/menus/view_menu.cpp:65
 msgctxt "Menu|"
 msgid "Ig&nore Empty Lines"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:65
+#: ../src/menus/view_menu.cpp:66
 msgctxt "Menu|"
 msgid "Igno&re Case"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:66
+#: ../src/menus/view_menu.cpp:67
 msgctxt "Menu|"
 msgid "Detect &Moves"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:67
+#: ../src/menus/view_menu.cpp:68
 msgctxt "Menu|"
 msgid "Navigati&on Bar"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:69
+#: ../src/menus/view_menu.cpp:70
 msgctxt "Menu|"
 msgid "&Previous"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:70
+#: ../src/menus/view_menu.cpp:71
 msgctxt "Menu|"
 msgid "Ne&xt"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:71
+#: ../src/menus/view_menu.cpp:72
 msgctxt "Menu|"
 msgid "Firs&t"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:72
+#: ../src/menus/view_menu.cpp:73
 msgctxt "Menu|"
 msgid "L&ast"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:73
+#: ../src/menus/view_menu.cpp:74
 msgctxt "Menu|"
 msgid "Ta&b"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:74
+#: ../src/menus/view_menu.cpp:75
 msgctxt "Menu|"
 msgid "1st Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:75
+#: ../src/menus/view_menu.cpp:76
 msgctxt "Menu|"
 msgid "2nd Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:76
+#: ../src/menus/view_menu.cpp:77
 msgctxt "Menu|"
 msgid "3rd Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:77
+#: ../src/menus/view_menu.cpp:78
 msgctxt "Menu|"
 msgid "4th Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:78
+#: ../src/menus/view_menu.cpp:79
 msgctxt "Menu|"
 msgid "5th Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:79
+#: ../src/menus/view_menu.cpp:80
 msgctxt "Menu|"
 msgid "6th Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:80
+#: ../src/menus/view_menu.cpp:81
 msgctxt "Menu|"
 msgid "7th Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:81
+#: ../src/menus/view_menu.cpp:82
 msgctxt "Menu|"
 msgid "8th Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:82
+#: ../src/menus/view_menu.cpp:83
 msgctxt "Menu|"
 msgid "9th Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:84
+#: ../src/menus/view_menu.cpp:85
 msgctxt "Menu|"
 msgid "First Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:85
+#: ../src/menus/view_menu.cpp:86
 msgctxt "Menu|"
 msgid "Last Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:86
+#: ../src/menus/view_menu.cpp:87
 msgctxt "Menu|"
 msgid "Next Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:87
+#: ../src/menus/view_menu.cpp:88
 msgctxt "Menu|"
 msgid "Previous Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:89
+#: ../src/menus/view_menu.cpp:90
 msgctxt "Menu|"
 msgid "Move to Start"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:90
+#: ../src/menus/view_menu.cpp:91
 msgctxt "Menu|"
 msgid "Move to End"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:91
+#: ../src/menus/view_menu.cpp:92
 msgctxt "Menu|"
 msgid "Move Tab Forward"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:92
+#: ../src/menus/view_menu.cpp:93
 msgctxt "Menu|"
 msgid "Move Tab Backward"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:94
+#: ../src/menus/view_menu.cpp:95
 msgctxt "Menu|"
 msgid "Apply Color 1"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:95
+#: ../src/menus/view_menu.cpp:96
 msgctxt "Menu|"
 msgid "Apply Color 2"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:96
+#: ../src/menus/view_menu.cpp:97
 msgctxt "Menu|"
 msgid "Apply Color 3"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:97
+#: ../src/menus/view_menu.cpp:98
 msgctxt "Menu|"
 msgid "Apply Color 4"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:98
+#: ../src/menus/view_menu.cpp:99
 msgctxt "Menu|"
 msgid "Apply Color 5"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:99
+#: ../src/menus/view_menu.cpp:100
 msgctxt "Menu|"
 msgid "Remove Color"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:100
+#: ../src/menus/view_menu.cpp:101
 msgctxt "Menu|"
 msgid "&Word wrap"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:101
+#: ../src/menus/view_menu.cpp:102
 msgctxt "Menu|"
 msgid "Focus on &Another View"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:102
+#: ../src/menus/view_menu.cpp:103
 msgctxt "Menu|"
 msgid "&Hide Lines"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:104
+#: ../src/menus/view_menu.cpp:105
 msgctxt "Menu|"
 msgid "Fold All"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:105
+#: ../src/menus/view_menu.cpp:106
 msgctxt "Menu|"
 msgid "Unfold All"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:106
+#: ../src/menus/view_menu.cpp:107
 msgctxt "Menu|"
 msgid "Fold Current Level"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:107
+#: ../src/menus/view_menu.cpp:108
 msgctxt "Menu|"
 msgid "Unfold Current Level"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:108
+#: ../src/menus/view_menu.cpp:109
 msgctxt "Menu|"
 msgid "Fold Level"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:109 ../src/menus/view_menu.cpp:118
+#: ../src/menus/view_menu.cpp:110 ../src/menus/view_menu.cpp:119
 msgctxt "Menu|"
 msgid "1"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:110 ../src/menus/view_menu.cpp:119
+#: ../src/menus/view_menu.cpp:111 ../src/menus/view_menu.cpp:120
 msgctxt "Menu|"
 msgid "2"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:111 ../src/menus/view_menu.cpp:120
+#: ../src/menus/view_menu.cpp:112 ../src/menus/view_menu.cpp:121
 msgctxt "Menu|"
 msgid "3"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:112 ../src/menus/view_menu.cpp:121
+#: ../src/menus/view_menu.cpp:113 ../src/menus/view_menu.cpp:122
 msgctxt "Menu|"
 msgid "4"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:113 ../src/menus/view_menu.cpp:122
+#: ../src/menus/view_menu.cpp:114 ../src/menus/view_menu.cpp:123
 msgctxt "Menu|"
 msgid "5"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:114 ../src/menus/view_menu.cpp:123
+#: ../src/menus/view_menu.cpp:115 ../src/menus/view_menu.cpp:124
 msgctxt "Menu|"
 msgid "6"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:115 ../src/menus/view_menu.cpp:124
+#: ../src/menus/view_menu.cpp:116 ../src/menus/view_menu.cpp:125
 msgctxt "Menu|"
 msgid "7"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:116 ../src/menus/view_menu.cpp:125
+#: ../src/menus/view_menu.cpp:117 ../src/menus/view_menu.cpp:126
 msgctxt "Menu|"
 msgid "8"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:117
+#: ../src/menus/view_menu.cpp:118
 msgctxt "Menu|"
 msgid "Unfold Level"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:127
+#: ../src/menus/view_menu.cpp:128
 msgctxt "Menu|"
 msgid "&Summary..."
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:129
+#: ../src/menus/view_menu.cpp:130
 msgctxt "Menu|"
 msgid "Pro&ject Panels"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:130
+#: ../src/menus/view_menu.cpp:131
 msgctxt "Menu|"
 msgid "Project Panel &1"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:131
+#: ../src/menus/view_menu.cpp:132
 msgctxt "Menu|"
 msgid "Project Panel &2"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:132
+#: ../src/menus/view_menu.cpp:133
 msgctxt "Menu|"
 msgid "Project Panel &3"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:133
+#: ../src/menus/view_menu.cpp:134
 msgctxt "Menu|"
 msgid "Folder as Wor&kspace"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:134
+#: ../src/menus/view_menu.cpp:135
 msgctxt "Menu|"
 msgid "&Document Map"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:135
+#: ../src/menus/view_menu.cpp:136
 msgctxt "Menu|"
 msgid "D&ocument List"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:136
+#: ../src/menus/view_menu.cpp:137
 msgctxt "Menu|"
 msgid "Function &List"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:138
+#: ../src/menus/view_menu.cpp:139
 msgctxt "Menu|"
 msgid "Sy&nchronize Vertical Scrolling"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:139
+#: ../src/menus/view_menu.cpp:140
 msgctxt "Menu|"
 msgid "Syn&chronize Horizontal Scrolling"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:141
+#: ../src/menus/view_menu.cpp:142
 msgctxt "Menu|"
 msgid "Monito&ring (tail -f)"
 msgstr ""
@@ -2454,7 +2454,7 @@ msgstr ""
 
 #: ../src/documents/recent_files_menu.cpp:84
 msgctxt "Menu|"
-msgid "Recent Files"
+msgid "Open Recent Files..."
 msgstr ""
 
 #: ../src/menus/language_menu.cpp:32
@@ -3121,62 +3121,62 @@ msgctxt "Menu|"
 msgid "&Edit Macros..."
 msgstr ""
 
-#: ../src/documents/questions.cpp:46
+#: ../src/documents/questions.cpp:47
 msgctxt "Questions|"
 msgid "OK"
 msgstr ""
 
-#: ../src/documents/questions.cpp:48
+#: ../src/documents/questions.cpp:49
 msgctxt "Questions|"
 msgid "&Yes"
 msgstr ""
 
-#: ../src/documents/questions.cpp:50
+#: ../src/documents/questions.cpp:51
 msgctxt "Questions|"
 msgid "&No"
 msgstr ""
 
-#: ../src/documents/questions.cpp:52
+#: ../src/documents/questions.cpp:53
 msgctxt "Questions|"
 msgid "&Cancel"
 msgstr ""
 
-#: ../src/documents/questions.cpp:54
+#: ../src/documents/questions.cpp:55
 msgctxt "Questions|"
 msgid "Yes to &all"
 msgstr ""
 
-#: ../src/documents/questions.cpp:56
+#: ../src/documents/questions.cpp:57
 msgctxt "Questions|"
 msgid "N&o to all"
 msgstr ""
 
-#: ../src/documents/questions.cpp:58
+#: ../src/documents/questions.cpp:59
 msgctxt "Questions|"
 msgid "&Always Yes"
 msgstr ""
 
-#: ../src/documents/questions.cpp:60
+#: ../src/documents/questions.cpp:61
 msgctxt "Questions|"
 msgid "C&lear"
 msgstr ""
 
-#: ../src/documents/questions.cpp:62
+#: ../src/documents/questions.cpp:63
 msgctxt "Questions|"
 msgid "&Replace"
 msgstr ""
 
-#: ../src/documents/questions.cpp:64
+#: ../src/documents/questions.cpp:65
 msgctxt "Questions|"
 msgid "&The settings of now"
 msgstr ""
 
-#: ../src/documents/questions.cpp:66
+#: ../src/documents/questions.cpp:67
 msgctxt "Questions|"
 msgid "Those in the &folder"
 msgstr ""
 
-#: ../src/documents/questions.cpp:68
+#: ../src/documents/questions.cpp:69
 msgctxt "Questions|"
 msgid "C&ompare"
 msgstr ""
@@ -3344,26 +3344,26 @@ msgid "Text area font"
 msgstr ""
 
 #: ../src/settings_pages/theme_choice_page.cpp:204
-#: ../src/theme_editor/theme_page.cpp:212
+#: ../src/theme_editor/theme_page.cpp:213
 msgctxt "Settings|"
 msgid "Font family:"
 msgstr ""
 
 #: ../src/language_editor/language_style_dialog.cpp:87
 #: ../src/settings_pages/theme_choice_page.cpp:206
-#: ../src/theme_editor/theme_page.cpp:224
+#: ../src/theme_editor/theme_page.cpp:225
 msgctxt "Settings|"
 msgid "Only monospaced"
 msgstr ""
 
 #: ../src/settings_pages/theme_choice_page.cpp:208
-#: ../src/theme_editor/theme_page.cpp:214
+#: ../src/theme_editor/theme_page.cpp:215
 msgctxt "Settings|"
 msgid "Font size:"
 msgstr ""
 
 #: ../src/settings_pages/theme_choice_page.cpp:210
-#: ../src/theme_editor/theme_page.cpp:160
+#: ../src/theme_editor/theme_page.cpp:161
 msgctxt "Settings|"
 msgid "Line spacing:"
 msgstr ""
@@ -4801,29 +4801,24 @@ msgctxt "Settings|"
 msgid "Follow symbolic links in Folder as Workspace"
 msgstr ""
 
-#: ../src/settings_pages/recent_files_page.cpp:36
+#: ../src/settings_pages/recent_files_page.cpp:37
 msgctxt "Settings|"
 msgid "Recent files"
 msgstr ""
 
-#: ../src/settings_pages/recent_files_page.cpp:39
+#: ../src/settings_pages/recent_files_page.cpp:40
 msgctxt "Settings|"
 msgid "The list in the File menu"
 msgstr ""
 
-#: ../src/settings_pages/recent_files_page.cpp:40
+#: ../src/settings_pages/recent_files_page.cpp:41
 msgctxt "Settings|"
 msgid "Remember at most:"
 msgstr ""
 
-#: ../src/settings_pages/recent_files_page.cpp:40
-msgctxt "Settings|"
-msgid "files"
-msgstr ""
-
 #: ../src/settings_pages/recent_files_page.cpp:41
 msgctxt "Settings|"
-msgid "In a submenu"
+msgid "files"
 msgstr ""
 
 #: ../src/settings_pages/recent_files_page.cpp:42
@@ -5074,21 +5069,21 @@ msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:106
 #: ../src/settings_pages/theme_choice_page.cpp:208
-#: ../src/theme_editor/theme_page.cpp:214
+#: ../src/theme_editor/theme_page.cpp:215
 msgctxt "Settings|"
 msgid "points"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:108
-#: ../src/theme_editor/theme_page.cpp:220
-#: ../src/theme_editor/theme_page.cpp:321
+#: ../src/theme_editor/theme_page.cpp:221
+#: ../src/theme_editor/theme_page.cpp:322
 msgctxt "Settings|"
 msgid "Bold"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:109
-#: ../src/theme_editor/theme_page.cpp:221
-#: ../src/theme_editor/theme_page.cpp:321
+#: ../src/theme_editor/theme_page.cpp:222
+#: ../src/theme_editor/theme_page.cpp:322
 msgctxt "Settings|"
 msgid "Italic"
 msgstr ""
@@ -5105,70 +5100,70 @@ msgctxt "Settings|"
 msgid "Open with Chrono Text"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:207
+#: ../src/theme_editor/theme_page.cpp:208
 msgctxt "Settings|"
 msgid "Text color:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:208
+#: ../src/theme_editor/theme_page.cpp:209
 msgctxt "Settings|"
 msgid "Background color:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:222
-#: ../src/theme_editor/theme_page.cpp:322
+#: ../src/theme_editor/theme_page.cpp:223
+#: ../src/theme_editor/theme_page.cpp:323
 msgctxt "Settings|"
 msgid "Underline"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:306
+#: ../src/theme_editor/theme_page.cpp:307
 msgctxt "Settings|"
 msgid "One value for all styles"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:188
+#: ../src/theme_editor/theme_page.cpp:189
 msgctxt "Settings|"
 msgid "Click on what you want to change"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:209
+#: ../src/theme_editor/theme_page.cpp:210
 msgctxt "Settings|"
 msgid "Border color:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:210
+#: ../src/theme_editor/theme_page.cpp:211
 msgctxt "Settings|"
 msgid "Edge:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:211
+#: ../src/theme_editor/theme_page.cpp:212
 msgctxt "Settings|"
 msgid "Inside:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:307
+#: ../src/theme_editor/theme_page.cpp:308
 msgctxt "Settings|"
 msgid ""
 "The values are those of \"One value for all styles\" in the list of parts "
 "above."
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:320
+#: ../src/theme_editor/theme_page.cpp:321
 msgctxt "Settings|"
 msgid "Text color"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:320
+#: ../src/theme_editor/theme_page.cpp:321
 msgctxt "Settings|"
 msgid "Background color"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:320
+#: ../src/theme_editor/theme_page.cpp:321
 msgctxt "Settings|"
 msgid "Font"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:321
+#: ../src/theme_editor/theme_page.cpp:322
 msgctxt "Settings|"
 msgid "Size"
 msgstr ""
@@ -5990,497 +5985,497 @@ msgctxt "SystemTray|"
 msgid "Close Tray Icon"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:55
+#: ../src/tabs/tab_menu.cpp:56
 msgctxt "TabMenu|"
 msgid "&Close"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:56
+#: ../src/tabs/tab_menu.cpp:57
 msgctxt "TabMenu|"
 msgid "Close &Multiple Tabs"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:57
+#: ../src/tabs/tab_menu.cpp:58
 msgctxt "TabMenu|"
 msgid "Close All but &This"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:58
+#: ../src/tabs/tab_menu.cpp:59
 msgctxt "TabMenu|"
 msgid "Close All but &Pinned"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:59
+#: ../src/tabs/tab_menu.cpp:60
 msgctxt "TabMenu|"
 msgid "Close All to the &Left"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:60
+#: ../src/tabs/tab_menu.cpp:61
 msgctxt "TabMenu|"
 msgid "Close All to the &Right"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:61
+#: ../src/tabs/tab_menu.cpp:62
 msgctxt "TabMenu|"
 msgid "Close All &Unchanged"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:64
+#: ../src/tabs/tab_menu.cpp:65
 msgctxt "TabMenu|"
 msgid "&Save"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:65
+#: ../src/tabs/tab_menu.cpp:66
 msgctxt "TabMenu|"
 msgid "Save &As..."
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:66
+#: ../src/tabs/tab_menu.cpp:67
 msgctxt "TabMenu|"
 msgid "&Open into"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:67
+#: ../src/tabs/tab_menu.cpp:68
 msgctxt "TabMenu|"
 msgid "&File Manager"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:68
+#: ../src/tabs/tab_menu.cpp:69
 msgctxt "TabMenu|"
 msgid "&Terminal"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:69
+#: ../src/tabs/tab_menu.cpp:70
 msgctxt "TabMenu|"
 msgid "&Default Viewer"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:70
+#: ../src/tabs/tab_menu.cpp:71
 msgctxt "TabMenu|"
 msgid "Re&name..."
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:71
+#: ../src/tabs/tab_menu.cpp:72
 msgctxt "TabMenu|"
 msgid "Move to &Trash"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:72
+#: ../src/tabs/tab_menu.cpp:73
 msgctxt "TabMenu|"
 msgid "R&eload"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:73
+#: ../src/tabs/tab_menu.cpp:74
 msgctxt "TabMenu|"
 msgid "P&rint..."
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:90
+#: ../src/tabs/tab_menu.cpp:91
 msgctxt "TabMenu|"
 msgid "App&ly Color to Tab"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:75
+#: ../src/tabs/tab_menu.cpp:76
 msgctxt "TabMenu|"
 msgid "Read-Onl&y"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:76
+#: ../src/tabs/tab_menu.cpp:77
 msgctxt "TabMenu|"
 msgid "Read-Only Permiss&ion"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:78
+#: ../src/tabs/tab_menu.cpp:79
 msgctxt "TabMenu|"
 msgid "Copy to Clip&board"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:79
+#: ../src/tabs/tab_menu.cpp:80
 msgctxt "TabMenu|"
 msgid "Copy Full &Path"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:80
+#: ../src/tabs/tab_menu.cpp:81
 msgctxt "TabMenu|"
 msgid "Copy &Name"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:81
+#: ../src/tabs/tab_menu.cpp:82
 msgctxt "TabMenu|"
 msgid "Copy &Folder"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:82
+#: ../src/tabs/tab_menu.cpp:83
 msgctxt "TabMenu|"
 msgid "Mo&ve Document"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:83
+#: ../src/tabs/tab_menu.cpp:84
 msgctxt "TabMenu|"
 msgid "Move to &Start"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:84
+#: ../src/tabs/tab_menu.cpp:85
 msgctxt "TabMenu|"
 msgid "Move to &End"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:86
+#: ../src/tabs/tab_menu.cpp:87
 msgctxt "TabMenu|"
 msgid "Move to Other &View"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:87
+#: ../src/tabs/tab_menu.cpp:88
 msgctxt "TabMenu|"
 msgid "&Clone to Other View"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:88
+#: ../src/tabs/tab_menu.cpp:89
 msgctxt "TabMenu|"
 msgid "Move to New &Instance"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:89
+#: ../src/tabs/tab_menu.cpp:90
 msgctxt "TabMenu|"
 msgid "&Open in New Instance"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:91
+#: ../src/tabs/tab_menu.cpp:92
 msgctxt "TabMenu|"
 msgid "Apply Color &1"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:92
+#: ../src/tabs/tab_menu.cpp:93
 msgctxt "TabMenu|"
 msgid "Apply Color &2"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:93
+#: ../src/tabs/tab_menu.cpp:94
 msgctxt "TabMenu|"
 msgid "Apply Color &3"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:94
+#: ../src/tabs/tab_menu.cpp:95
 msgctxt "TabMenu|"
 msgid "Apply Color &4"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:95
+#: ../src/tabs/tab_menu.cpp:96
 msgctxt "TabMenu|"
 msgid "Apply Color &5"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:96
+#: ../src/tabs/tab_menu.cpp:97
 msgctxt "TabMenu|"
 msgid "&Remove Color"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:98
+#: ../src/tabs/tab_menu.cpp:99
 msgctxt "TabMenu|"
 msgid "Set as &First to Compare"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:99
+#: ../src/tabs/tab_menu.cpp:100
 msgctxt "TabMenu|"
 msgid "Compare"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:128
+#: ../src/tabs/tab_menu.cpp:129
 msgctxt "TabMenu|"
 msgid "&Unpin"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:128
+#: ../src/tabs/tab_menu.cpp:129
 msgctxt "TabMenu|"
 msgid "&Pin"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:32
+#: ../src/text_area_keys.cpp:33
 msgctxt "TextArea|"
 msgid "New line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:33
+#: ../src/text_area_keys.cpp:34
 msgctxt "TextArea|"
 msgid "Insert a tab, or indent the selected lines"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:34
+#: ../src/text_area_keys.cpp:35
 msgctxt "TextArea|"
 msgid "Indent less"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:35
+#: ../src/text_area_keys.cpp:36
 msgctxt "TextArea|"
 msgid "Switch between inserting and overtyping"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:36
+#: ../src/text_area_keys.cpp:37
 msgctxt "TextArea|"
 msgid "Delete the character before the caret"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:37
+#: ../src/text_area_keys.cpp:38
 msgctxt "TextArea|"
 msgid "Delete to the start of the word"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:38
+#: ../src/text_area_keys.cpp:39
 msgctxt "TextArea|"
 msgid "Delete to the start of the next word"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:39
+#: ../src/text_area_keys.cpp:40
 msgctxt "TextArea|"
 msgid "Delete to the start of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:40
+#: ../src/text_area_keys.cpp:41
 msgctxt "TextArea|"
 msgid "Delete to the end of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:41
+#: ../src/text_area_keys.cpp:42
 msgctxt "TextArea|"
 msgid "Duplicate the selection or the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:42
+#: ../src/text_area_keys.cpp:43
 msgctxt "TextArea|"
 msgid "Cut the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:43
+#: ../src/text_area_keys.cpp:44
 msgctxt "TextArea|"
 msgid "Delete the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:44
+#: ../src/text_area_keys.cpp:45
 msgctxt "TextArea|"
 msgid "Swap the line with the one above"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:45
+#: ../src/text_area_keys.cpp:46
 msgctxt "TextArea|"
 msgid "Copy the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:46
+#: ../src/text_area_keys.cpp:47
 msgctxt "TextArea|"
 msgid "Move one line down"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:47
+#: ../src/text_area_keys.cpp:48
 msgctxt "TextArea|"
 msgid "Select one line down"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:48
+#: ../src/text_area_keys.cpp:49
 msgctxt "TextArea|"
 msgid "Select a column one line down"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:49
+#: ../src/text_area_keys.cpp:50
 msgctxt "TextArea|"
 msgid "Move one line up"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:50
+#: ../src/text_area_keys.cpp:51
 msgctxt "TextArea|"
 msgid "Select one line up"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:51
+#: ../src/text_area_keys.cpp:52
 msgctxt "TextArea|"
 msgid "Select a column one line up"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:52
+#: ../src/text_area_keys.cpp:53
 msgctxt "TextArea|"
 msgid "Move one character left"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:53
+#: ../src/text_area_keys.cpp:54
 msgctxt "TextArea|"
 msgid "Select one character left"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:54
+#: ../src/text_area_keys.cpp:55
 msgctxt "TextArea|"
 msgid "Select a column one character left"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:55
+#: ../src/text_area_keys.cpp:56
 msgctxt "TextArea|"
 msgid "Move one character right"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:56
+#: ../src/text_area_keys.cpp:57
 msgctxt "TextArea|"
 msgid "Select one character right"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:57
+#: ../src/text_area_keys.cpp:58
 msgctxt "TextArea|"
 msgid "Select a column one character right"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:58
+#: ../src/text_area_keys.cpp:59
 msgctxt "TextArea|"
 msgid "Scroll one line down"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:59
+#: ../src/text_area_keys.cpp:60
 msgctxt "TextArea|"
 msgid "Scroll one line up"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:60
+#: ../src/text_area_keys.cpp:61
 msgctxt "TextArea|"
 msgid "Move to the next paragraph"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:61
+#: ../src/text_area_keys.cpp:62
 msgctxt "TextArea|"
 msgid "Select to the next paragraph"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:62
+#: ../src/text_area_keys.cpp:63
 msgctxt "TextArea|"
 msgid "Move to the previous paragraph"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:63
+#: ../src/text_area_keys.cpp:64
 msgctxt "TextArea|"
 msgid "Select to the previous paragraph"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:64
+#: ../src/text_area_keys.cpp:65
 msgctxt "TextArea|"
 msgid "Move one word left"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:65
+#: ../src/text_area_keys.cpp:66
 msgctxt "TextArea|"
 msgid "Select one word left"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:66
+#: ../src/text_area_keys.cpp:67
 msgctxt "TextArea|"
 msgid "Move one word right"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:67
+#: ../src/text_area_keys.cpp:68
 msgctxt "TextArea|"
 msgid "Select to the end of the word"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:68
+#: ../src/text_area_keys.cpp:69
 msgctxt "TextArea|"
 msgid "Move one part of a word left"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:69
+#: ../src/text_area_keys.cpp:70
 msgctxt "TextArea|"
 msgid "Select one part of a word left"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:70
+#: ../src/text_area_keys.cpp:71
 msgctxt "TextArea|"
 msgid "Move one part of a word right"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:71
+#: ../src/text_area_keys.cpp:72
 msgctxt "TextArea|"
 msgid "Select one part of a word right"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:72
+#: ../src/text_area_keys.cpp:73
 msgctxt "TextArea|"
 msgid "Move to the start of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:73
+#: ../src/text_area_keys.cpp:74
 msgctxt "TextArea|"
 msgid "Select to the start of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:74
+#: ../src/text_area_keys.cpp:75
 msgctxt "TextArea|"
 msgid "Select a column to the start of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:75
+#: ../src/text_area_keys.cpp:76
 msgctxt "TextArea|"
 msgid "Move to the start of the line on the screen"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:76
+#: ../src/text_area_keys.cpp:77
 msgctxt "TextArea|"
 msgid "Move to the end of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:77
+#: ../src/text_area_keys.cpp:78
 msgctxt "TextArea|"
 msgid "Select to the end of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:78
+#: ../src/text_area_keys.cpp:79
 msgctxt "TextArea|"
 msgid "Select a column to the end of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:79
+#: ../src/text_area_keys.cpp:80
 msgctxt "TextArea|"
 msgid "Move to the end of the line on the screen"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:80
+#: ../src/text_area_keys.cpp:81
 msgctxt "TextArea|"
 msgid "Move to the start of the document"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:81
+#: ../src/text_area_keys.cpp:82
 msgctxt "TextArea|"
 msgid "Select to the start of the document"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:82
+#: ../src/text_area_keys.cpp:83
 msgctxt "TextArea|"
 msgid "Move to the end of the document"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:83
+#: ../src/text_area_keys.cpp:84
 msgctxt "TextArea|"
 msgid "Select to the end of the document"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:84
+#: ../src/text_area_keys.cpp:85
 msgctxt "TextArea|"
 msgid "Move one page up"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:85
+#: ../src/text_area_keys.cpp:86
 msgctxt "TextArea|"
 msgid "Select one page up"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:86
+#: ../src/text_area_keys.cpp:87
 msgctxt "TextArea|"
 msgid "Select a column one page up"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:87
+#: ../src/text_area_keys.cpp:88
 msgctxt "TextArea|"
 msgid "Move one page down"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:88
+#: ../src/text_area_keys.cpp:89
 msgctxt "TextArea|"
 msgid "Select one page down"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:89
+#: ../src/text_area_keys.cpp:90
 msgctxt "TextArea|"
 msgid "Select a column one page down"
 msgstr ""
@@ -6666,71 +6661,71 @@ msgctxt "ThemeEditor|"
 msgid "Your own keywords, list %1"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:46
+#: ../src/theme_editor/style_names.cpp:47
 #, qt-format
 msgctxt "ThemeEditor|"
 msgid "Your own tags, list %1"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:47
+#: ../src/theme_editor/style_names.cpp:48
 #, qt-format
 msgctxt "ThemeEditor|"
 msgid "Your own attributes, list %1"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:48
+#: ../src/theme_editor/style_names.cpp:49
 #, qt-format
 msgctxt "ThemeEditor|"
 msgid "Your own variables, list %1"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:53
+#: ../src/theme_editor/style_names.cpp:54
 msgctxt "ThemeEditor|"
 msgid "normal"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:53
+#: ../src/theme_editor/style_names.cpp:54
 msgctxt "ThemeEditor|"
 msgid "black"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:54
+#: ../src/theme_editor/style_names.cpp:55
 msgctxt "ThemeEditor|"
 msgid "red"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:54
+#: ../src/theme_editor/style_names.cpp:55
 msgctxt "ThemeEditor|"
 msgid "green"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:54
+#: ../src/theme_editor/style_names.cpp:55
 msgctxt "ThemeEditor|"
 msgid "yellow"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:55
+#: ../src/theme_editor/style_names.cpp:56
 msgctxt "ThemeEditor|"
 msgid "blue"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:55
+#: ../src/theme_editor/style_names.cpp:56
 msgctxt "ThemeEditor|"
 msgid "magenta"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:55
+#: ../src/theme_editor/style_names.cpp:56
 msgctxt "ThemeEditor|"
 msgid "cyan"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:56
+#: ../src/theme_editor/style_names.cpp:57
 msgctxt "ThemeEditor|"
 msgid "white"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:68
-#: ../src/theme_editor/style_names.cpp:703
+#: ../src/theme_editor/style_names.cpp:69
+#: ../src/theme_editor/style_names.cpp:704
 #: ../src/theme_editor/style_names_a_to_e.cpp:340
 #: ../src/theme_editor/style_names_a_to_e.cpp:415
 #: ../src/theme_editor/style_names_p_to_z.cpp:513
@@ -6738,39 +6733,39 @@ msgctxt "ThemeEditor|"
 msgid "Escape sequences"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:70
+#: ../src/theme_editor/style_names.cpp:71
 #: ../src/theme_editor/style_names_a_to_e.cpp:416
 msgctxt "ThemeEditor|"
 msgid "Unknown escape sequences"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:77
+#: ../src/theme_editor/style_names.cpp:78
 #, qt-format
 msgctxt "ThemeEditor|"
 msgid "Bold: %1 on %2"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:77
+#: ../src/theme_editor/style_names.cpp:78
 #, qt-format
 msgctxt "ThemeEditor|"
 msgid "%1 on %2"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:113
-#: ../src/theme_editor/style_names.cpp:141
-#: ../src/theme_editor/style_names.cpp:171
-#: ../src/theme_editor/style_names.cpp:199
-#: ../src/theme_editor/style_names.cpp:225
-#: ../src/theme_editor/style_names.cpp:252
-#: ../src/theme_editor/style_names.cpp:279
-#: ../src/theme_editor/style_names.cpp:320
-#: ../src/theme_editor/style_names.cpp:484
-#: ../src/theme_editor/style_names.cpp:495
-#: ../src/theme_editor/style_names.cpp:519
-#: ../src/theme_editor/style_names.cpp:569
-#: ../src/theme_editor/style_names.cpp:586
-#: ../src/theme_editor/style_names.cpp:643
-#: ../src/theme_editor/style_names.cpp:669
+#: ../src/theme_editor/style_names.cpp:114
+#: ../src/theme_editor/style_names.cpp:142
+#: ../src/theme_editor/style_names.cpp:172
+#: ../src/theme_editor/style_names.cpp:200
+#: ../src/theme_editor/style_names.cpp:226
+#: ../src/theme_editor/style_names.cpp:253
+#: ../src/theme_editor/style_names.cpp:280
+#: ../src/theme_editor/style_names.cpp:321
+#: ../src/theme_editor/style_names.cpp:485
+#: ../src/theme_editor/style_names.cpp:496
+#: ../src/theme_editor/style_names.cpp:520
+#: ../src/theme_editor/style_names.cpp:570
+#: ../src/theme_editor/style_names.cpp:587
+#: ../src/theme_editor/style_names.cpp:644
+#: ../src/theme_editor/style_names.cpp:670
 #: ../src/theme_editor/style_names_a_to_e.cpp:38
 #: ../src/theme_editor/style_names_a_to_e.cpp:69
 #: ../src/theme_editor/style_names_a_to_e.cpp:83
@@ -6825,26 +6820,26 @@ msgctxt "ThemeEditor|"
 msgid "Names"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:114
-#: ../src/theme_editor/style_names.cpp:142
-#: ../src/theme_editor/style_names.cpp:172
-#: ../src/theme_editor/style_names.cpp:200
-#: ../src/theme_editor/style_names.cpp:226
-#: ../src/theme_editor/style_names.cpp:253
-#: ../src/theme_editor/style_names.cpp:280
-#: ../src/theme_editor/style_names.cpp:314
-#: ../src/theme_editor/style_names.cpp:428
-#: ../src/theme_editor/style_names.cpp:455
-#: ../src/theme_editor/style_names.cpp:463
-#: ../src/theme_editor/style_names.cpp:472
-#: ../src/theme_editor/style_names.cpp:490
-#: ../src/theme_editor/style_names.cpp:520
-#: ../src/theme_editor/style_names.cpp:533
-#: ../src/theme_editor/style_names.cpp:563
-#: ../src/theme_editor/style_names.cpp:583
-#: ../src/theme_editor/style_names.cpp:631
-#: ../src/theme_editor/style_names.cpp:658
-#: ../src/theme_editor/style_names.cpp:698
+#: ../src/theme_editor/style_names.cpp:115
+#: ../src/theme_editor/style_names.cpp:143
+#: ../src/theme_editor/style_names.cpp:173
+#: ../src/theme_editor/style_names.cpp:201
+#: ../src/theme_editor/style_names.cpp:227
+#: ../src/theme_editor/style_names.cpp:254
+#: ../src/theme_editor/style_names.cpp:281
+#: ../src/theme_editor/style_names.cpp:315
+#: ../src/theme_editor/style_names.cpp:429
+#: ../src/theme_editor/style_names.cpp:456
+#: ../src/theme_editor/style_names.cpp:464
+#: ../src/theme_editor/style_names.cpp:473
+#: ../src/theme_editor/style_names.cpp:491
+#: ../src/theme_editor/style_names.cpp:521
+#: ../src/theme_editor/style_names.cpp:534
+#: ../src/theme_editor/style_names.cpp:564
+#: ../src/theme_editor/style_names.cpp:584
+#: ../src/theme_editor/style_names.cpp:632
+#: ../src/theme_editor/style_names.cpp:659
+#: ../src/theme_editor/style_names.cpp:699
 #: ../src/theme_editor/style_names_a_to_e.cpp:39
 #: ../src/theme_editor/style_names_a_to_e.cpp:68
 #: ../src/theme_editor/style_names_a_to_e.cpp:87
@@ -6900,16 +6895,16 @@ msgctxt "ThemeEditor|"
 msgid "Keywords"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:115
-#: ../src/theme_editor/style_names.cpp:143
-#: ../src/theme_editor/style_names.cpp:173
-#: ../src/theme_editor/style_names.cpp:201
-#: ../src/theme_editor/style_names.cpp:227
-#: ../src/theme_editor/style_names.cpp:254
-#: ../src/theme_editor/style_names.cpp:281
-#: ../src/theme_editor/style_names.cpp:474
-#: ../src/theme_editor/style_names.cpp:659
-#: ../src/theme_editor/style_names.cpp:699
+#: ../src/theme_editor/style_names.cpp:116
+#: ../src/theme_editor/style_names.cpp:144
+#: ../src/theme_editor/style_names.cpp:174
+#: ../src/theme_editor/style_names.cpp:202
+#: ../src/theme_editor/style_names.cpp:228
+#: ../src/theme_editor/style_names.cpp:255
+#: ../src/theme_editor/style_names.cpp:282
+#: ../src/theme_editor/style_names.cpp:475
+#: ../src/theme_editor/style_names.cpp:660
+#: ../src/theme_editor/style_names.cpp:700
 #: ../src/theme_editor/style_names_a_to_e.cpp:40
 #: ../src/theme_editor/style_names_a_to_e.cpp:90
 #: ../src/theme_editor/style_names_a_to_e.cpp:213
@@ -6930,28 +6925,28 @@ msgctxt "ThemeEditor|"
 msgid "Types"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:90
-#: ../src/theme_editor/style_names.cpp:116
-#: ../src/theme_editor/style_names.cpp:144
-#: ../src/theme_editor/style_names.cpp:174
-#: ../src/theme_editor/style_names.cpp:202
-#: ../src/theme_editor/style_names.cpp:228
-#: ../src/theme_editor/style_names.cpp:255
-#: ../src/theme_editor/style_names.cpp:282
-#: ../src/theme_editor/style_names.cpp:311
-#: ../src/theme_editor/style_names.cpp:342
-#: ../src/theme_editor/style_names.cpp:372
-#: ../src/theme_editor/style_names.cpp:429
-#: ../src/theme_editor/style_names.cpp:445
-#: ../src/theme_editor/style_names.cpp:464
-#: ../src/theme_editor/style_names.cpp:475
-#: ../src/theme_editor/style_names.cpp:491
-#: ../src/theme_editor/style_names.cpp:516
-#: ../src/theme_editor/style_names.cpp:562
-#: ../src/theme_editor/style_names.cpp:584
-#: ../src/theme_editor/style_names.cpp:632
-#: ../src/theme_editor/style_names.cpp:657
-#: ../src/theme_editor/style_names.cpp:700
+#: ../src/theme_editor/style_names.cpp:91
+#: ../src/theme_editor/style_names.cpp:117
+#: ../src/theme_editor/style_names.cpp:145
+#: ../src/theme_editor/style_names.cpp:175
+#: ../src/theme_editor/style_names.cpp:203
+#: ../src/theme_editor/style_names.cpp:229
+#: ../src/theme_editor/style_names.cpp:256
+#: ../src/theme_editor/style_names.cpp:283
+#: ../src/theme_editor/style_names.cpp:312
+#: ../src/theme_editor/style_names.cpp:343
+#: ../src/theme_editor/style_names.cpp:373
+#: ../src/theme_editor/style_names.cpp:430
+#: ../src/theme_editor/style_names.cpp:446
+#: ../src/theme_editor/style_names.cpp:465
+#: ../src/theme_editor/style_names.cpp:476
+#: ../src/theme_editor/style_names.cpp:492
+#: ../src/theme_editor/style_names.cpp:517
+#: ../src/theme_editor/style_names.cpp:563
+#: ../src/theme_editor/style_names.cpp:585
+#: ../src/theme_editor/style_names.cpp:633
+#: ../src/theme_editor/style_names.cpp:658
+#: ../src/theme_editor/style_names.cpp:701
 #: ../src/theme_editor/style_names_a_to_e.cpp:41
 #: ../src/theme_editor/style_names_a_to_e.cpp:70
 #: ../src/theme_editor/style_names_a_to_e.cpp:86
@@ -7014,15 +7009,15 @@ msgctxt "ThemeEditor|"
 msgid "Numbers"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:117
-#: ../src/theme_editor/style_names.cpp:145
-#: ../src/theme_editor/style_names.cpp:175
-#: ../src/theme_editor/style_names.cpp:203
-#: ../src/theme_editor/style_names.cpp:229
-#: ../src/theme_editor/style_names.cpp:256
-#: ../src/theme_editor/style_names.cpp:283
-#: ../src/theme_editor/style_names.cpp:446
-#: ../src/theme_editor/style_names.cpp:665
+#: ../src/theme_editor/style_names.cpp:118
+#: ../src/theme_editor/style_names.cpp:146
+#: ../src/theme_editor/style_names.cpp:176
+#: ../src/theme_editor/style_names.cpp:204
+#: ../src/theme_editor/style_names.cpp:230
+#: ../src/theme_editor/style_names.cpp:257
+#: ../src/theme_editor/style_names.cpp:284
+#: ../src/theme_editor/style_names.cpp:447
+#: ../src/theme_editor/style_names.cpp:666
 #: ../src/theme_editor/style_names_a_to_e.cpp:42
 #: ../src/theme_editor/style_names_a_to_e.cpp:73
 #: ../src/theme_editor/style_names_a_to_e.cpp:84
@@ -7068,12 +7063,12 @@ msgctxt "ThemeEditor|"
 msgid "Text between quotes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:118
-#: ../src/theme_editor/style_names.cpp:146
-#: ../src/theme_editor/style_names.cpp:176
-#: ../src/theme_editor/style_names.cpp:204
-#: ../src/theme_editor/style_names.cpp:284
-#: ../src/theme_editor/style_names.cpp:667
+#: ../src/theme_editor/style_names.cpp:119
+#: ../src/theme_editor/style_names.cpp:147
+#: ../src/theme_editor/style_names.cpp:177
+#: ../src/theme_editor/style_names.cpp:205
+#: ../src/theme_editor/style_names.cpp:285
+#: ../src/theme_editor/style_names.cpp:668
 #: ../src/theme_editor/style_names_a_to_e.cpp:72
 #: ../src/theme_editor/style_names_a_to_e.cpp:217
 #: ../src/theme_editor/style_names_a_to_e.cpp:312
@@ -7092,28 +7087,28 @@ msgctxt "ThemeEditor|"
 msgid "Single characters"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:99
-#: ../src/theme_editor/style_names.cpp:119
-#: ../src/theme_editor/style_names.cpp:147
-#: ../src/theme_editor/style_names.cpp:177
-#: ../src/theme_editor/style_names.cpp:205
-#: ../src/theme_editor/style_names.cpp:231
-#: ../src/theme_editor/style_names.cpp:258
-#: ../src/theme_editor/style_names.cpp:285
-#: ../src/theme_editor/style_names.cpp:319
-#: ../src/theme_editor/style_names.cpp:405
-#: ../src/theme_editor/style_names.cpp:433
-#: ../src/theme_editor/style_names.cpp:452
-#: ../src/theme_editor/style_names.cpp:469
-#: ../src/theme_editor/style_names.cpp:478
-#: ../src/theme_editor/style_names.cpp:494
-#: ../src/theme_editor/style_names.cpp:518
-#: ../src/theme_editor/style_names.cpp:538
-#: ../src/theme_editor/style_names.cpp:568
-#: ../src/theme_editor/style_names.cpp:585
-#: ../src/theme_editor/style_names.cpp:635
-#: ../src/theme_editor/style_names.cpp:668
-#: ../src/theme_editor/style_names.cpp:684
+#: ../src/theme_editor/style_names.cpp:100
+#: ../src/theme_editor/style_names.cpp:120
+#: ../src/theme_editor/style_names.cpp:148
+#: ../src/theme_editor/style_names.cpp:178
+#: ../src/theme_editor/style_names.cpp:206
+#: ../src/theme_editor/style_names.cpp:232
+#: ../src/theme_editor/style_names.cpp:259
+#: ../src/theme_editor/style_names.cpp:286
+#: ../src/theme_editor/style_names.cpp:320
+#: ../src/theme_editor/style_names.cpp:406
+#: ../src/theme_editor/style_names.cpp:434
+#: ../src/theme_editor/style_names.cpp:453
+#: ../src/theme_editor/style_names.cpp:470
+#: ../src/theme_editor/style_names.cpp:479
+#: ../src/theme_editor/style_names.cpp:495
+#: ../src/theme_editor/style_names.cpp:519
+#: ../src/theme_editor/style_names.cpp:539
+#: ../src/theme_editor/style_names.cpp:569
+#: ../src/theme_editor/style_names.cpp:586
+#: ../src/theme_editor/style_names.cpp:636
+#: ../src/theme_editor/style_names.cpp:669
+#: ../src/theme_editor/style_names.cpp:685
 #: ../src/theme_editor/style_names_a_to_e.cpp:44
 #: ../src/theme_editor/style_names_a_to_e.cpp:71
 #: ../src/theme_editor/style_names_a_to_e.cpp:91
@@ -7171,14 +7166,14 @@ msgctxt "ThemeEditor|"
 msgid "Signs and operators"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:120
-#: ../src/theme_editor/style_names.cpp:148
-#: ../src/theme_editor/style_names.cpp:178
-#: ../src/theme_editor/style_names.cpp:206
-#: ../src/theme_editor/style_names.cpp:232
-#: ../src/theme_editor/style_names.cpp:259
-#: ../src/theme_editor/style_names.cpp:286
-#: ../src/theme_editor/style_names.cpp:467
+#: ../src/theme_editor/style_names.cpp:121
+#: ../src/theme_editor/style_names.cpp:149
+#: ../src/theme_editor/style_names.cpp:179
+#: ../src/theme_editor/style_names.cpp:207
+#: ../src/theme_editor/style_names.cpp:233
+#: ../src/theme_editor/style_names.cpp:260
+#: ../src/theme_editor/style_names.cpp:287
+#: ../src/theme_editor/style_names.cpp:468
 #: ../src/theme_editor/style_names_a_to_e.cpp:45
 #: ../src/theme_editor/style_names_a_to_e.cpp:249
 #: ../src/theme_editor/style_names_a_to_e.cpp:286
@@ -7191,16 +7186,16 @@ msgctxt "ThemeEditor|"
 msgid "Text kept as it is"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:121
-#: ../src/theme_editor/style_names.cpp:149
-#: ../src/theme_editor/style_names.cpp:179
-#: ../src/theme_editor/style_names.cpp:207
-#: ../src/theme_editor/style_names.cpp:233
-#: ../src/theme_editor/style_names.cpp:260
-#: ../src/theme_editor/style_names.cpp:287
-#: ../src/theme_editor/style_names.cpp:570
-#: ../src/theme_editor/style_names.cpp:601
-#: ../src/theme_editor/style_names.cpp:704
+#: ../src/theme_editor/style_names.cpp:122
+#: ../src/theme_editor/style_names.cpp:150
+#: ../src/theme_editor/style_names.cpp:180
+#: ../src/theme_editor/style_names.cpp:208
+#: ../src/theme_editor/style_names.cpp:234
+#: ../src/theme_editor/style_names.cpp:261
+#: ../src/theme_editor/style_names.cpp:288
+#: ../src/theme_editor/style_names.cpp:571
+#: ../src/theme_editor/style_names.cpp:602
+#: ../src/theme_editor/style_names.cpp:705
 #: ../src/theme_editor/style_names_a_to_e.cpp:46
 #: ../src/theme_editor/style_names_a_to_e.cpp:250
 #: ../src/theme_editor/style_names_a_to_e.cpp:287
@@ -7213,32 +7208,32 @@ msgctxt "ThemeEditor|"
 msgid "Regular expressions"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:88
-#: ../src/theme_editor/style_names.cpp:122
-#: ../src/theme_editor/style_names.cpp:150
-#: ../src/theme_editor/style_names.cpp:180
-#: ../src/theme_editor/style_names.cpp:208
-#: ../src/theme_editor/style_names.cpp:234
-#: ../src/theme_editor/style_names.cpp:261
-#: ../src/theme_editor/style_names.cpp:288
-#: ../src/theme_editor/style_names.cpp:310
-#: ../src/theme_editor/style_names.cpp:341
-#: ../src/theme_editor/style_names.cpp:371
-#: ../src/theme_editor/style_names.cpp:409
-#: ../src/theme_editor/style_names.cpp:431
-#: ../src/theme_editor/style_names.cpp:451
-#: ../src/theme_editor/style_names.cpp:462
-#: ../src/theme_editor/style_names.cpp:479
-#: ../src/theme_editor/style_names.cpp:497
-#: ../src/theme_editor/style_names.cpp:513
-#: ../src/theme_editor/style_names.cpp:532
-#: ../src/theme_editor/style_names.cpp:551
-#: ../src/theme_editor/style_names.cpp:560
-#: ../src/theme_editor/style_names.cpp:592
-#: ../src/theme_editor/style_names.cpp:626
-#: ../src/theme_editor/style_names.cpp:653
-#: ../src/theme_editor/style_names.cpp:681
-#: ../src/theme_editor/style_names.cpp:696
+#: ../src/theme_editor/style_names.cpp:89
+#: ../src/theme_editor/style_names.cpp:123
+#: ../src/theme_editor/style_names.cpp:151
+#: ../src/theme_editor/style_names.cpp:181
+#: ../src/theme_editor/style_names.cpp:209
+#: ../src/theme_editor/style_names.cpp:235
+#: ../src/theme_editor/style_names.cpp:262
+#: ../src/theme_editor/style_names.cpp:289
+#: ../src/theme_editor/style_names.cpp:311
+#: ../src/theme_editor/style_names.cpp:342
+#: ../src/theme_editor/style_names.cpp:372
+#: ../src/theme_editor/style_names.cpp:410
+#: ../src/theme_editor/style_names.cpp:432
+#: ../src/theme_editor/style_names.cpp:452
+#: ../src/theme_editor/style_names.cpp:463
+#: ../src/theme_editor/style_names.cpp:480
+#: ../src/theme_editor/style_names.cpp:498
+#: ../src/theme_editor/style_names.cpp:514
+#: ../src/theme_editor/style_names.cpp:533
+#: ../src/theme_editor/style_names.cpp:552
+#: ../src/theme_editor/style_names.cpp:561
+#: ../src/theme_editor/style_names.cpp:593
+#: ../src/theme_editor/style_names.cpp:627
+#: ../src/theme_editor/style_names.cpp:654
+#: ../src/theme_editor/style_names.cpp:682
+#: ../src/theme_editor/style_names.cpp:697
 #: ../src/theme_editor/style_names_a_to_e.cpp:47
 #: ../src/theme_editor/style_names_a_to_e.cpp:75
 #: ../src/theme_editor/style_names_a_to_e.cpp:82
@@ -7287,16 +7282,16 @@ msgctxt "ThemeEditor|"
 msgid "Comments"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:123
-#: ../src/theme_editor/style_names.cpp:151
-#: ../src/theme_editor/style_names.cpp:181
-#: ../src/theme_editor/style_names.cpp:209
-#: ../src/theme_editor/style_names.cpp:235
-#: ../src/theme_editor/style_names.cpp:262
-#: ../src/theme_editor/style_names.cpp:289
-#: ../src/theme_editor/style_names.cpp:432
-#: ../src/theme_editor/style_names.cpp:450
-#: ../src/theme_editor/style_names.cpp:654
+#: ../src/theme_editor/style_names.cpp:124
+#: ../src/theme_editor/style_names.cpp:152
+#: ../src/theme_editor/style_names.cpp:182
+#: ../src/theme_editor/style_names.cpp:210
+#: ../src/theme_editor/style_names.cpp:236
+#: ../src/theme_editor/style_names.cpp:263
+#: ../src/theme_editor/style_names.cpp:290
+#: ../src/theme_editor/style_names.cpp:433
+#: ../src/theme_editor/style_names.cpp:451
+#: ../src/theme_editor/style_names.cpp:655
 #: ../src/theme_editor/style_names_a_to_e.cpp:48
 #: ../src/theme_editor/style_names_a_to_e.cpp:315
 #: ../src/theme_editor/style_names_a_to_e.cpp:350
@@ -7316,17 +7311,17 @@ msgctxt "ThemeEditor|"
 msgid "Comments after //"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:124
-#: ../src/theme_editor/style_names.cpp:152
-#: ../src/theme_editor/style_names.cpp:182
-#: ../src/theme_editor/style_names.cpp:210
-#: ../src/theme_editor/style_names.cpp:236
-#: ../src/theme_editor/style_names.cpp:263
-#: ../src/theme_editor/style_names.cpp:290
-#: ../src/theme_editor/style_names.cpp:481
-#: ../src/theme_editor/style_names.cpp:628
-#: ../src/theme_editor/style_names.cpp:655
-#: ../src/theme_editor/style_names.cpp:697
+#: ../src/theme_editor/style_names.cpp:125
+#: ../src/theme_editor/style_names.cpp:153
+#: ../src/theme_editor/style_names.cpp:183
+#: ../src/theme_editor/style_names.cpp:211
+#: ../src/theme_editor/style_names.cpp:237
+#: ../src/theme_editor/style_names.cpp:264
+#: ../src/theme_editor/style_names.cpp:291
+#: ../src/theme_editor/style_names.cpp:482
+#: ../src/theme_editor/style_names.cpp:629
+#: ../src/theme_editor/style_names.cpp:656
+#: ../src/theme_editor/style_names.cpp:698
 #: ../src/theme_editor/style_names_a_to_e.cpp:49
 #: ../src/theme_editor/style_names_a_to_e.cpp:253
 #: ../src/theme_editor/style_names_a_to_e.cpp:290
@@ -7341,14 +7336,14 @@ msgctxt "ThemeEditor|"
 msgid "Documentation comments"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:125
-#: ../src/theme_editor/style_names.cpp:153
-#: ../src/theme_editor/style_names.cpp:183
-#: ../src/theme_editor/style_names.cpp:211
-#: ../src/theme_editor/style_names.cpp:237
-#: ../src/theme_editor/style_names.cpp:264
-#: ../src/theme_editor/style_names.cpp:291
-#: ../src/theme_editor/style_names.cpp:656
+#: ../src/theme_editor/style_names.cpp:126
+#: ../src/theme_editor/style_names.cpp:154
+#: ../src/theme_editor/style_names.cpp:184
+#: ../src/theme_editor/style_names.cpp:212
+#: ../src/theme_editor/style_names.cpp:238
+#: ../src/theme_editor/style_names.cpp:265
+#: ../src/theme_editor/style_names.cpp:292
+#: ../src/theme_editor/style_names.cpp:657
 #: ../src/theme_editor/style_names_a_to_e.cpp:50
 #: ../src/theme_editor/style_names_a_to_e.cpp:254
 #: ../src/theme_editor/style_names_a_to_e.cpp:291
@@ -7362,14 +7357,14 @@ msgctxt "ThemeEditor|"
 msgid "Documentation comments after ///"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:126
-#: ../src/theme_editor/style_names.cpp:154
-#: ../src/theme_editor/style_names.cpp:184
-#: ../src/theme_editor/style_names.cpp:212
-#: ../src/theme_editor/style_names.cpp:238
-#: ../src/theme_editor/style_names.cpp:265
-#: ../src/theme_editor/style_names.cpp:292
-#: ../src/theme_editor/style_names.cpp:528
+#: ../src/theme_editor/style_names.cpp:127
+#: ../src/theme_editor/style_names.cpp:155
+#: ../src/theme_editor/style_names.cpp:185
+#: ../src/theme_editor/style_names.cpp:213
+#: ../src/theme_editor/style_names.cpp:239
+#: ../src/theme_editor/style_names.cpp:266
+#: ../src/theme_editor/style_names.cpp:293
+#: ../src/theme_editor/style_names.cpp:529
 #: ../src/theme_editor/style_names_a_to_e.cpp:51
 #: ../src/theme_editor/style_names_a_to_e.cpp:255
 #: ../src/theme_editor/style_names_a_to_e.cpp:292
@@ -7383,13 +7378,13 @@ msgctxt "ThemeEditor|"
 msgid "Documentation keywords"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:127
-#: ../src/theme_editor/style_names.cpp:155
-#: ../src/theme_editor/style_names.cpp:185
-#: ../src/theme_editor/style_names.cpp:213
-#: ../src/theme_editor/style_names.cpp:239
-#: ../src/theme_editor/style_names.cpp:266
-#: ../src/theme_editor/style_names.cpp:293
+#: ../src/theme_editor/style_names.cpp:128
+#: ../src/theme_editor/style_names.cpp:156
+#: ../src/theme_editor/style_names.cpp:186
+#: ../src/theme_editor/style_names.cpp:214
+#: ../src/theme_editor/style_names.cpp:240
+#: ../src/theme_editor/style_names.cpp:267
+#: ../src/theme_editor/style_names.cpp:294
 #: ../src/theme_editor/style_names_a_to_e.cpp:52
 #: ../src/theme_editor/style_names_a_to_e.cpp:256
 #: ../src/theme_editor/style_names_a_to_e.cpp:293
@@ -7402,13 +7397,13 @@ msgctxt "ThemeEditor|"
 msgid "Unknown documentation keywords"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:128
-#: ../src/theme_editor/style_names.cpp:156
-#: ../src/theme_editor/style_names.cpp:186
-#: ../src/theme_editor/style_names.cpp:222
-#: ../src/theme_editor/style_names.cpp:294
-#: ../src/theme_editor/style_names.cpp:630
-#: ../src/theme_editor/style_names.cpp:682
+#: ../src/theme_editor/style_names.cpp:129
+#: ../src/theme_editor/style_names.cpp:157
+#: ../src/theme_editor/style_names.cpp:187
+#: ../src/theme_editor/style_names.cpp:223
+#: ../src/theme_editor/style_names.cpp:295
+#: ../src/theme_editor/style_names.cpp:631
+#: ../src/theme_editor/style_names.cpp:683
 #: ../src/theme_editor/style_names_a_to_e.cpp:54
 #: ../src/theme_editor/style_names_a_to_e.cpp:141
 #: ../src/theme_editor/style_names_a_to_e.cpp:171
@@ -7431,10 +7426,10 @@ msgctxt "ThemeEditor|"
 msgid "Preprocessor lines"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:129
-#: ../src/theme_editor/style_names.cpp:157
-#: ../src/theme_editor/style_names.cpp:187
-#: ../src/theme_editor/style_names.cpp:295
+#: ../src/theme_editor/style_names.cpp:130
+#: ../src/theme_editor/style_names.cpp:158
+#: ../src/theme_editor/style_names.cpp:188
+#: ../src/theme_editor/style_names.cpp:296
 #: ../src/theme_editor/style_names_a_to_e.cpp:55
 #: ../src/theme_editor/style_names_p_to_z.cpp:173
 #: ../src/theme_editor/style_names_p_to_z.cpp:327
@@ -7442,10 +7437,10 @@ msgctxt "ThemeEditor|"
 msgid "Comments in preprocessor lines"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:130
-#: ../src/theme_editor/style_names.cpp:158
-#: ../src/theme_editor/style_names.cpp:188
-#: ../src/theme_editor/style_names.cpp:296
+#: ../src/theme_editor/style_names.cpp:131
+#: ../src/theme_editor/style_names.cpp:159
+#: ../src/theme_editor/style_names.cpp:189
+#: ../src/theme_editor/style_names.cpp:297
 #: ../src/theme_editor/style_names_a_to_e.cpp:56
 #: ../src/theme_editor/style_names_p_to_z.cpp:174
 #: ../src/theme_editor/style_names_p_to_z.cpp:328
@@ -7453,31 +7448,31 @@ msgctxt "ThemeEditor|"
 msgid "Documentation comments in preprocessor lines"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:159
-#: ../src/theme_editor/style_names.cpp:666
+#: ../src/theme_editor/style_names.cpp:160
+#: ../src/theme_editor/style_names.cpp:667
 #: ../src/theme_editor/style_names_a_to_e.cpp:322
 msgctxt "ThemeEditor|"
 msgid "Raw text between quotes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:160
+#: ../src/theme_editor/style_names.cpp:161
 msgctxt "ThemeEditor|"
 msgid "Numbers and texts with a unit"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:230
-#: ../src/theme_editor/style_names.cpp:257
-#: ../src/theme_editor/style_names.cpp:313
-#: ../src/theme_editor/style_names.cpp:344
-#: ../src/theme_editor/style_names.cpp:374
-#: ../src/theme_editor/style_names.cpp:414
-#: ../src/theme_editor/style_names.cpp:427
-#: ../src/theme_editor/style_names.cpp:477
-#: ../src/theme_editor/style_names.cpp:493
-#: ../src/theme_editor/style_names.cpp:515
-#: ../src/theme_editor/style_names.cpp:565
-#: ../src/theme_editor/style_names.cpp:593
-#: ../src/theme_editor/style_names.cpp:634
+#: ../src/theme_editor/style_names.cpp:231
+#: ../src/theme_editor/style_names.cpp:258
+#: ../src/theme_editor/style_names.cpp:314
+#: ../src/theme_editor/style_names.cpp:345
+#: ../src/theme_editor/style_names.cpp:375
+#: ../src/theme_editor/style_names.cpp:415
+#: ../src/theme_editor/style_names.cpp:428
+#: ../src/theme_editor/style_names.cpp:478
+#: ../src/theme_editor/style_names.cpp:494
+#: ../src/theme_editor/style_names.cpp:516
+#: ../src/theme_editor/style_names.cpp:566
+#: ../src/theme_editor/style_names.cpp:594
+#: ../src/theme_editor/style_names.cpp:635
 #: ../src/theme_editor/style_names_a_to_e.cpp:43
 #: ../src/theme_editor/style_names_a_to_e.cpp:125
 #: ../src/theme_editor/style_names_a_to_e.cpp:229
@@ -7504,9 +7499,9 @@ msgctxt "ThemeEditor|"
 msgid "Text between single quotes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:240
-#: ../src/theme_editor/style_names.cpp:267
-#: ../src/theme_editor/style_names.cpp:297
+#: ../src/theme_editor/style_names.cpp:241
+#: ../src/theme_editor/style_names.cpp:268
+#: ../src/theme_editor/style_names.cpp:298
 #: ../src/theme_editor/style_names_a_to_e.cpp:53
 #: ../src/theme_editor/style_names_a_to_e.cpp:228
 #: ../src/theme_editor/style_names_a_to_e.cpp:321
@@ -7517,46 +7512,46 @@ msgctxt "ThemeEditor|"
 msgid "Text between backquotes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:241
-#: ../src/theme_editor/style_names.cpp:268
+#: ../src/theme_editor/style_names.cpp:242
+#: ../src/theme_editor/style_names.cpp:269
 msgctxt "ThemeEditor|"
 msgid "Words of the browser"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:298
-#: ../src/theme_editor/style_names.cpp:322
-#: ../src/theme_editor/style_names.cpp:434
+#: ../src/theme_editor/style_names.cpp:299
+#: ../src/theme_editor/style_names.cpp:323
+#: ../src/theme_editor/style_names.cpp:435
 #: ../src/theme_editor/style_names_a_to_e.cpp:212
 #: ../src/theme_editor/style_names_f_to_o.cpp:139
 msgctxt "ThemeEditor|"
 msgid "Built-in names"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:309
-#: ../src/theme_editor/style_names.cpp:400
-#: ../src/theme_editor/style_names.cpp:444
-#: ../src/theme_editor/style_names.cpp:483
-#: ../src/theme_editor/style_names.cpp:488
-#: ../src/theme_editor/style_names.cpp:512
-#: ../src/theme_editor/style_names.cpp:558
-#: ../src/theme_editor/style_names.cpp:582
-#: ../src/theme_editor/style_names.cpp:625
-#: ../src/theme_editor/style_names.cpp:652
+#: ../src/theme_editor/style_names.cpp:310
+#: ../src/theme_editor/style_names.cpp:401
+#: ../src/theme_editor/style_names.cpp:445
+#: ../src/theme_editor/style_names.cpp:484
+#: ../src/theme_editor/style_names.cpp:489
+#: ../src/theme_editor/style_names.cpp:513
+#: ../src/theme_editor/style_names.cpp:559
+#: ../src/theme_editor/style_names.cpp:583
+#: ../src/theme_editor/style_names.cpp:626
+#: ../src/theme_editor/style_names.cpp:653
 msgctxt "ThemeEditor|"
 msgid "Spaces between words"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:312
-#: ../src/theme_editor/style_names.cpp:343
-#: ../src/theme_editor/style_names.cpp:373
-#: ../src/theme_editor/style_names.cpp:413
-#: ../src/theme_editor/style_names.cpp:424
-#: ../src/theme_editor/style_names.cpp:476
-#: ../src/theme_editor/style_names.cpp:492
-#: ../src/theme_editor/style_names.cpp:514
-#: ../src/theme_editor/style_names.cpp:564
-#: ../src/theme_editor/style_names.cpp:594
-#: ../src/theme_editor/style_names.cpp:633
+#: ../src/theme_editor/style_names.cpp:313
+#: ../src/theme_editor/style_names.cpp:344
+#: ../src/theme_editor/style_names.cpp:374
+#: ../src/theme_editor/style_names.cpp:414
+#: ../src/theme_editor/style_names.cpp:425
+#: ../src/theme_editor/style_names.cpp:477
+#: ../src/theme_editor/style_names.cpp:493
+#: ../src/theme_editor/style_names.cpp:515
+#: ../src/theme_editor/style_names.cpp:565
+#: ../src/theme_editor/style_names.cpp:595
+#: ../src/theme_editor/style_names.cpp:634
 #: ../src/theme_editor/style_names_a_to_e.cpp:116
 #: ../src/theme_editor/style_names_a_to_e.cpp:227
 #: ../src/theme_editor/style_names_a_to_e.cpp:333
@@ -7576,7 +7571,7 @@ msgctxt "ThemeEditor|"
 msgid "Text between double quotes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:315
+#: ../src/theme_editor/style_names.cpp:316
 #: ../src/theme_editor/style_names_a_to_e.cpp:334
 #: ../src/theme_editor/style_names_f_to_o.cpp:131
 #: ../src/theme_editor/style_names_f_to_o.cpp:405
@@ -7585,7 +7580,7 @@ msgctxt "ThemeEditor|"
 msgid "Text between three single quotes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:316
+#: ../src/theme_editor/style_names.cpp:317
 #: ../src/theme_editor/style_names_a_to_e.cpp:335
 #: ../src/theme_editor/style_names_f_to_o.cpp:132
 #: ../src/theme_editor/style_names_p_to_z.cpp:399
@@ -7593,8 +7588,8 @@ msgctxt "ThemeEditor|"
 msgid "Text between three double quotes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:317
-#: ../src/theme_editor/style_names.cpp:566
+#: ../src/theme_editor/style_names.cpp:318
+#: ../src/theme_editor/style_names.cpp:567
 #: ../src/theme_editor/style_names_f_to_o.cpp:133
 #: ../src/theme_editor/style_names_f_to_o.cpp:170
 #: ../src/theme_editor/style_names_f_to_o.cpp:407
@@ -7603,8 +7598,8 @@ msgctxt "ThemeEditor|"
 msgid "Names of classes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:318
-#: ../src/theme_editor/style_names.cpp:567
+#: ../src/theme_editor/style_names.cpp:319
+#: ../src/theme_editor/style_names.cpp:568
 #: ../src/theme_editor/style_names_a_to_e.cpp:187
 #: ../src/theme_editor/style_names_a_to_e.cpp:384
 #: ../src/theme_editor/style_names_f_to_o.cpp:134
@@ -7614,23 +7609,23 @@ msgctxt "ThemeEditor|"
 msgid "Names of functions"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:321
+#: ../src/theme_editor/style_names.cpp:322
 #: ../src/theme_editor/style_names_f_to_o.cpp:137
 msgctxt "ThemeEditor|"
 msgid "Comments after ##"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:323
+#: ../src/theme_editor/style_names.cpp:324
 #: ../src/theme_editor/style_names_f_to_o.cpp:414
 msgctxt "ThemeEditor|"
 msgid "Decorators"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:324
-#: ../src/theme_editor/style_names.cpp:348
-#: ../src/theme_editor/style_names.cpp:378
-#: ../src/theme_editor/style_names.cpp:415
-#: ../src/theme_editor/style_names.cpp:712
+#: ../src/theme_editor/style_names.cpp:325
+#: ../src/theme_editor/style_names.cpp:349
+#: ../src/theme_editor/style_names.cpp:379
+#: ../src/theme_editor/style_names.cpp:416
+#: ../src/theme_editor/style_names.cpp:713
 #: ../src/theme_editor/style_names_a_to_e.cpp:88
 #: ../src/theme_editor/style_names_f_to_o.cpp:117
 #: ../src/theme_editor/style_names_f_to_o.cpp:157
@@ -7639,28 +7634,28 @@ msgctxt "ThemeEditor|"
 msgid "Attributes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:325
+#: ../src/theme_editor/style_names.cpp:326
 msgctxt "ThemeEditor|"
 msgid "Formatted text between double quotes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:326
+#: ../src/theme_editor/style_names.cpp:327
 msgctxt "ThemeEditor|"
 msgid "Formatted text between single quotes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:327
+#: ../src/theme_editor/style_names.cpp:328
 msgctxt "ThemeEditor|"
 msgid "Formatted text between three single quotes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:328
+#: ../src/theme_editor/style_names.cpp:329
 msgctxt "ThemeEditor|"
 msgid "Formatted text between three double quotes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:340
-#: ../src/theme_editor/style_names.cpp:370
+#: ../src/theme_editor/style_names.cpp:341
+#: ../src/theme_editor/style_names.cpp:371
 #: ../src/theme_editor/style_names_f_to_o.cpp:285
 #: ../src/theme_editor/style_names_f_to_o.cpp:300
 #: ../src/theme_editor/style_names_f_to_o.cpp:375
@@ -7670,130 +7665,130 @@ msgctxt "ThemeEditor|"
 msgid "Text"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:345
-#: ../src/theme_editor/style_names.cpp:375
-#: ../src/theme_editor/style_names.cpp:401
-#: ../src/theme_editor/style_names.cpp:711
+#: ../src/theme_editor/style_names.cpp:346
+#: ../src/theme_editor/style_names.cpp:376
+#: ../src/theme_editor/style_names.cpp:402
+#: ../src/theme_editor/style_names.cpp:712
 #: ../src/theme_editor/style_names_a_to_e.cpp:210
 #: ../src/theme_editor/style_names_p_to_z.cpp:200
 msgctxt "ThemeEditor|"
 msgid "Tags"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:346
-#: ../src/theme_editor/style_names.cpp:376
+#: ../src/theme_editor/style_names.cpp:347
+#: ../src/theme_editor/style_names.cpp:377
 msgctxt "ThemeEditor|"
 msgid "Ends of tags"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:347
-#: ../src/theme_editor/style_names.cpp:377
+#: ../src/theme_editor/style_names.cpp:348
+#: ../src/theme_editor/style_names.cpp:378
 msgctxt "ThemeEditor|"
 msgid "Unknown tags"
-msgstr ""
-
-#: ../src/theme_editor/style_names.cpp:349
-#: ../src/theme_editor/style_names.cpp:379
-msgctxt "ThemeEditor|"
-msgid "Unknown attributes"
 msgstr ""
 
 #: ../src/theme_editor/style_names.cpp:350
 #: ../src/theme_editor/style_names.cpp:380
 msgctxt "ThemeEditor|"
-msgid "Document type: other text"
+msgid "Unknown attributes"
 msgstr ""
 
 #: ../src/theme_editor/style_names.cpp:351
 #: ../src/theme_editor/style_names.cpp:381
 msgctxt "ThemeEditor|"
-msgid "Document type: keywords"
+msgid "Document type: other text"
 msgstr ""
 
 #: ../src/theme_editor/style_names.cpp:352
 #: ../src/theme_editor/style_names.cpp:382
 msgctxt "ThemeEditor|"
-msgid "Document type: first word"
+msgid "Document type: keywords"
 msgstr ""
 
 #: ../src/theme_editor/style_names.cpp:353
 #: ../src/theme_editor/style_names.cpp:383
 msgctxt "ThemeEditor|"
-msgid "Document type: text between double quotes"
+msgid "Document type: first word"
 msgstr ""
 
 #: ../src/theme_editor/style_names.cpp:354
 #: ../src/theme_editor/style_names.cpp:384
 msgctxt "ThemeEditor|"
-msgid "Document type: text between single quotes"
+msgid "Document type: text between double quotes"
 msgstr ""
 
 #: ../src/theme_editor/style_names.cpp:355
 #: ../src/theme_editor/style_names.cpp:385
 msgctxt "ThemeEditor|"
-msgid "Document type: inner part"
+msgid "Document type: text between single quotes"
 msgstr ""
 
 #: ../src/theme_editor/style_names.cpp:356
 #: ../src/theme_editor/style_names.cpp:386
 msgctxt "ThemeEditor|"
-msgid "Text kept as it is (CDATA)"
+msgid "Document type: inner part"
 msgstr ""
 
 #: ../src/theme_editor/style_names.cpp:357
+#: ../src/theme_editor/style_names.cpp:387
+msgctxt "ThemeEditor|"
+msgid "Text kept as it is (CDATA)"
+msgstr ""
+
+#: ../src/theme_editor/style_names.cpp:358
 msgctxt "ThemeEditor|"
 msgid "Values without quotes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:358
-#: ../src/theme_editor/style_names.cpp:387
+#: ../src/theme_editor/style_names.cpp:359
+#: ../src/theme_editor/style_names.cpp:388
 msgctxt "ThemeEditor|"
 msgid "Special characters (entities)"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:367
+#: ../src/theme_editor/style_names.cpp:368
 msgctxt "ThemeEditor|"
 msgid "Comments between <%-- and --%>"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:388
+#: ../src/theme_editor/style_names.cpp:389
 msgctxt "ThemeEditor|"
 msgid "Start of the XML line"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:389
+#: ../src/theme_editor/style_names.cpp:390
 msgctxt "ThemeEditor|"
 msgid "End of the XML line"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:402
-#: ../src/theme_editor/style_names.cpp:707
+#: ../src/theme_editor/style_names.cpp:403
+#: ../src/theme_editor/style_names.cpp:708
 msgctxt "ThemeEditor|"
 msgid "Classes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:403
+#: ../src/theme_editor/style_names.cpp:404
 msgctxt "ThemeEditor|"
 msgid "Pseudo-classes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:404
+#: ../src/theme_editor/style_names.cpp:405
 msgctxt "ThemeEditor|"
 msgid "Unknown pseudo-classes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:406
+#: ../src/theme_editor/style_names.cpp:407
 msgctxt "ThemeEditor|"
 msgid "Properties"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:407
+#: ../src/theme_editor/style_names.cpp:408
 msgctxt "ThemeEditor|"
 msgid "Unknown properties"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:408
-#: ../src/theme_editor/style_names.cpp:550
+#: ../src/theme_editor/style_names.cpp:409
+#: ../src/theme_editor/style_names.cpp:551
 #: ../src/theme_editor/style_names_f_to_o.cpp:385
 #: ../src/theme_editor/style_names_p_to_z.cpp:75
 #: ../src/theme_editor/style_names_p_to_z.cpp:287
@@ -7801,43 +7796,43 @@ msgctxt "ThemeEditor|"
 msgid "Values"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:410
+#: ../src/theme_editor/style_names.cpp:411
 msgctxt "ThemeEditor|"
 msgid "Ids"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:411
+#: ../src/theme_editor/style_names.cpp:412
 msgctxt "ThemeEditor|"
 msgid "The word !important"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:412
+#: ../src/theme_editor/style_names.cpp:413
 msgctxt "ThemeEditor|"
 msgid "Rules that start with @"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:416
+#: ../src/theme_editor/style_names.cpp:417
 msgctxt "ThemeEditor|"
 msgid "Pseudo-elements"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:417
+#: ../src/theme_editor/style_names.cpp:418
 msgctxt "ThemeEditor|"
 msgid "Pseudo-elements, old way"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:418
+#: ../src/theme_editor/style_names.cpp:419
 msgctxt "ThemeEditor|"
 msgid "Words of @media"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:419
-#: ../src/theme_editor/style_names.cpp:430
-#: ../src/theme_editor/style_names.cpp:496
-#: ../src/theme_editor/style_names.cpp:517
-#: ../src/theme_editor/style_names.cpp:537
-#: ../src/theme_editor/style_names.cpp:683
-#: ../src/theme_editor/style_names.cpp:708
+#: ../src/theme_editor/style_names.cpp:420
+#: ../src/theme_editor/style_names.cpp:431
+#: ../src/theme_editor/style_names.cpp:497
+#: ../src/theme_editor/style_names.cpp:518
+#: ../src/theme_editor/style_names.cpp:538
+#: ../src/theme_editor/style_names.cpp:684
+#: ../src/theme_editor/style_names.cpp:709
 #: ../src/theme_editor/style_names_a_to_e.cpp:139
 #: ../src/theme_editor/style_names_a_to_e.cpp:232
 #: ../src/theme_editor/style_names_a_to_e.cpp:370
@@ -7850,16 +7845,16 @@ msgctxt "ThemeEditor|"
 msgid "Variables"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:422
+#: ../src/theme_editor/style_names.cpp:423
 msgctxt "ThemeEditor|"
 msgid "Start and end of PHP"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:423
-#: ../src/theme_editor/style_names.cpp:460
-#: ../src/theme_editor/style_names.cpp:531
-#: ../src/theme_editor/style_names.cpp:651
-#: ../src/theme_editor/style_names.cpp:680
+#: ../src/theme_editor/style_names.cpp:424
+#: ../src/theme_editor/style_names.cpp:461
+#: ../src/theme_editor/style_names.cpp:532
+#: ../src/theme_editor/style_names.cpp:652
+#: ../src/theme_editor/style_names.cpp:681
 #: ../src/theme_editor/style_names_a_to_e.cpp:67
 #: ../src/theme_editor/style_names_a_to_e.cpp:81
 #: ../src/theme_editor/style_names_a_to_e.cpp:94
@@ -7922,13 +7917,13 @@ msgctxt "ThemeEditor|"
 msgid "Other text"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:425
+#: ../src/theme_editor/style_names.cpp:426
 msgctxt "ThemeEditor|"
 msgid "Variables between { } in text"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:426
-#: ../src/theme_editor/style_names.cpp:608
+#: ../src/theme_editor/style_names.cpp:427
+#: ../src/theme_editor/style_names.cpp:609
 #: ../src/theme_editor/style_names_a_to_e.cpp:238
 #: ../src/theme_editor/style_names_f_to_o.cpp:391
 #: ../src/theme_editor/style_names_p_to_z.cpp:138
@@ -7936,18 +7931,18 @@ msgctxt "ThemeEditor|"
 msgid "Variables in text"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:435
+#: ../src/theme_editor/style_names.cpp:436
 msgctxt "ThemeEditor|"
 msgid "Functions, list 1"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:436
+#: ../src/theme_editor/style_names.cpp:437
 msgctxt "ThemeEditor|"
 msgid "Functions, list 2"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:337
-#: ../src/theme_editor/style_names.cpp:447
+#: ../src/theme_editor/style_names.cpp:338
+#: ../src/theme_editor/style_names.cpp:448
 #: ../src/theme_editor/style_names_a_to_e.cpp:78
 #: ../src/theme_editor/style_names_a_to_e.cpp:110
 #: ../src/theme_editor/style_names_a_to_e.cpp:127
@@ -7971,50 +7966,50 @@ msgctxt "ThemeEditor|"
 msgid "Text without an end quote"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:44
+#: ../src/theme_editor/style_names.cpp:45
 #, qt-format
 msgctxt "ThemeEditor|"
 msgid "Keywords, group %1"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:45
+#: ../src/theme_editor/style_names.cpp:46
 #, qt-format
 msgctxt "ThemeEditor|"
 msgid "Delimiter %1"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:87
+#: ../src/theme_editor/style_names.cpp:88
 msgctxt "ThemeEditor|"
 msgid "Default style"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:89
+#: ../src/theme_editor/style_names.cpp:90
 msgctxt "ThemeEditor|"
 msgid "Comment lines"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:100
+#: ../src/theme_editor/style_names.cpp:101
 msgctxt "ThemeEditor|"
 msgid "Folding in code 1"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:101
+#: ../src/theme_editor/style_names.cpp:102
 msgctxt "ThemeEditor|"
 msgid "Folding in code 2"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:102
+#: ../src/theme_editor/style_names.cpp:103
 msgctxt "ThemeEditor|"
 msgid "Folding in comments"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:448
-#: ../src/theme_editor/style_names.cpp:461
+#: ../src/theme_editor/style_names.cpp:449
+#: ../src/theme_editor/style_names.cpp:462
 msgctxt "ThemeEditor|"
 msgid "Names of properties"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:449
+#: ../src/theme_editor/style_names.cpp:450
 #: ../src/theme_editor/style_names_p_to_z.cpp:115
 #: ../src/theme_editor/style_names_p_to_z.cpp:225
 #: ../src/theme_editor/style_names_p_to_z.cpp:400
@@ -8023,30 +8018,30 @@ msgctxt "ThemeEditor|"
 msgid "Characters after a backslash"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:453
+#: ../src/theme_editor/style_names.cpp:454
 #: ../src/theme_editor/style_names_p_to_z.cpp:203
 msgctxt "ThemeEditor|"
 msgid "Web addresses"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:454
+#: ../src/theme_editor/style_names.cpp:455
 msgctxt "ThemeEditor|"
 msgid "Short web addresses"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:456
+#: ../src/theme_editor/style_names.cpp:457
 msgctxt "ThemeEditor|"
 msgid "JSON-LD keywords"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:457
-#: ../src/theme_editor/style_names.cpp:468
-#: ../src/theme_editor/style_names.cpp:489
-#: ../src/theme_editor/style_names.cpp:559
-#: ../src/theme_editor/style_names.cpp:622
-#: ../src/theme_editor/style_names.cpp:672
-#: ../src/theme_editor/style_names.cpp:686
-#: ../src/theme_editor/style_names.cpp:714
+#: ../src/theme_editor/style_names.cpp:458
+#: ../src/theme_editor/style_names.cpp:469
+#: ../src/theme_editor/style_names.cpp:490
+#: ../src/theme_editor/style_names.cpp:560
+#: ../src/theme_editor/style_names.cpp:623
+#: ../src/theme_editor/style_names.cpp:673
+#: ../src/theme_editor/style_names.cpp:687
+#: ../src/theme_editor/style_names.cpp:715
 #: ../src/theme_editor/style_names_a_to_e.cpp:76
 #: ../src/theme_editor/style_names_a_to_e.cpp:199
 #: ../src/theme_editor/style_names_a_to_e.cpp:389
@@ -8059,17 +8054,17 @@ msgctxt "ThemeEditor|"
 msgid "Errors"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:465
+#: ../src/theme_editor/style_names.cpp:466
 msgctxt "ThemeEditor|"
 msgid "References"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:466
+#: ../src/theme_editor/style_names.cpp:467
 msgctxt "ThemeEditor|"
 msgid "Start and end of a document"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:473
+#: ../src/theme_editor/style_names.cpp:474
 #: ../src/theme_editor/style_names_a_to_e.cpp:244
 #: ../src/theme_editor/style_names_a_to_e.cpp:295
 #: ../src/theme_editor/style_names_f_to_o.cpp:274
@@ -8079,8 +8074,8 @@ msgctxt "ThemeEditor|"
 msgid "Extra keywords"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:480
-#: ../src/theme_editor/style_names.cpp:627
+#: ../src/theme_editor/style_names.cpp:481
+#: ../src/theme_editor/style_names.cpp:628
 #: ../src/theme_editor/style_names_f_to_o.cpp:177
 #: ../src/theme_editor/style_names_f_to_o.cpp:345
 #: ../src/theme_editor/style_names_p_to_z.cpp:458
@@ -8088,37 +8083,37 @@ msgctxt "ThemeEditor|"
 msgid "Comments after --"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:482
+#: ../src/theme_editor/style_names.cpp:483
 msgctxt "ThemeEditor|"
 msgid "Text between q' and '"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:498
+#: ../src/theme_editor/style_names.cpp:499
 #: ../src/theme_editor/style_names_p_to_z.cpp:347
 msgctxt "ThemeEditor|"
 msgid "Variables between { }"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:499
-#: ../src/theme_editor/style_names.cpp:576
-#: ../src/theme_editor/style_names.cpp:595
+#: ../src/theme_editor/style_names.cpp:500
+#: ../src/theme_editor/style_names.cpp:577
+#: ../src/theme_editor/style_names.cpp:596
 msgctxt "ThemeEditor|"
 msgid "Commands between backquotes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:500
-#: ../src/theme_editor/style_names.cpp:604
+#: ../src/theme_editor/style_names.cpp:501
+#: ../src/theme_editor/style_names.cpp:605
 msgctxt "ThemeEditor|"
 msgid "Start and end of a block of text"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:501
+#: ../src/theme_editor/style_names.cpp:502
 msgctxt "ThemeEditor|"
 msgid "Blocks of text"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:521
-#: ../src/theme_editor/style_names.cpp:536
+#: ../src/theme_editor/style_names.cpp:522
+#: ../src/theme_editor/style_names.cpp:537
 #: ../src/theme_editor/style_names_a_to_e.cpp:230
 #: ../src/theme_editor/style_names_a_to_e.cpp:357
 #: ../src/theme_editor/style_names_a_to_e.cpp:396
@@ -8131,14 +8126,14 @@ msgctxt "ThemeEditor|"
 msgid "Commands"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:522
+#: ../src/theme_editor/style_names.cpp:523
 msgctxt "ThemeEditor|"
 msgid "Short names of commands"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:523
-#: ../src/theme_editor/style_names.cpp:636
-#: ../src/theme_editor/style_names.cpp:706
+#: ../src/theme_editor/style_names.cpp:524
+#: ../src/theme_editor/style_names.cpp:637
+#: ../src/theme_editor/style_names.cpp:707
 #: ../src/theme_editor/style_names_a_to_e.cpp:160
 #: ../src/theme_editor/style_names_a_to_e.cpp:175
 #: ../src/theme_editor/style_names_a_to_e.cpp:442
@@ -8156,26 +8151,26 @@ msgctxt "ThemeEditor|"
 msgid "Functions"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:525
+#: ../src/theme_editor/style_names.cpp:526
 msgctxt "ThemeEditor|"
 msgid "Comments between <# and #>"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:526
-#: ../src/theme_editor/style_names.cpp:606
+#: ../src/theme_editor/style_names.cpp:527
+#: ../src/theme_editor/style_names.cpp:607
 msgctxt "ThemeEditor|"
 msgid "Blocks of text between double quotes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:527
-#: ../src/theme_editor/style_names.cpp:605
+#: ../src/theme_editor/style_names.cpp:528
+#: ../src/theme_editor/style_names.cpp:606
 msgctxt "ThemeEditor|"
 msgid "Blocks of text between single quotes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:534
-#: ../src/theme_editor/style_names.cpp:644
-#: ../src/theme_editor/style_names.cpp:709
+#: ../src/theme_editor/style_names.cpp:535
+#: ../src/theme_editor/style_names.cpp:645
+#: ../src/theme_editor/style_names.cpp:710
 #: ../src/theme_editor/style_names_a_to_e.cpp:74
 #: ../src/theme_editor/style_names_a_to_e.cpp:198
 #: ../src/theme_editor/style_names_f_to_o.cpp:64
@@ -8188,37 +8183,37 @@ msgctxt "ThemeEditor|"
 msgid "Labels"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:535
+#: ../src/theme_editor/style_names.cpp:536
 msgctxt "ThemeEditor|"
 msgid "The sign @"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:539
+#: ../src/theme_editor/style_names.cpp:540
 msgctxt "ThemeEditor|"
 msgid "Text after a label"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:542
+#: ../src/theme_editor/style_names.cpp:543
 msgctxt "ThemeEditor|"
 msgid "The lines that were found"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:543
+#: ../src/theme_editor/style_names.cpp:544
 msgctxt "ThemeEditor|"
 msgid "Searches"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:544
+#: ../src/theme_editor/style_names.cpp:545
 msgctxt "ThemeEditor|"
 msgid "Files"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:546
+#: ../src/theme_editor/style_names.cpp:547
 msgctxt "ThemeEditor|"
 msgid "What was searched for"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:552
+#: ../src/theme_editor/style_names.cpp:553
 #: ../src/theme_editor/style_names_f_to_o.cpp:224
 #: ../src/theme_editor/style_names_f_to_o.cpp:387
 #: ../src/theme_editor/style_names_p_to_z.cpp:77
@@ -8226,38 +8221,38 @@ msgctxt "ThemeEditor|"
 msgid "Sections"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:553
+#: ../src/theme_editor/style_names.cpp:554
 msgctxt "ThemeEditor|"
 msgid "The sign ="
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:554
+#: ../src/theme_editor/style_names.cpp:555
 #: ../src/theme_editor/style_names_p_to_z.cpp:79
 msgctxt "ThemeEditor|"
 msgid "Default values"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:555
+#: ../src/theme_editor/style_names.cpp:556
 #: ../src/theme_editor/style_names_p_to_z.cpp:80
 #: ../src/theme_editor/style_names_p_to_z.cpp:393
 msgctxt "ThemeEditor|"
 msgid "Names of settings"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:561
-#: ../src/theme_editor/style_names.cpp:620
+#: ../src/theme_editor/style_names.cpp:562
+#: ../src/theme_editor/style_names.cpp:621
 #: ../src/theme_editor/style_names_p_to_z.cpp:130
 msgctxt "ThemeEditor|"
 msgid "Documentation"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:571
+#: ../src/theme_editor/style_names.cpp:572
 #: ../src/theme_editor/style_names_f_to_o.cpp:341
 msgctxt "ThemeEditor|"
 msgid "Global variables"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:572
+#: ../src/theme_editor/style_names.cpp:573
 #: ../src/theme_editor/style_names_f_to_o.cpp:275
 #: ../src/theme_editor/style_names_f_to_o.cpp:371
 #: ../src/theme_editor/style_names_p_to_z.cpp:251
@@ -8266,192 +8261,192 @@ msgctxt "ThemeEditor|"
 msgid "Symbols"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:573
+#: ../src/theme_editor/style_names.cpp:574
 #: ../src/theme_editor/style_names_a_to_e.cpp:385
 #: ../src/theme_editor/style_names_f_to_o.cpp:171
 msgctxt "ThemeEditor|"
 msgid "Names of modules"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:574
+#: ../src/theme_editor/style_names.cpp:575
 msgctxt "ThemeEditor|"
 msgid "Variables of an object"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:575
+#: ../src/theme_editor/style_names.cpp:576
 msgctxt "ThemeEditor|"
 msgid "Variables of a class"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:577
-#: ../src/theme_editor/style_names.cpp:619
+#: ../src/theme_editor/style_names.cpp:578
+#: ../src/theme_editor/style_names.cpp:620
 msgctxt "ThemeEditor|"
 msgid "Data at the end"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:578
+#: ../src/theme_editor/style_names.cpp:579
 msgctxt "ThemeEditor|"
 msgid "Text after %q"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:579
+#: ../src/theme_editor/style_names.cpp:580
 msgctxt "ThemeEditor|"
 msgid "Text after %Q"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:587
+#: ../src/theme_editor/style_names.cpp:588
 #: ../src/theme_editor/style_names_p_to_z.cpp:149
 msgctxt "ThemeEditor|"
 msgid "Variables: one value ($)"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:588
+#: ../src/theme_editor/style_names.cpp:589
 #: ../src/theme_editor/style_names_p_to_z.cpp:150
 msgctxt "ThemeEditor|"
 msgid "Variables: lists (@)"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:589
+#: ../src/theme_editor/style_names.cpp:590
 #: ../src/theme_editor/style_names_p_to_z.cpp:151
 msgctxt "ThemeEditor|"
 msgid "Variables: tables (%)"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:590
+#: ../src/theme_editor/style_names.cpp:591
 msgctxt "ThemeEditor|"
 msgid "Variables: symbol tables (*)"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:591
+#: ../src/theme_editor/style_names.cpp:592
 msgctxt "ThemeEditor|"
 msgid "Prototypes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:596
+#: ../src/theme_editor/style_names.cpp:597
 #: ../src/theme_editor/style_names_p_to_z.cpp:135
 msgctxt "ThemeEditor|"
 msgid "Text after q"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:597
+#: ../src/theme_editor/style_names.cpp:598
 #: ../src/theme_editor/style_names_p_to_z.cpp:136
 msgctxt "ThemeEditor|"
 msgid "Text after qq"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:598
+#: ../src/theme_editor/style_names.cpp:599
 msgctxt "ThemeEditor|"
 msgid "Commands after qx"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:599
+#: ../src/theme_editor/style_names.cpp:600
 msgctxt "ThemeEditor|"
 msgid "Regular expressions after qr"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:600
+#: ../src/theme_editor/style_names.cpp:601
 msgctxt "ThemeEditor|"
 msgid "Words after qw"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:602
+#: ../src/theme_editor/style_names.cpp:603
 msgctxt "ThemeEditor|"
 msgid "Replacements"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:603
+#: ../src/theme_editor/style_names.cpp:604
 msgctxt "ThemeEditor|"
 msgid "Translations"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:607
+#: ../src/theme_editor/style_names.cpp:608
 msgctxt "ThemeEditor|"
 msgid "Blocks of commands between backquotes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:609
+#: ../src/theme_editor/style_names.cpp:610
 #: ../src/theme_editor/style_names_p_to_z.cpp:140
 msgctxt "ThemeEditor|"
 msgid "Variables in regular expressions"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:610
+#: ../src/theme_editor/style_names.cpp:611
 msgctxt "ThemeEditor|"
 msgid "Variables in replacements"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:611
+#: ../src/theme_editor/style_names.cpp:612
 msgctxt "ThemeEditor|"
 msgid "Variables in commands"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:612
+#: ../src/theme_editor/style_names.cpp:613
 msgctxt "ThemeEditor|"
 msgid "Variables in blocks of text"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:613
+#: ../src/theme_editor/style_names.cpp:614
 msgctxt "ThemeEditor|"
 msgid "Variables in blocks of commands"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:614
+#: ../src/theme_editor/style_names.cpp:615
 msgctxt "ThemeEditor|"
 msgid "Variables in text after qq"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:615
+#: ../src/theme_editor/style_names.cpp:616
 msgctxt "ThemeEditor|"
 msgid "Variables in commands after qx"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:616
+#: ../src/theme_editor/style_names.cpp:617
 msgctxt "ThemeEditor|"
 msgid "Variables in regular expressions after qr"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:617
+#: ../src/theme_editor/style_names.cpp:618
 msgctxt "ThemeEditor|"
 msgid "Names of formats"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:618
+#: ../src/theme_editor/style_names.cpp:619
 msgctxt "ThemeEditor|"
 msgid "Formats"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:621
+#: ../src/theme_editor/style_names.cpp:622
 msgctxt "ThemeEditor|"
 msgid "Documentation kept as it is"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:629
+#: ../src/theme_editor/style_names.cpp:630
 #: ../src/theme_editor/style_names_f_to_o.cpp:192
 msgctxt "ThemeEditor|"
 msgid "Text between [[ and ]]"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:637
+#: ../src/theme_editor/style_names.cpp:638
 msgctxt "ThemeEditor|"
 msgid "Functions for text, tables and math"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:638
+#: ../src/theme_editor/style_names.cpp:639
 msgctxt "ThemeEditor|"
 msgid "Functions for files and the system"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:660
+#: ../src/theme_editor/style_names.cpp:661
 msgctxt "ThemeEditor|"
 msgid "The word Self"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:670
+#: ../src/theme_editor/style_names.cpp:671
 msgctxt "ThemeEditor|"
 msgid "Lifetimes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:671
+#: ../src/theme_editor/style_names.cpp:672
 #: ../src/theme_editor/style_names_a_to_e.cpp:136
 #: ../src/theme_editor/style_names_a_to_e.cpp:237
 #: ../src/theme_editor/style_names_a_to_e.cpp:374
@@ -8462,425 +8457,425 @@ msgctxt "ThemeEditor|"
 msgid "Macros"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:673
+#: ../src/theme_editor/style_names.cpp:674
 msgctxt "ThemeEditor|"
 msgid "Byte text between quotes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:674
+#: ../src/theme_editor/style_names.cpp:675
 msgctxt "ThemeEditor|"
 msgid "Raw byte text between quotes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:675
+#: ../src/theme_editor/style_names.cpp:676
 msgctxt "ThemeEditor|"
 msgid "Single byte characters"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:676
+#: ../src/theme_editor/style_names.cpp:677
 msgctxt "ThemeEditor|"
 msgid "C text between quotes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:677
+#: ../src/theme_editor/style_names.cpp:678
 msgctxt "ThemeEditor|"
 msgid "Raw C text between quotes"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:685
+#: ../src/theme_editor/style_names.cpp:686
 msgctxt "ThemeEditor|"
 msgid "Targets"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:695
+#: ../src/theme_editor/style_names.cpp:696
 msgctxt "ThemeEditor|"
 msgid "Normal text"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:701
+#: ../src/theme_editor/style_names.cpp:702
 msgctxt "ThemeEditor|"
 msgid "Strings"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:702
+#: ../src/theme_editor/style_names.cpp:703
 msgctxt "ThemeEditor|"
 msgid "Characters"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:705
+#: ../src/theme_editor/style_names.cpp:706
 msgctxt "ThemeEditor|"
 msgid "Operators"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:710
+#: ../src/theme_editor/style_names.cpp:711
 msgctxt "ThemeEditor|"
 msgid "Preprocessor"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:713
+#: ../src/theme_editor/style_names.cpp:714
 msgctxt "ThemeEditor|"
 msgid "Headings"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:715
+#: ../src/theme_editor/style_names.cpp:716
 msgctxt "ThemeEditor|"
 msgid "Indent guides"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:716
+#: ../src/theme_editor/style_names.cpp:717
 msgctxt "ThemeEditor|"
 msgid "Matching braces"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:717
+#: ../src/theme_editor/style_names.cpp:718
 msgctxt "ThemeEditor|"
 msgid "Braces without a match"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:547
-#: ../src/theme_editor/style_names.cpp:718
+#: ../src/theme_editor/style_names.cpp:548
+#: ../src/theme_editor/style_names.cpp:719
 msgctxt "ThemeEditor|"
 msgid "Line with the caret"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:719
+#: ../src/theme_editor/style_names.cpp:720
 msgctxt "ThemeEditor|"
 msgid "Selected text"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:720
+#: ../src/theme_editor/style_names.cpp:721
 msgctxt "ThemeEditor|"
 msgid "Selected text at more places"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:721
+#: ../src/theme_editor/style_names.cpp:722
 msgctxt "ThemeEditor|"
 msgid "Caret"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:722
+#: ../src/theme_editor/style_names.cpp:723
 msgctxt "ThemeEditor|"
 msgid "Carets at more places"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:723
+#: ../src/theme_editor/style_names.cpp:724
 msgctxt "ThemeEditor|"
 msgid "Vertical edge"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:545
-#: ../src/theme_editor/style_names.cpp:724
+#: ../src/theme_editor/style_names.cpp:546
+#: ../src/theme_editor/style_names.cpp:725
 msgctxt "ThemeEditor|"
 msgid "Line numbers"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:725
+#: ../src/theme_editor/style_names.cpp:726
 msgctxt "ThemeEditor|"
 msgid "Margin of the bookmarks"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:726
+#: ../src/theme_editor/style_names.cpp:727
 msgctxt "ThemeEditor|"
 msgid "Bookmark sign"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:727
+#: ../src/theme_editor/style_names.cpp:728
 msgctxt "ThemeEditor|"
 msgid "Arrows at hidden lines"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:728
+#: ../src/theme_editor/style_names.cpp:729
 msgctxt "ThemeEditor|"
 msgid "Line below folded lines"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:730
+#: ../src/theme_editor/style_names.cpp:731
 msgctxt "ThemeEditor|"
 msgid "Auto-Completion list"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:731
+#: ../src/theme_editor/style_names.cpp:732
 msgctxt "ThemeEditor|"
 msgid "Auto-Completion list: chosen line"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:732
+#: ../src/theme_editor/style_names.cpp:733
 msgctxt "ThemeEditor|"
 msgid "Parameter box"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:733
+#: ../src/theme_editor/style_names.cpp:734
 msgctxt "ThemeEditor|"
 msgid "Parameter box: current parameter"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:734
+#: ../src/theme_editor/style_names.cpp:735
 msgctxt "ThemeEditor|"
 msgid "Text typed with an input method"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:735
+#: ../src/theme_editor/style_names.cpp:736
 msgctxt "ThemeEditor|"
 msgid "Compare: added line"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:736
+#: ../src/theme_editor/style_names.cpp:737
 msgctxt "ThemeEditor|"
 msgid "Compare: removed line"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:737
+#: ../src/theme_editor/style_names.cpp:738
 msgctxt "ThemeEditor|"
 msgid "Compare: changed line"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:738
+#: ../src/theme_editor/style_names.cpp:739
 msgctxt "ThemeEditor|"
 msgid "Compare: changed words"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:739
+#: ../src/theme_editor/style_names.cpp:740
 msgctxt "ThemeEditor|"
 msgid "Compare: moved line"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:740
+#: ../src/theme_editor/style_names.cpp:741
 msgctxt "ThemeEditor|"
 msgid "Compare: empty space"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:741
+#: ../src/theme_editor/style_names.cpp:742
 msgctxt "ThemeEditor|"
 msgid "Margin of the change history"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:742
+#: ../src/theme_editor/style_names.cpp:743
 msgctxt "ThemeEditor|"
 msgid "Change history: changed"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:743
+#: ../src/theme_editor/style_names.cpp:744
 msgctxt "ThemeEditor|"
 msgid "Change history: partly undone"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:744
+#: ../src/theme_editor/style_names.cpp:745
 msgctxt "ThemeEditor|"
 msgid "Change history: undone"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:745
+#: ../src/theme_editor/style_names.cpp:746
 msgctxt "ThemeEditor|"
 msgid "Change history: saved"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:746
+#: ../src/theme_editor/style_names.cpp:747
 msgctxt "ThemeEditor|"
 msgid "Signs to fold"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:747
+#: ../src/theme_editor/style_names.cpp:748
 msgctxt "ThemeEditor|"
 msgid "Signs to fold, where the caret is"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:748
+#: ../src/theme_editor/style_names.cpp:749
 msgctxt "ThemeEditor|"
 msgid "Margin of the signs to fold"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:749
+#: ../src/theme_editor/style_names.cpp:750
 msgctxt "ThemeEditor|"
 msgid "Signs for spaces and tabs"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:750
+#: ../src/theme_editor/style_names.cpp:751
 msgctxt "ThemeEditor|"
 msgid "Highlighting of the same word"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:751
+#: ../src/theme_editor/style_names.cpp:752
 msgctxt "ThemeEditor|"
 msgid "Marked search results"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:752
+#: ../src/theme_editor/style_names.cpp:753
 msgctxt "ThemeEditor|"
 msgid "Find: nothing found"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:753
+#: ../src/theme_editor/style_names.cpp:754
 msgctxt "ThemeEditor|"
 msgid "Find: message"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:754
+#: ../src/theme_editor/style_names.cpp:755
 msgctxt "ThemeEditor|"
 msgid "Find: end of the text reached"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:755
+#: ../src/theme_editor/style_names.cpp:756
 msgctxt "ThemeEditor|"
 msgid "All matches while searching"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:756
+#: ../src/theme_editor/style_names.cpp:757
 msgctxt "ThemeEditor|"
 msgid "Matching tags"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:757
+#: ../src/theme_editor/style_names.cpp:758
 msgctxt "ThemeEditor|"
 msgid "Attributes of matching tags"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:758
+#: ../src/theme_editor/style_names.cpp:759
 msgctxt "ThemeEditor|"
 msgid "Current tab: line, with the focus"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:759
+#: ../src/theme_editor/style_names.cpp:760
 msgctxt "ThemeEditor|"
 msgid "Current tab: line, without the focus"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:760
+#: ../src/theme_editor/style_names.cpp:761
 msgctxt "ThemeEditor|"
 msgid "Current tab: text"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:761
+#: ../src/theme_editor/style_names.cpp:762
 msgctxt "ThemeEditor|"
 msgid "Other tabs"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:762
+#: ../src/theme_editor/style_names.cpp:763
 msgctxt "ThemeEditor|"
 msgid "Link under the mouse"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:763
+#: ../src/theme_editor/style_names.cpp:764
 msgctxt "ThemeEditor|"
 msgid "Document map"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:764
+#: ../src/theme_editor/style_names.cpp:765
 msgctxt "ThemeEditor|"
 msgid "Signs for line ends"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:765
+#: ../src/theme_editor/style_names.cpp:766
 msgctxt "ThemeEditor|"
 msgid "Signs for other characters"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:766
+#: ../src/theme_editor/style_names.cpp:767
 msgctxt "ThemeEditor|"
 msgid "One value for all styles"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:767
+#: ../src/theme_editor/style_names.cpp:768
 msgctxt "ThemeEditor|"
 msgid "Mark 1"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:768
+#: ../src/theme_editor/style_names.cpp:769
 msgctxt "ThemeEditor|"
 msgid "Tab color 1"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:769
+#: ../src/theme_editor/style_names.cpp:770
 msgctxt "ThemeEditor|"
 msgid "Tab color 1 in dark mode"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:770
+#: ../src/theme_editor/style_names.cpp:771
 msgctxt "ThemeEditor|"
 msgid "Mark 2"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:771
+#: ../src/theme_editor/style_names.cpp:772
 msgctxt "ThemeEditor|"
 msgid "Tab color 2"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:772
+#: ../src/theme_editor/style_names.cpp:773
 msgctxt "ThemeEditor|"
 msgid "Tab color 2 in dark mode"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:773
+#: ../src/theme_editor/style_names.cpp:774
 msgctxt "ThemeEditor|"
 msgid "Mark 3"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:774
+#: ../src/theme_editor/style_names.cpp:775
 msgctxt "ThemeEditor|"
 msgid "Tab color 3"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:775
+#: ../src/theme_editor/style_names.cpp:776
 msgctxt "ThemeEditor|"
 msgid "Tab color 3 in dark mode"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:776
+#: ../src/theme_editor/style_names.cpp:777
 msgctxt "ThemeEditor|"
 msgid "Mark 4"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:777
+#: ../src/theme_editor/style_names.cpp:778
 msgctxt "ThemeEditor|"
 msgid "Tab color 4"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:778
+#: ../src/theme_editor/style_names.cpp:779
 msgctxt "ThemeEditor|"
 msgid "Tab color 4 in dark mode"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:779
+#: ../src/theme_editor/style_names.cpp:780
 msgctxt "ThemeEditor|"
 msgid "Mark 5"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:780
+#: ../src/theme_editor/style_names.cpp:781
 msgctxt "ThemeEditor|"
 msgid "Tab color 5"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:781
+#: ../src/theme_editor/style_names.cpp:782
 msgctxt "ThemeEditor|"
 msgid "Tab color 5 in dark mode"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:542
-#: ../src/theme_editor/theme_page.cpp:551
-#: ../src/theme_editor/theme_page.cpp:555
+#: ../src/theme_editor/theme_page.cpp:543
+#: ../src/theme_editor/theme_page.cpp:552
+#: ../src/theme_editor/theme_page.cpp:556
 #, qt-format
 msgctxt "ThemeEditor|"
 msgid "From %1 in All languages"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:543
-#: ../src/theme_editor/theme_page.cpp:557
+#: ../src/theme_editor/theme_page.cpp:544
+#: ../src/theme_editor/theme_page.cpp:558
 msgctxt "ThemeEditor|"
 msgid "From the standard colors of Chrono Text"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:553
+#: ../src/theme_editor/theme_page.cpp:554
 #, qt-format
 msgctxt "ThemeEditor|"
 msgid "From %1"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:632
+#: ../src/theme_editor/theme_page.cpp:633
 #, qt-format
 msgctxt "ThemeEditor|"
 msgid "This theme file is damaged: %1"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:634
+#: ../src/theme_editor/theme_page.cpp:635
 msgctxt "ThemeEditor|"
 msgid "What is grey is the same for all styles, see \"All languages\"."
 msgstr ""
@@ -9013,7 +9008,7 @@ msgctxt "ThemeEditor|"
 msgid "Comments between [* and *]"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:485
+#: ../src/theme_editor/style_names.cpp:486
 #: ../src/theme_editor/style_names_a_to_e.cpp:151
 #: ../src/theme_editor/style_names_a_to_e.cpp:289
 msgctxt "ThemeEditor|"
@@ -10764,7 +10759,7 @@ msgctxt "ThemeEditor|"
 msgid "Lines across the page"
 msgstr ""
 
-#: ../src/theme_editor/style_names.cpp:729
+#: ../src/theme_editor/style_names.cpp:730
 msgctxt "ThemeEditor|"
 msgid "Links"
 msgstr ""
@@ -11210,80 +11205,80 @@ msgctxt "chrono_text::ColumnEditor|"
 msgid "Cancel"
 msgstr ""
 
-#: ../src/compare/compare_commands.cpp:177
-#: ../src/compare/compare_commands.cpp:248
-#: ../src/compare/compare_commands.cpp:276
+#: ../src/compare/compare_commands.cpp:201
+#: ../src/compare/compare_commands.cpp:272
+#: ../src/compare/compare_commands.cpp:300
 msgctxt "chrono_text::CompareCommands|"
 msgid "Compare"
 msgstr ""
 
-#: ../src/compare/compare_commands.cpp:226
+#: ../src/compare/compare_commands.cpp:250
 msgctxt "chrono_text::CompareCommands|"
 msgid "Only one file opened - nothing to compare."
 msgstr ""
 
-#: ../src/compare/compare_commands.cpp:230
+#: ../src/compare/compare_commands.cpp:254
 #, qt-format
 msgctxt "chrono_text::CompareCommands|"
 msgid "File \"%1\" can't be compared with itself."
 msgstr ""
 
-#: ../src/compare/compare_commands.cpp:241
+#: ../src/compare/compare_commands.cpp:265
 #, qt-format
 msgctxt "chrono_text::CompareCommands|"
 msgid "File \"%1\" is too large to be compared."
 msgstr ""
 
-#: ../src/compare/compare_commands.cpp:249
+#: ../src/compare/compare_commands.cpp:273
 #, qt-format
 msgctxt "chrono_text::CompareCommands|"
 msgid ""
 "The files have different encodings: %1 and %2. Only the texts are compared."
 msgstr ""
 
-#: ../src/compare/compare_commands.cpp:259
+#: ../src/compare/compare_commands.cpp:283
 #, qt-format
 msgctxt "chrono_text::CompareCommands|"
 msgid "File \"%1\" has not been modified since last Save."
 msgstr ""
 
-#: ../src/compare/compare_commands.cpp:263
+#: ../src/compare/compare_commands.cpp:287
 #, qt-format
 msgctxt "chrono_text::CompareCommands|"
 msgid "File \"%1\" has no changes against %2."
 msgstr ""
 
-#: ../src/compare/compare_commands.cpp:268
+#: ../src/compare/compare_commands.cpp:292
 #, qt-format
 msgctxt "chrono_text::CompareCommands|"
 msgid ""
 "The selected lines of \"%1\" and \"%2\" match, apart from what is ignored."
 msgstr ""
 
-#: ../src/compare/compare_commands.cpp:268
+#: ../src/compare/compare_commands.cpp:292
 #, qt-format
 msgctxt "chrono_text::CompareCommands|"
 msgid "The selected lines of \"%1\" and \"%2\" match."
 msgstr ""
 
-#: ../src/compare/compare_commands.cpp:270
+#: ../src/compare/compare_commands.cpp:294
 #, qt-format
 msgctxt "chrono_text::CompareCommands|"
 msgid "Files \"%1\" and \"%2\" match, apart from what is ignored."
 msgstr ""
 
-#: ../src/compare/compare_commands.cpp:270
+#: ../src/compare/compare_commands.cpp:294
 #, qt-format
 msgctxt "chrono_text::CompareCommands|"
 msgid "Files \"%1\" and \"%2\" match."
 msgstr ""
 
-#: ../src/compare/compare_commands.cpp:276
+#: ../src/compare/compare_commands.cpp:300
 msgctxt "chrono_text::CompareCommands|"
 msgid "Close compared files?"
 msgstr ""
 
-#: ../src/compare/compare_commands.cpp:304
+#: ../src/compare/compare_commands.cpp:336
 #, qt-format
 msgctxt "chrono_text::CompareCommands|"
 msgid "File \"%1\" has no selected lines."
@@ -11315,18 +11310,18 @@ msgctxt "chrono_text::CompareSign|"
 msgid "The text was changed after it was compared. Compare makes it new."
 msgstr ""
 
-#: ../src/compare/comparisons.cpp:266
+#: ../src/compare/comparisons.cpp:286
 #, qt-format
 msgctxt "chrono_text::Comparisons|"
 msgid "Compared with \"%1\""
 msgstr ""
 
-#: ../src/compare/comparisons.cpp:268
+#: ../src/compare/comparisons.cpp:288
 msgctxt "chrono_text::Comparisons|"
 msgid "Outdated"
 msgstr ""
 
-#: ../src/compare/comparisons.cpp:272
+#: ../src/compare/comparisons.cpp:292
 msgctxt "chrono_text::Comparisons|"
 msgid "First to compare"
 msgstr ""
@@ -11523,7 +11518,7 @@ msgctxt "chrono_text::DocumentListPanel|"
 msgid "Document List"
 msgstr ""
 
-#: ../src/document_map/document_map.cpp:137
+#: ../src/document_map/document_map.cpp:138
 msgctxt "chrono_text::DocumentMap|"
 msgid ""
 "The map is empty: the lines of this file are so long that drawing it would "
@@ -11664,12 +11659,12 @@ msgctxt "chrono_text::ExistingThemeDialog|"
 msgid "Rename"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:313
+#: ../src/documents/file_commands.cpp:315
 msgctxt "chrono_text::FileCommands|"
 msgid "Amount of files to open is too large"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:314
+#: ../src/documents/file_commands.cpp:316
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -11677,13 +11672,13 @@ msgid ""
 "Are you sure to open them?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:358
-#: ../src/documents/file_commands.cpp:363
+#: ../src/documents/file_commands.cpp:360
+#: ../src/documents/file_commands.cpp:365
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot open file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:358
+#: ../src/documents/file_commands.cpp:360
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -11691,48 +11686,48 @@ msgid ""
 "Folder \"%2\" doesn't exist."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:367
-#: ../src/documents/file_commands.cpp:375
+#: ../src/documents/file_commands.cpp:369
+#: ../src/documents/file_commands.cpp:377
 msgctxt "chrono_text::FileCommands|"
 msgid "Create new file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:368
+#: ../src/documents/file_commands.cpp:370
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "\"%1\" doesn't exist. Create it?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:375
+#: ../src/documents/file_commands.cpp:377
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot create the file \"%1\"."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:301
-#: ../src/documents/file_commands.cpp:413
-#: ../src/documents/file_commands.cpp:424
-#: ../src/documents/file_commands.cpp:503
-#: ../src/documents/file_commands.cpp:537
-#: ../src/documents/file_commands.cpp:852
-#: ../src/documents/file_commands.cpp:860
-#: ../src/documents/file_commands.cpp:973
+#: ../src/documents/file_commands.cpp:303
+#: ../src/documents/file_commands.cpp:415
+#: ../src/documents/file_commands.cpp:426
+#: ../src/documents/file_commands.cpp:505
+#: ../src/documents/file_commands.cpp:539
+#: ../src/documents/file_commands.cpp:858
+#: ../src/documents/file_commands.cpp:866
+#: ../src/documents/file_commands.cpp:979
 msgctxt "chrono_text::FileCommands|"
 msgid "ERROR"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:302
+#: ../src/documents/file_commands.cpp:304
 msgctxt "chrono_text::FileCommands|"
 msgid "These can't be opened:"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:304
+#: ../src/documents/file_commands.cpp:306
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "and %1 more"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:363
+#: ../src/documents/file_commands.cpp:365
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -11740,24 +11735,24 @@ msgid ""
 "A file can't have this name."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:391
+#: ../src/documents/file_commands.cpp:393
 msgctxt "chrono_text::FileCommands|"
 msgid "Open"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:392
+#: ../src/documents/file_commands.cpp:394
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Opening a file of %1 can take long and needs as much memory. Open it?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:411
+#: ../src/documents/file_commands.cpp:413
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "%1 (too large for the memory of this computer)"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:413
+#: ../src/documents/file_commands.cpp:415
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -11765,32 +11760,32 @@ msgid ""
 "The file is %2, and opening it needs %3 of free memory."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:424
-#: ../src/documents/file_commands.cpp:852
-#: ../src/documents/file_commands.cpp:973
+#: ../src/documents/file_commands.cpp:426
+#: ../src/documents/file_commands.cpp:858
+#: ../src/documents/file_commands.cpp:979
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot open file \"%1\"."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:443
+#: ../src/documents/file_commands.cpp:445
 msgctxt "chrono_text::FileCommands|"
 msgid "Backup"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:444
+#: ../src/documents/file_commands.cpp:446
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "The old version of the file could not be kept in \"%1\". Save anyway?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:458
-#: ../src/documents/file_commands.cpp:462
+#: ../src/documents/file_commands.cpp:460
+#: ../src/documents/file_commands.cpp:464
 msgctxt "chrono_text::FileCommands|"
 msgid "Save failed"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:458
+#: ../src/documents/file_commands.cpp:460
 msgctxt "chrono_text::FileCommands|"
 msgid ""
 "Failed to save file.\n"
@@ -11798,17 +11793,17 @@ msgid ""
 "saved."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:462
+#: ../src/documents/file_commands.cpp:464
 msgctxt "chrono_text::FileCommands|"
 msgid "Please check whether if this file is opened in another program."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:473
+#: ../src/documents/file_commands.cpp:475
 msgctxt "chrono_text::FileCommands|"
 msgid "Save Failed - File is Read-Only"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:474
+#: ../src/documents/file_commands.cpp:476
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -11817,49 +11812,49 @@ msgid ""
 "Please remove read-only then save your file."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:497
+#: ../src/documents/file_commands.cpp:499
 msgctxt "chrono_text::FileCommands|"
 msgid "Save As"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:503
-#: ../src/documents/file_commands.cpp:537
+#: ../src/documents/file_commands.cpp:505
+#: ../src/documents/file_commands.cpp:539
 msgctxt "chrono_text::FileCommands|"
 msgid "The file is already opened in Chrono Text."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:531
+#: ../src/documents/file_commands.cpp:533
 msgctxt "chrono_text::FileCommands|"
 msgid "Save a Copy As"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:555
+#: ../src/documents/file_commands.cpp:557
 msgctxt "chrono_text::FileCommands|"
 msgid "Save All"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:556
+#: ../src/documents/file_commands.cpp:558
 msgctxt "chrono_text::FileCommands|"
 msgid "Are you sure you want to save all modified files?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:673
+#: ../src/documents/file_commands.cpp:679
 msgctxt "chrono_text::FileCommands|"
 msgid "Save"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:674
+#: ../src/documents/file_commands.cpp:680
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Save file \"%1\" ?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:831
+#: ../src/documents/file_commands.cpp:837
 msgctxt "chrono_text::FileCommands|"
 msgid "Reload"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:834
+#: ../src/documents/file_commands.cpp:840
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -11869,7 +11864,7 @@ msgid ""
 "Do you want to reload it and lose the changes made in Chrono Text?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:838
+#: ../src/documents/file_commands.cpp:844
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -11879,7 +11874,7 @@ msgid ""
 "Do you want to reload it?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:860
+#: ../src/documents/file_commands.cpp:866
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -11887,12 +11882,12 @@ msgid ""
 "read it."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:937
+#: ../src/documents/file_commands.cpp:943
 msgctxt "chrono_text::FileCommands|"
 msgid "Keep non existing file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:938
+#: ../src/documents/file_commands.cpp:944
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -12746,47 +12741,47 @@ msgctxt "chrono_text::GoToWindow|"
 msgid "Cancel"
 msgstr ""
 
-#: ../src/search/incremental_bar.cpp:83
+#: ../src/search/incremental_bar.cpp:85
 msgctxt "chrono_text::IncrementalBar|"
 msgid "Close"
 msgstr ""
 
-#: ../src/search/incremental_bar.cpp:84 ../src/search/incremental_bar.cpp:193
+#: ../src/search/incremental_bar.cpp:86 ../src/search/incremental_bar.cpp:195
 msgctxt "chrono_text::IncrementalBar|"
 msgid "Move this bar to the bottom"
 msgstr ""
 
-#: ../src/search/incremental_bar.cpp:84 ../src/search/incremental_bar.cpp:193
+#: ../src/search/incremental_bar.cpp:86 ../src/search/incremental_bar.cpp:195
 msgctxt "chrono_text::IncrementalBar|"
 msgid "Move this bar to the top"
 msgstr ""
 
-#: ../src/search/incremental_bar.cpp:85
+#: ../src/search/incremental_bar.cpp:87
 msgctxt "chrono_text::IncrementalBar|"
 msgid "Previous match"
 msgstr ""
 
-#: ../src/search/incremental_bar.cpp:86
+#: ../src/search/incremental_bar.cpp:88
 msgctxt "chrono_text::IncrementalBar|"
 msgid "Next match"
 msgstr ""
 
-#: ../src/search/incremental_bar.cpp:100
+#: ../src/search/incremental_bar.cpp:102
 msgctxt "chrono_text::IncrementalBar|"
 msgid "Find:"
 msgstr ""
 
-#: ../src/search/incremental_bar.cpp:101
+#: ../src/search/incremental_bar.cpp:103
 msgctxt "chrono_text::IncrementalBar|"
 msgid "Match case"
 msgstr ""
 
-#: ../src/search/incremental_bar.cpp:102
+#: ../src/search/incremental_bar.cpp:104
 msgctxt "chrono_text::IncrementalBar|"
 msgid "Highlight all"
 msgstr ""
 
-#: ../src/search/incremental_bar.cpp:103
+#: ../src/search/incremental_bar.cpp:105
 msgctxt "chrono_text::IncrementalBar|"
 msgid "Count"
 msgstr ""
@@ -12807,12 +12802,12 @@ msgctxt "chrono_text::IncrementalSearch|"
 msgid "Phrase not found"
 msgstr ""
 
-#: ../src/tabs/instance_tabs.cpp:262
+#: ../src/tabs/instance_tabs.cpp:263
 msgctxt "chrono_text::InstanceTabs|"
 msgid "A new instance of Chrono Text can't be started."
 msgstr ""
 
-#: ../src/tabs/instance_tabs.cpp:408
+#: ../src/tabs/instance_tabs.cpp:409
 #, qt-format
 msgctxt "chrono_text::InstanceTabs|"
 msgid "%1 is open here with changes of its own."
@@ -12823,17 +12818,17 @@ msgctxt "chrono_text::KeyRows|"
 msgid "no key"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:174
+#: ../src/keyboard_commands.cpp:171
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Search settings"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:175
+#: ../src/keyboard_commands.cpp:172
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Previous section"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:176
+#: ../src/keyboard_commands.cpp:173
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Next section"
 msgstr ""
@@ -12848,8 +12843,8 @@ msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings windows"
 msgstr ""
 
-#: ../src/import_export/shortcuts_file.cpp:246
-#: ../src/keyboard_commands.cpp:284 ../src/keyboard_commands.cpp:401
+#: ../src/import_export/shortcuts_file.cpp:247
+#: ../src/keyboard_commands.cpp:284 ../src/keyboard_commands.cpp:398
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom"
 msgstr ""
@@ -12879,27 +12874,27 @@ msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings menu"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:401
+#: ../src/keyboard_commands.cpp:398
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Add Shortcut"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:401
+#: ../src/keyboard_commands.cpp:398
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:401
+#: ../src/keyboard_commands.cpp:398
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Change this text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:401
+#: ../src/keyboard_commands.cpp:398
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Delete this text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:477
+#: ../src/keyboard_commands.cpp:474
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Keyboard Shortcuts"
 msgstr ""
@@ -13481,24 +13476,24 @@ msgctxt "chrono_text::ParameterBox|"
 msgid "%1 of %2"
 msgstr ""
 
-#: ../src/preferences.cpp:228
+#: ../src/preferences.cpp:229
 msgctxt "chrono_text::Preferences|"
 msgid "Imported settings"
 msgstr ""
 
-#: ../src/preferences.cpp:228
+#: ../src/preferences.cpp:229
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "You imported settings that are not saved yet. Save them before the Theme "
 "Editor opens?"
 msgstr ""
 
-#: ../src/preferences.cpp:227
+#: ../src/preferences.cpp:228
 msgctxt "chrono_text::Preferences|"
 msgid "Save"
 msgstr ""
 
-#: ../src/preferences.cpp:531
+#: ../src/preferences.cpp:532
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "Every setting will be deleted, your keyboard shortcuts, custom texts, "
@@ -13566,19 +13561,19 @@ msgctxt "chrono_text::PrintCommands|"
 msgid "The text has no such page: it has %1."
 msgstr ""
 
-#: ../src/edit_commands/read_only_commands.cpp:120
 #: ../src/edit_commands/read_only_commands.cpp:122
+#: ../src/edit_commands/read_only_commands.cpp:124
 msgctxt "chrono_text::ReadOnlyCommands|"
 msgid "Read-Only Permission"
 msgstr ""
 
-#: ../src/edit_commands/read_only_commands.cpp:120
+#: ../src/edit_commands/read_only_commands.cpp:122
 #, qt-format
 msgctxt "chrono_text::ReadOnlyCommands|"
 msgid "The permission of \"%1\" can't be changed: %2."
 msgstr ""
 
-#: ../src/edit_commands/read_only_commands.cpp:122
+#: ../src/edit_commands/read_only_commands.cpp:124
 #, qt-format
 msgctxt "chrono_text::ReadOnlyCommands|"
 msgid "\"%1\" still can't be written. It may be on a drive that is read-only."
@@ -13905,59 +13900,59 @@ msgctxt "chrono_text::SearchProgressWindow|"
 msgid "Cancel"
 msgstr ""
 
-#: ../src/sessions/session_commands.cpp:77
+#: ../src/sessions/session_commands.cpp:78
 #, qt-format
 msgctxt "chrono_text::SessionCommands|"
 msgid "and %1 more"
 msgstr ""
 
-#: ../src/sessions/session_commands.cpp:161
+#: ../src/sessions/session_commands.cpp:162
 msgctxt "chrono_text::SessionCommands|"
 msgid "These files can't be opened, or aren't there any more:"
 msgstr ""
 
-#: ../src/sessions/session_commands.cpp:198
+#: ../src/sessions/session_commands.cpp:199
 msgctxt "chrono_text::SessionCommands|"
 msgid "Load Session"
 msgstr ""
 
-#: ../src/sessions/session_commands.cpp:201
+#: ../src/sessions/session_commands.cpp:202
 #, qt-format
 msgctxt "chrono_text::SessionCommands|"
 msgid "\"%1\" can't be opened."
 msgstr ""
 
-#: ../src/sessions/session_commands.cpp:206
+#: ../src/sessions/session_commands.cpp:207
 #, qt-format
 msgctxt "chrono_text::SessionCommands|"
 msgid "\"%1\" isn't a session file, or it is damaged."
 msgstr ""
 
-#: ../src/sessions/session_commands.cpp:326
-#: ../src/sessions/session_commands.cpp:354
+#: ../src/sessions/session_commands.cpp:327
+#: ../src/sessions/session_commands.cpp:355
 msgctxt "chrono_text::SessionCommands|"
 msgid "Save Session"
 msgstr ""
 
-#: ../src/sessions/session_commands.cpp:335
+#: ../src/sessions/session_commands.cpp:336
 msgctxt "chrono_text::SessionCommands|"
 msgid "The session is saved without these tabs, because they have no file:"
 msgstr ""
 
-#: ../src/sessions/session_commands.cpp:338
-#: ../src/sessions/session_commands.cpp:359
+#: ../src/sessions/session_commands.cpp:339
+#: ../src/sessions/session_commands.cpp:360
 msgctxt "chrono_text::SessionCommands|"
 msgid "The disk is full: the session is not saved."
 msgstr ""
 
-#: ../src/sessions/session_commands.cpp:341
-#: ../src/sessions/session_commands.cpp:362
+#: ../src/sessions/session_commands.cpp:342
+#: ../src/sessions/session_commands.cpp:363
 #, qt-format
 msgctxt "chrono_text::SessionCommands|"
 msgid "\"%1\" can't be written: the session is not saved."
 msgstr ""
 
-#: ../src/sessions/session_commands.cpp:379
+#: ../src/sessions/session_commands.cpp:380
 msgctxt "chrono_text::SessionCommands|"
 msgid "Restore Previous Session"
 msgstr ""
@@ -14376,7 +14371,7 @@ msgctxt "chrono_text::ThemeNameDialog|"
 msgid "There is already a theme with this name."
 msgstr ""
 
-#: ../src/theme_editor/theme_sample.cpp:688
+#: ../src/theme_editor/theme_sample.cpp:689
 #, qt-format
 msgctxt "chrono_text::ThemeSample|"
 msgid "This belongs to %1"
@@ -14433,7 +14428,7 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/view/window_modes.cpp:252
+#: ../src/view/window_modes.cpp:272
 msgctxt "chrono_text::WindowModes|"
 msgid "Back to the window (Esc)"
 msgstr ""

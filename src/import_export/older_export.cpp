@@ -33,15 +33,18 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// older_export.cpp 2.0.187
+// older_export.cpp 2.0.202
 
 // --- Version history ----------------------------------------------------
+// v2.0.202: The setting "recent-submenu" is gone
 // v2.0.187: Initial release: the files of Export of older versions, from the settings pages
 
 namespace chrono_text {
 
 namespace {
 
+// The recent files are always in their submenu now; the value isn't told as a skipped setting.
+const QString recentSubmenu = QStringLiteral("files/recent-submenu");
 const QString themesGroup = QStringLiteral("themes/");
 const QString inOtherBytes = QStringLiteral("base64:");  // before a text that is no UTF-8
 
@@ -74,6 +77,7 @@ void update(chrono::ExportFile &file)
     QVariantMap settings = file.settings(program).toVariantMap();
     if (settings.isEmpty())
         return;
+    settings.remove(recentSubmenu);
     nameThemeFiles(settings);
     QVariantMap shortcuts;
     QJsonObject themes = file.editorThemes();

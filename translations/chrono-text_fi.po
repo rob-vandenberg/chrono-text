@@ -2487,8 +2487,8 @@ msgstr "Tyhjennä viimeisimpien tiedostojen luettelo"
 
 #: ../src/documents/recent_files_menu.cpp:84
 msgctxt "Menu|"
-msgid "Recent Files"
-msgstr "Viimeisimmät tiedostot"
+msgid "Open Recent Files..."
+msgstr "Avaa viimeisimmät tiedostot..."
 
 #: ../src/menus/language_menu.cpp:32
 msgctxt "Menu|"
@@ -4858,11 +4858,6 @@ msgstr "Muista enintään:"
 msgctxt "Settings|"
 msgid "files"
 msgstr "tiedostoa"
-
-#: ../src/settings_pages/recent_files_page.cpp:41
-msgctxt "Settings|"
-msgid "In a submenu"
-msgstr "Alivalikossa"
 
 #: ../src/settings_pages/recent_files_page.cpp:42
 msgctxt "Settings|"

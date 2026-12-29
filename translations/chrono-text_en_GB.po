@@ -2485,8 +2485,8 @@ msgstr "Empty Recent Files List"
 
 #: ../src/documents/recent_files_menu.cpp:84
 msgctxt "Menu|"
-msgid "Recent Files"
-msgstr "Recent Files"
+msgid "Open Recent Files..."
+msgstr "Open Recent Files..."
 
 #: ../src/menus/language_menu.cpp:32
 msgctxt "Menu|"
@@ -4858,11 +4858,6 @@ msgstr "Remember at most:"
 msgctxt "Settings|"
 msgid "files"
 msgstr "files"
-
-#: ../src/settings_pages/recent_files_page.cpp:41
-msgctxt "Settings|"
-msgid "In a submenu"
-msgstr "In a submenu"
 
 #: ../src/settings_pages/recent_files_page.cpp:42
 msgctxt "Settings|"

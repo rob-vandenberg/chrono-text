@@ -970,3 +970,7 @@ Library 7.1.114: a window opens in exactly the same place, also when the compute
 ## 2.0.201 (29 December 2026)
 
 After Full Screen, Distraction Free and Post-It the window comes back in exactly the same place, also on a busy computer and when one mode follows another at once. The place was asked of Qt's widget, which on X11 can answer from before the title bar was there; after Post-It the window stood a title bar too low. The program now asks the window itself, and keeps the place it knows while the window is still on its way back. `test_place_after_modes_x11` checks it with a real KWin on a closed screen, with a title bar that is told late.
+
+## 2.0.202 (29 December 2026)
+
+The File menu is shorter: the recent files are always in the submenu Open Recent Files..., directly below Open..., with Restore Recent Closed File, Open All Recent Files and Empty Recent Files List. The tick box "In a submenu" and its setting are gone; the import of a settings file of an older version leaves the value out without a word. The commands keep their names ("File/..."), so every shortcut and every set of shortcuts finds them. `test_settings_of_files` checks the menu.
