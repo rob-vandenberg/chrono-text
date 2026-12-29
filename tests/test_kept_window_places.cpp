@@ -39,6 +39,7 @@
 #include <QTabWidget>
 #include <QTimer>
 #include <QToolButton>
+#include <QWindow>
 #include <QtTest>
 #ifndef Q_OS_WIN
 #include <QPrintDialog>
@@ -48,9 +49,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// test_kept_window_places.cpp 2.0.196
+// test_kept_window_places.cpp 2.0.199
 
 // --- Version history ----------------------------------------------------
+// v2.0.199: Asks the window itself for its frame, which comes late on a busy computer
 // v2.0.196: The Theme Editor asks first for which program a theme is exported
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.180: Initial release
@@ -114,19 +116,26 @@ bool hasWindowManager()
     return QGuiApplication::platformName() == QLatin1String("wayland") || QGuiApplication::platformName() == QLatin1String("xcb");
 }
 
-QRect shownPlace(const QDialog &dialog)
+// With its title bar. The window is asked, not the widget: that one keeps the first answer it got, also one of before the title bar was there.
+QRect frameOf(const QWidget &window)
 {
-    return {hasPlaces() ? dialog.pos() : QPoint(), dialog.size()};
+    return window.windowHandle()->frameGeometry();
 }
 
-// It is on the screen and has the keyboard.
+QRect shownPlace(const QDialog &dialog)
+{
+    return {hasPlaces() ? frameOf(dialog).topLeft() : QPoint(), dialog.size()};
+}
+
+// It is on the screen, has the keyboard, and on X11 its title bar, which the window manager makes in its own time.
 void settle(QWidget &window)
 {
     QVERIFY(QTest::qWaitForWindowExposed(&window));
     QVERIFY(QTest::qWaitForWindowActive(&window));
+    if (QGuiApplication::platformName() == QLatin1String("xcb"))
+        QTRY_VERIFY(window.windowHandle()->frameMargins().top() > 0);
     QCoreApplication::processEvents();
 }
-
 // Gives it another size and place, as the user does, and tells them.
 QRect change(QDialog &dialog, QSize size, QPoint place)
 {
@@ -256,18 +265,17 @@ void TestKeptWindowPlaces::everyWindowComesBackAfterARestart()
 {
     QFETCH(int, way);
     const QString kind = QString::fromLatin1(QTest::currentDataTag());
-    QPoint middle;
     QRect left;
     visit(kind, [&](QDialog &dialog) {
-        middle = dialog.frameGeometry().center();
+        // The first time in the middle of the main window, also from another window. Give or take a title bar.
+        constexpr int near = 20;
+        const auto distance = [&] { return (frameOf(dialog).center() - frameOf(*m_window).center()).manhattanLength(); };
+        if (hasPlaces())
+            QTRY_VERIFY2(distance() <= near, qPrintable(QString::number(distance())));
         left = QRect(hasPlaces() ? QPoint(70, 50) : QPoint(), dialog.minimumSize() == dialog.maximumSize() ? dialog.size() : dialog.size() + QSize(60, 40));
         if (!hasWindowManager())
             QCOMPARE(change(dialog, left.size(), left.topLeft()), left);
     }, static_cast<Way>(way));
-    // The first time in the middle of the main window, also from another window. Give or take a title bar.
-    constexpr int near = 20;
-    if (hasPlaces())
-        QVERIFY2((middle - m_window->frameGeometry().center()).manhattanLength() <= near, qPrintable(QStringLiteral("%1,%2").arg(middle.x()).arg(middle.y())));
     if (hasWindowManager()) {
         // It answers a change from within in its own time, so there the kept values are written here: what counts is how the window opens.
         const QString place = kind == "import" ? QString("settings-window/import-place") : "window-places/" + kind;
@@ -277,7 +285,10 @@ void TestKeptWindowPlaces::everyWindowComesBackAfterARestart()
     }
     restart();
     QRect again;
-    visit(kind, [&](QDialog &dialog) { again = shownPlace(dialog); });
+    visit(kind, [&](QDialog &dialog) {
+        QTRY_COMPARE(shownPlace(dialog), left);
+        again = shownPlace(dialog);
+    });
     qInfo().noquote() << kind << "left at" << left << "after the restart at" << again;
     QCOMPARE(again, left);
 }

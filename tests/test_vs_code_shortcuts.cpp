@@ -32,6 +32,7 @@
 #include "preferences.h"
 #include "settings/appearance.h"
 #include "settings/settings_folder.h"
+#include "us_keyboard.h"
 #include "chrono/sections_window/pages/c_shortcuts_window.h"
 
 #include <ScintillaEditBase.h>
@@ -54,9 +55,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_vs_code_shortcuts.cpp 2.0.193
+// test_vs_code_shortcuts.cpp 2.0.199
 
 // --- Version history ----------------------------------------------------
+// v2.0.199: A shortcut with Shift and a sign is kept by its key: Ctrl+Shift+8 (D-014)
 // v2.0.193: Three files with shortcuts for Import... in Keyboard Shortcuts
 // v2.0.187: One import and one export for every Chrono program
 // v1.2.172: Also runs on Windows
@@ -249,7 +251,7 @@ void TestVsCodeShortcuts::theKeys_data()
     QTest::newRow("letter alone") << "ctrl+k s" << "Ctrl+K,S";
     QTest::newRow("sign") << "ctrl+," << "Ctrl+,";
     QTest::newRow("sign with Shift") << "ctrl+shift+=" << "Ctrl+Shift+=";
-    QTest::newRow("second with Shift") << "ctrl+k shift+1" << "Ctrl+K,Shift+!";
+    QTest::newRow("second with Shift") << "ctrl+k shift+1" << "Ctrl+K,Shift+1";
     QTest::newRow("minus") << "ctrl+-" << "Ctrl+-";
     QTest::newRow("number pad") << "ctrl+numpad_add" << "Ctrl+Num++";
     QTest::newRow("number of the pad") << "ctrl+numpad0" << "Ctrl+Num+0";
@@ -575,6 +577,7 @@ int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
     setUpApplication();
+    useUsKeyboard();
     TestVsCodeShortcuts test;
     return QTest::qExec(&test, argc, argv);
 }

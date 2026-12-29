@@ -15,3 +15,4 @@ Every design decision approved by the owner, one file per decision in `decisions
 11. [D-011](decisions/D-011.md) The Theme Editor asks first for which program a theme is exported (27 December 2026).
 12. [D-012](decisions/D-012.md) User Defined Languages, with their colors in the themes (27 December 2026).
 13. [D-013](decisions/D-013.md) Compare, with empty space that is only on the screen (28 December 2026).
+14. [D-014](decisions/D-014.md) A shortcut with Shift and a sign is kept by its key (29 December 2026).

@@ -21,9 +21,10 @@
 
 #include <algorithm>
 // --- Version ------------------------------------------------------------
-// edited_macros.cpp 0.2.111
+// edited_macros.cpp 2.0.199
 
 // --- Version history ----------------------------------------------------
+// v2.0.199: A shortcut with Shift and a sign is kept by its key: Ctrl+Shift+8 (D-014)
 // v0.2.111: The name of a command with its menu
 // v0.2.110: A macro has one key
 // v0.2.109: Finds a wrong regular expression, and holds the last recording
@@ -233,11 +234,6 @@ QString EditedMacros::messageTitle() const
 QString EditedMacros::fullName(const Action &action) const
 {
     return m_commands.fullName(action);
-}
-
-bool EditedMacros::isSameKey(const QKeySequence &a, const QKeySequence &b) const
-{
-    return m_commands.isSameKey(a, b);
 }
 
 bool EditedMacros::hasOneKey(const QString &id) const

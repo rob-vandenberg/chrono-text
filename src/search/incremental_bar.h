@@ -26,15 +26,17 @@
 class QAction;
 class QBoxLayout;
 class QCheckBox;
+class QKeyEvent;
 class QLabel;
 class QLineEdit;
 class QSettings;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// incremental_bar.h 0.2.103
+// incremental_bar.h 2.0.199
 
 // --- Version history ----------------------------------------------------
+// v2.0.199: A shortcut with Shift and a sign is kept by its key: Ctrl+Shift+8 (D-014)
 // v0.2.103: Shortcuts of two keys in a row
 // v0.2.69: Initial release
 
@@ -96,7 +98,7 @@ private:
     void arrange();
     // The command whose key this is; null for another key.
     QAction *commandOf(const QKeySequence &keys) const;
-
+    QAction *commandOf(const QKeyEvent &press) const;
     QAction *m_next;
     QAction *m_previous;
     QToolButton *m_close;

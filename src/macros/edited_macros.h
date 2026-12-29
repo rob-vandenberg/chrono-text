@@ -23,9 +23,10 @@
 #include <QList>
 #include <QString>
 // --- Version ------------------------------------------------------------
-// edited_macros.h 1.0.133
+// edited_macros.h 2.0.199
 
 // --- Version history ----------------------------------------------------
+// v2.0.199: A shortcut with Shift and a sign is kept by its key: Ctrl+Shift+8 (D-014)
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.111: The name of a command with its menu
 // v0.2.110: A macro has one key
@@ -69,7 +70,6 @@ public:
     bool isReserved(const QString &id, const QKeySequence &key) const override;
     QString messageTitle() const override;
     QString fullName(const Action &action) const override;
-    bool isSameKey(const QKeySequence &a, const QKeySequence &b) const override;
     bool mayShareKey(const QString &a, const QString &b) const override;
     bool hasOneKey(const QString &id) const override;
 

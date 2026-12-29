@@ -1,7 +1,7 @@
 #include "text_area_keys.h"
 
 #include "chrono/sections_window/c_key_pairs.h"
-
+#include "chrono/sections_window/c_keyboard_layout.h"
 #include <Scintilla.h>
 #include <ScintillaEditBase.h>
 
@@ -12,9 +12,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// text_area_keys.cpp 1.0.133
+// text_area_keys.cpp 2.0.199
 
 // --- Version history ----------------------------------------------------
+// v2.0.199: A shortcut with Shift and a sign is kept by its key: Ctrl+Shift+8 (D-014)
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.120: A key of the number pad never runs the command of the key of the main row
 // v0.2.106: Says which command a key runs, and runs a command in a given text area
@@ -159,15 +160,6 @@ std::optional<int> scintillaKey(Qt::Key key)
     }
 }
 
-// With Shift held, Qt reports the shifted character of these keys of the US layout.
-int shifted(int key)
-{
-    static const QByteArray without = "`1234567890-=[]\\;',./";
-    static const QByteArray with = "~!@#$%^&*()_+{}|:\"<>?";
-    const qsizetype place = key < 0x80 ? without.indexOf(static_cast<char>(key)) : -1;
-    return place < 0 ? 0 : with[place];
-}
-
 // The key of the number pad and Shift+Tab have names of their own in Qt.
 Qt::Key withOneName(Qt::Key key)
 {
@@ -205,6 +197,8 @@ public:
     {
         if (m_coming)
             return *m_coming;
+        if (const int message = commandOfSign(press); message != 0)
+            return message;
         if (const auto found = m_commands.find(press.keyCombination().toCombined()); found != m_commands.end())
             return found->second;
         if (CKeyPairs::isNumberPadKey(press.keyCombination()) && press.modifiers() != Qt::KeypadModifier)
@@ -234,15 +228,35 @@ protected:
             event->accept();
             return true;
         }
-        const auto found = m_commands.find(static_cast<QKeyEvent *>(event)->keyCombination().toCombined());
-        if (found == m_commands.end())
+        const auto &press = *static_cast<QKeyEvent *>(event);
+        int message = commandOfSign(press);
+        if (const auto found = m_commands.find(press.keyCombination().toCombined()); message == 0 && found != m_commands.end())
+            message = found->second;
+        if (message == 0)
             return false;
-        m_textArea->send(static_cast<unsigned int>(found->second));
+        m_textArea->send(static_cast<unsigned int>(message));
         event->accept();
         return true;
     }
 
 private:
+    // With Shift held, Qt tells the sign on the key, "}", while the shortcut has the key itself, "]". 0: none, or not such a key.
+    int commandOfSign(const QKeyEvent &press) const
+    {
+        if (!CKeyboardLayout::isSign(press.key()) || !press.modifiers().testFlag(Qt::ShiftModifier) || press.modifiers().testFlag(Qt::KeypadModifier))
+            return 0;
+        for (const QKeyCombination each : CKeyPairs::waysToWrite(press)) {
+            if (const auto found = m_commands.find(each.toCombined()); found != m_commands.end())
+                return found->second;
+            const std::optional<int> key = scintillaKey(each.key());
+            if (!key || each.keyboardModifiers().testFlag(Qt::MetaModifier))
+                continue;
+            if (const auto found = m_inTable.find(inTable(*key, each.keyboardModifiers())); found != m_inTable.end())
+                return found->second;
+        }
+        return 0;
+    }
+
     ScintillaEditBase *m_textArea;
     std::map<int, int> m_commands;
     std::map<int, int> m_inTable;
@@ -284,13 +298,8 @@ void assign(ScintillaEditBase *textArea, OtherKeys *others)
                 others->add(key, message);
                 continue;
             }
-            const auto give = [&](int named) {
-                textArea->send(SCI_ASSIGNCMDKEY, static_cast<uptr_t>(inTable(named, modifiers)), message);
-                others->addInTable(inTable(named, modifiers), message);
-            };
-            give(*own);
-            if (const int second = shifted(*own); second != 0 && modifiers.testFlag(Qt::ShiftModifier))
-                give(second);
+            textArea->send(SCI_ASSIGNCMDKEY, static_cast<uptr_t>(inTable(*own, modifiers)), message);
+            others->addInTable(inTable(*own, modifiers), message);
         }
     }
 }

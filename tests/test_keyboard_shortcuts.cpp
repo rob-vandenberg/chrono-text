@@ -24,6 +24,7 @@
 #include "keyboard_commands.h"
 #include "main_window.h"
 #include "menu_table.h"
+#include "us_keyboard.h"
 #include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
 
 #include <ScintillaEditBase.h>
@@ -42,9 +43,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_keyboard_shortcuts.cpp 2.0.194
+// test_keyboard_shortcuts.cpp 2.0.199
 
 // --- Version history ----------------------------------------------------
+// v2.0.199: A shortcut with Shift and a sign is kept by its key: Ctrl+Shift+8 (D-014)
 // v2.0.194: Ctrl+Shift+R starts and stops recording (D-009)
 // v1.2.156: The boxes are a CDialogBox
 // v1.0.133: Uses the Chrono C++ library
@@ -145,7 +147,11 @@ class TestKeyboardShortcuts : public QObject
     Q_OBJECT
 
 private slots:
-    void initTestCase() { setUpApplication(); }
+    void initTestCase()
+    {
+        setUpApplication();
+        useUsKeyboard();
+    }
     void init();
     void cleanup();
 

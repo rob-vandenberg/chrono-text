@@ -22,9 +22,10 @@
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// keybinding_keys.cpp 0.2.104
+// keybinding_keys.cpp 2.0.199
 
 // --- Version history ----------------------------------------------------
+// v2.0.199: A shortcut with Shift and a sign is kept by its key: Ctrl+Shift+8 (D-014)
 // v0.2.104: Initial release
 
 namespace chrono_text {
@@ -88,16 +89,6 @@ std::optional<QKeyCombination> oneKey(const QString &text)
     return key ? std::optional(QKeyCombination::fromCombined(*key | static_cast<int>(modifiers.toInt()))) : std::nullopt;
 }
 
-// With Shift held, the keyboard gives the other character of the key, and that is what two keys in a row are compared with.
-QKeyCombination asPressed(QKeyCombination key)
-{
-    static const QString without = QStringLiteral("`1234567890-=[]\\;',./");
-    static const QString with = QStringLiteral("~!@#$%^&*()_+{}|:\"<>?");
-    const qsizetype place = key.key() < 0x80 ? without.indexOf(QChar(static_cast<int>(key.key()))) : -1;
-    const bool isOther = place >= 0 && key.keyboardModifiers().testFlag(Qt::ShiftModifier) && !key.keyboardModifiers().testFlag(Qt::KeypadModifier);
-    return isOther ? QKeyCombination(key.keyboardModifiers(), static_cast<Qt::Key>(with[place].unicode())) : key;
-}
-
 } // namespace
 
 Keys read(const QString &text)
@@ -111,7 +102,7 @@ Keys read(const QString &text)
     if (parts.size() == 1)
         return {QKeySequence(*first), Problem::None};
     const std::optional<QKeyCombination> second = oneKey(parts[1]);
-    return second ? Keys{QKeySequence(asPressed(*first), asPressed(*second)), Problem::None} : Keys{{}, Problem::Unknown};
+    return second ? Keys{QKeySequence(*first, *second), Problem::None} : Keys{{}, Problem::Unknown};
 }
 
 } // namespace keybinding_keys

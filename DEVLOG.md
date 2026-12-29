@@ -957,3 +957,8 @@ styles and levels of any text for any language file, and compares them with a fi
 Compare, step 18 (D-013): `src/compare`, the submenu View › Compare, two items in the menu of a tab, the section Compare in Preferences, and six looks in the editor themes. Equal lines stand level with empty space that is only on the screen (`line_gaps`, `text_stack`). Git and SVN are read from their files, without running anything; Qt's
 SQLite plugin goes into the packages for that. `test_compare` checks the result of comparing, `test_compare_repositories` the reading of repositories, and `test_compare_view` the window: missing lines above line 1, word wrap, folding, editing, saving byte for byte, and the tabs going back. `compare_lines` prints a comparison.
 Two older tests were out of date since the smaller tabs of an earlier version and are right again: `test_documents` and `test_desktop_fonts`.
+
+## 2.0.199 (29 December 2026)
+
+Shortcuts with Shift and a sign (D-014): kept as Ctrl+Shift+8, by the key on the keyboard in use, and they run in the menus too. The library names the key; the tables of the US keyboard are gone from the program. Keys kept in the old form are corrected when they are read. `test_shift_and_signs` checks it, on a closed screen with real key presses on a US and a German keyboard.
+`test_kept_window_places` asks a window itself for its frame: on X11, on a busy computer, Qt's widget kept an answer from before the frame was there, and the test failed now and then. The program was right.

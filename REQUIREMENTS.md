@@ -1423,8 +1423,11 @@ it. Commands are named by their Scintilla names.
    8. Ctrl+Home DOCUMENTSTART, Ctrl+Shift+Home DOCUMENTSTARTEXTEND; Ctrl+End DOCUMENTEND, Ctrl+Shift+End
       DOCUMENTENDEXTEND.
    9. PgUp and PgDn: PAGEUP and PAGEDOWN, each with its EXTEND and RECTEXTEND forms.
-5. The bracket, slash and backslash keys are those of the US layout; with Shift they work whichever character the
-   key then gives.
+5. A shortcut with Shift and a sign goes by the key without Shift, on the keyboard in use: Ctrl+Shift+8, never
+   Ctrl+Shift+*. It is kept, exported and shown so, and runs in the menus and in the text, alone and in a pair. Keys that
+   an earlier version kept with the sign are corrected when they are read, also from a file; they give way to a key
+   that worked. Two ways to write one press, such as Ctrl++ and Ctrl+Shift+= on a US keyboard, are the same key. The
+   defaults keep their form, and run with either.
 6. Ctrl+Shift+Up and Ctrl+Shift+Down belong to the menu (Move Up and Move Down Current Line); Ctrl+Shift+T belongs to
    File › Restore Recent Closed File, which works while the recent files list is not empty.
 7. The user can change these keys (Settings › Keyboard Shortcuts...), except Esc; the table is the default.

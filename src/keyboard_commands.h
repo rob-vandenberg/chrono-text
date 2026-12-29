@@ -36,9 +36,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.h 1.2.162
+// keyboard_commands.h 2.0.199
 
 // --- Version history ----------------------------------------------------
+// v2.0.199: A shortcut with Shift and a sign is kept by its key: Ctrl+Shift+8 (D-014)
 // v1.2.162: Comment: the window is called Preferences
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
@@ -103,7 +104,9 @@ public:
     static bool isCustomText(const QString &id);
     static QString macroCommand(const QString &macroId);
     static bool isMacro(const QString &id);
-    bool isSameKey(const QKeySequence &a, const QKeySequence &b) const override;
+    // A kept key with Shift and a sign by its key on the keyboard in use: Ctrl+Shift+*, which never ran, is Ctrl+Shift+8. A default of the
+    // command stays as it is.
+    QKeySequence corrected(const QString &id, const QKeySequence &key) const;
     bool mayShareKey(const QString &a, const QString &b) const override;
 
     OwnSubSection ownSubSection() const override;
@@ -181,6 +184,7 @@ private:
     void sortEntries();
     bool isReserved(const Entry &entry, const QKeySequence &key) const;
     void takeKeys(const QSettings &settings);
+    void readAgain();
     void apply();
     const Entry *find(const QString &id) const;
 
@@ -191,6 +195,7 @@ private:
     QSettings *m_settings;
     CRegionalFormats m_regionalFormats;
     CKeyPairs *m_pairs;
+    bool m_areKeysChosen = false;  // since the start
     std::vector<Entry> m_entries;
     QHash<QString, std::size_t> m_byId;
     std::vector<Unbuilt> m_unbuilt;  // greyed items, whose key is only shown

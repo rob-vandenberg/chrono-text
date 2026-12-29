@@ -4,6 +4,7 @@
 #include "documents/languages.h"
 #include "main_window.h"
 #include "import_export/reference_program.h"
+#include "us_keyboard.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -17,9 +18,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 2.0.198
+// test_main_window.cpp 2.0.199
 
 // --- Version history ----------------------------------------------------
+// v2.0.199: A shortcut with Shift and a sign is kept by its key: Ctrl+Shift+8 (D-014)
 // v2.0.198: Compare
 // v2.0.197: The items of User Defined Languages work
 // v1.0.137: The standard text area scaling is +1
@@ -529,6 +531,7 @@ void TestMainWindow::controlShiftRightSelectsToTheEndOfTheWord()
 
 void TestMainWindow::controlShiftBracketExtendsToTheNextParagraph()
 {
+    useUsKeyboard();
     MainWindow window;
     ScintillaEditBase *textArea = window.textArea();
     textArea->send(SCI_SETTEXT, 0, reinterpret_cast<sptr_t>("one\n\ntwo"));

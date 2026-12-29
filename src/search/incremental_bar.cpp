@@ -22,6 +22,7 @@
 #include "chrono_library.h"
 #include "chrono/look/scaled_sizes.h"
 #include "chrono/sections_window/c_key_pairs.h"
+#include "chrono/sections_window/c_keyboard_layout.h"
 #include "chrono/look/toolbar_icon.h"
 
 #include <QAction>
@@ -36,9 +37,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// incremental_bar.cpp 1.0.133
+// incremental_bar.cpp 2.0.199
 
 // --- Version history ----------------------------------------------------
+// v2.0.199: A shortcut with Shift and a sign is kept by its key: Ctrl+Shift+8 (D-014)
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.103: Shortcuts of two keys in a row
 // v0.2.69: Initial release
@@ -244,10 +246,22 @@ QAction *IncrementalBar::commandOf(const QKeySequence &keys) const
     return nullptr;
 }
 
+// A sign typed with Shift is written in more than one way.
+QAction *IncrementalBar::commandOf(const QKeyEvent &press) const
+{
+    if (!CKeyboardLayout::isSign(press.key()))
+        return commandOf(QKeySequence(press.keyCombination()));
+    for (const QKeyCombination each : CKeyPairs::waysToWrite(press)) {
+        if (QAction *command = commandOf(QKeySequence(each)); command != nullptr)
+            return command;
+    }
+    return nullptr;
+}
+
 bool IncrementalBar::event(QEvent *event)
 {
     // The keys of Find Next and Find Previous come here as keys, instead of going to those commands.
-    if (event->type() == QEvent::ShortcutOverride && commandOf(static_cast<QKeyEvent *>(event)->keyCombination()) != nullptr) {
+    if (event->type() == QEvent::ShortcutOverride && commandOf(*static_cast<QKeyEvent *>(event)) != nullptr) {
         event->accept();
         return true;
     }
@@ -266,7 +280,7 @@ bool IncrementalBar::event(QEvent *event)
 
 void IncrementalBar::keyPressEvent(QKeyEvent *event)
 {
-    if (const QAction *command = commandOf(event->keyCombination()); command != nullptr) {
+    if (const QAction *command = commandOf(*event); command != nullptr) {
         emit searchAsked(command == m_previous);
         return;
     }

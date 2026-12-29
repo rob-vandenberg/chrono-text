@@ -35,9 +35,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// shortcuts_file.cpp 2.0.187
+// shortcuts_file.cpp 2.0.199
 
 // --- Version history ----------------------------------------------------
+// v2.0.199: A shortcut with Shift and a sign is kept by its key: Ctrl+Shift+8 (D-014)
 // v2.0.187: One import and one export for every Chrono program
 // v0.2.110: A macro has one key
 // v0.2.107: How macros are added stands in merged_macros
@@ -267,7 +268,10 @@ CImportedSettings values(const Content &content, const KeyboardCommands &command
             ++imported.skipped;
             continue;
         }
-        changes.push_back({id, KeyboardCommands::keysIn(keys), {}, {}, {}});
+        QList<QKeySequence> fresh;
+        for (const QKeySequence &key : KeyboardCommands::keysIn(keys))
+            fresh.append(commands.corrected(id, key));
+        changes.push_back({id, fresh, {}, {}, {}});
         // A key that can't be read.
         if (changes.back().fresh.size() < keys.split(QLatin1Char(' '), Qt::SkipEmptyParts).size())
             ++imported.skipped;

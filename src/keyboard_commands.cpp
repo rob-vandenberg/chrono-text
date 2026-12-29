@@ -22,6 +22,7 @@
 #include "custom_texts/custom_texts.h"
 #include "text_area_keys.h"
 
+#include "chrono/sections_window/c_keyboard_layout.h"
 #include <Scintilla.h>
 
 #include <QAction>
@@ -38,9 +39,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.cpp 2.0.194
+// keyboard_commands.cpp 2.0.199
 
 // --- Version history ----------------------------------------------------
+// v2.0.199: A shortcut with Shift and a sign is kept by its key: Ctrl+Shift+8 (D-014)
 // v2.0.194: Ctrl+Shift+R starts and stops recording (D-009)
 // v1.3.176: Chrono Text in twelve more languages
 // v1.0.139: Localization is called Regional Formats
@@ -111,22 +113,6 @@ QList<QKeySequence> fromText(const QString &text)
     return keys;
 }
 
-// The key of the US layout that gives this character with Shift; the key itself for any other.
-int unshifted(int key)
-{
-    static const QString with = QStringLiteral("~!@#$%^&*()_+{}|:\"<>?");
-    static const QString without = QStringLiteral("`1234567890-=[]\\;',./");
-    const qsizetype place = key < 0x80 ? with.indexOf(QChar(key)) : -1;
-    return place < 0 ? key : without[place].unicode();
-}
-
-bool isOneKey(QKeyCombination a, QKeyCombination b)
-{
-    if (a == b)
-        return true;
-    return a.keyboardModifiers() == b.keyboardModifiers() && a.keyboardModifiers().testFlag(Qt::ShiftModifier) && unshifted(a.key()) == unshifted(b.key());
-}
-
 } // namespace
 
 void markWorking(QAction *action, const QString &source)
@@ -195,8 +181,11 @@ KeyboardCommands::KeyboardCommands(QMenuBar *menuBar, const QList<QAction *> &sc
     addTexts();
     addMacros();
     sortEntries();
-    if (m_settings != nullptr)
+    if (m_settings != nullptr) {
         takeKeys(*m_settings);
+        // On Wayland the keyboard is known only when a window gets it.
+        CKeyboardLayout::whenKnown(this, [this] { readAgain(); });
+    }
     apply();
     connect(m_texts, &CustomTexts::changed, this, &KeyboardCommands::takeTexts);
     if (m_macros != nullptr)
@@ -332,6 +321,7 @@ bool KeyboardCommands::hasOwnKeys(const QString &id) const
 
 void KeyboardCommands::setKeys(const Keys &keys)
 {
+    m_areKeysChosen = true;
     for (auto each = keys.cbegin(); each != keys.cend(); ++each) {
         if (const auto found = m_byId.constFind(each.key()); found != m_byId.cend())
             m_entries[found.value()].keys = hasOneKey(each.key()) ? each.value().first(std::min<qsizetype>(each.value().size(), 1)) : each.value();
@@ -377,15 +367,10 @@ bool KeyboardCommands::isReserved(const Entry &entry, const QKeySequence &keys) 
     return std::any_of(menus.cbegin(), menus.cend(), [&key](const QAction *menu) { return QKeySequence::mnemonic(menu->text()) == key; });
 }
 
-bool KeyboardCommands::isSameKey(const QKeySequence &a, const QKeySequence &b) const
+QKeySequence KeyboardCommands::corrected(const QString &id, const QKeySequence &key) const
 {
-    if (a.count() != b.count())
-        return false;
-    for (uint place = 0; place < static_cast<uint>(a.count()); ++place) {
-        if (!isOneKey(a[place], b[place]))
-            return false;
-    }
-    return true;
+    const Entry *entry = find(id);
+    return entry != nullptr && entry->defaults.contains(key) ? key : CKeyPairs::corrected(key);
 }
 
 bool KeyboardCommands::mayShareKey(const QString &a, const QString &b) const
@@ -594,9 +579,20 @@ void KeyboardCommands::load(const QSettings &settings)
     m_texts->setAll(CustomTexts::kept(&settings));
     if (m_macros != nullptr)
         m_macros->setAll(Macros::kept(&settings));
+    m_areKeysChosen = true;
     for (Entry &entry : m_entries)
         entry.keys = entry.defaults;
     takeKeys(settings);
+    apply();
+}
+
+void KeyboardCommands::readAgain()
+{
+    if (m_areKeysChosen)
+        return;
+    for (Entry &entry : m_entries)
+        entry.keys = entry.defaults;
+    takeKeys(*m_settings);
     apply();
 }
 
@@ -610,6 +606,24 @@ void KeyboardCommands::takeKeys(const QSettings &settings)
         return (entry.isInMainWindow && std::any_of(takenInMainWindow.cbegin(), takenInMainWindow.cend(), isKey))
                || (entry.isInSettingsWindow && std::any_of(takenInSettingsWindow.cbegin(), takenInSettingsWindow.cend(), isKey));
     };
+    const auto take = [&](const Entry &entry, const QKeySequence &key) {
+        if (entry.isInMainWindow)
+            takenInMainWindow.append(key);
+        if (entry.isInSettingsWindow)
+            takenInSettingsWindow.append(key);
+    };
+    const auto give = [&](Entry &entry, const QKeySequence &key) {
+        if (isTaken(entry, key) || isReserved(entry, key) || (hasOneKey(entry.id) && !entry.keys.isEmpty()))
+            return;  // of a macro the first one stays
+        entry.keys.append(key);
+        take(entry, key);
+    };
+    struct Own {
+        std::size_t index;
+        QList<QKeySequence> all;
+        QList<QKeySequence> neverRan;  // kept by an earlier version with the sign: Ctrl+Shift+*
+    };
+    std::vector<Own> own;
     std::vector<bool> isOwn(m_entries.size());
     for (std::size_t index = 0; index < m_entries.size(); ++index) {
         Entry &entry = m_entries[index];
@@ -617,22 +631,36 @@ void KeyboardCommands::takeKeys(const QSettings &settings)
             continue;
         isOwn[index] = true;
         entry.keys.clear();
-        for (const QKeySequence &key : fromText(settings.value(settingsKey(entry.id)).toString())) {
-            if (isTaken(entry, key) || isReserved(entry, key))
-                continue;
-            if (hasOneKey(entry.id) && !entry.keys.isEmpty())
-                break;  // the first one stays
-            entry.keys.append(key);
-            if (entry.isInMainWindow)
-                takenInMainWindow.append(key);
-            if (entry.isInSettingsWindow)
-                takenInSettingsWindow.append(key);
+        Own one{index, {}, {}};
+        for (const QKeySequence &kept : fromText(settings.value(settingsKey(entry.id)).toString())) {
+            const QKeySequence key = corrected(entry.id, kept);
+            one.all.append(key);
+            // Only Qt never ran it: the text area, the Preferences window and two keys in a row did.
+            if (key != kept && entry.action != nullptr && !CKeyPairs::isPair(key))
+                one.neverRan.append(key);
+            else
+                give(entry, key);
         }
+        if (!one.neverRan.isEmpty())
+            own.push_back(one);
     }
     for (std::size_t index = 0; index < m_entries.size(); ++index) {
         Entry &entry = m_entries[index];
         if (!isOwn[index])
             entry.keys.removeIf([&](const QKeySequence &key) { return isTaken(entry, key); });
+    }
+    if (own.empty())
+        return;
+    // They give way to every key that worked, a default too.
+    for (std::size_t index = 0; index < m_entries.size(); ++index) {
+        for (const QKeySequence &key : isOwn[index] ? QList<QKeySequence>() : m_entries[index].keys)
+            take(m_entries[index], key);
+    }
+    for (const Own &one : own) {
+        Entry &entry = m_entries[one.index];
+        for (const QKeySequence &key : one.neverRan)
+            give(entry, key);
+        std::stable_sort(entry.keys.begin(), entry.keys.end(), [&one](const QKeySequence &a, const QKeySequence &b) { return one.all.indexOf(a) < one.all.indexOf(b); });
     }
 }
 

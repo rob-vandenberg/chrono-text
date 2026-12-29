@@ -1,9 +1,10 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 2.0.198 LANGUAGES CXX)
+project(chrono-text VERSION 2.0.199 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 2.0.198
+# CMakeLists.txt 2.0.199
 # --- Version history ----------------------------------------------------
+# v2.0.199: test_shift_and_signs; library 7.1.113
 # v2.0.198: Compare: src/compare, line_gaps, text_stack, sample_compare, compare_page, Qt's Sql; test_compare, test_compare_repositories, test_compare_view, compare_lines
 # v2.0.197: User Defined Languages: src/user_languages, src/language_editor, test_user_languages, test_language_editor, language_styles; library 7.1.112
 # v2.0.196: The Theme Editor asks for which program a theme is exported: theme_target_dialog; library 7.1.111
@@ -243,8 +244,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.112.tar.gz
-    URL_HASH SHA256=cb3ee60b941a5e3cb5310c17f8c0a571874410c160b977003bda0ef8337a5be6)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.113.tar.gz
+    URL_HASH SHA256=e9efb5f43b7d23b1519d5b4fb2819939429f4dccf2b81bef7de994171650dc30)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()
@@ -873,6 +874,11 @@ target_compile_options(test_keyboard_shortcuts PRIVATE ${CHRONO_TEXT_WARNINGS})
 target_link_libraries(test_keyboard_shortcuts PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_keyboard_shortcuts COMMAND test_keyboard_shortcuts)
 set_tests_properties(test_keyboard_shortcuts PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_shift_and_signs tests/test_shift_and_signs.cpp)
+target_compile_options(test_shift_and_signs PRIVATE ${CHRONO_TEXT_WARNINGS})
+target_link_libraries(test_shift_and_signs PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_shift_and_signs COMMAND test_shift_and_signs)
+set_tests_properties(test_shift_and_signs PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 add_executable(test_key_pairs tests/test_key_pairs.cpp)
 target_compile_options(test_key_pairs PRIVATE ${CHRONO_TEXT_WARNINGS})
 target_link_libraries(test_key_pairs PRIVATE chrono_text_core Qt6::Test)
@@ -1353,8 +1359,9 @@ if(UNIX AND NOT APPLE)
         add_test(NAME test_kept_window_places_${kind} COMMAND ${library_tests}/under_kwin.sh ${kind} $<TARGET_FILE:test_kept_window_places>)
         set_tests_properties(test_kept_window_places_${kind} PROPERTIES TIMEOUT 60 SKIP_RETURN_CODE 77)
     endforeach()
+    add_test(NAME test_shift_and_signs_x11 COMMAND ${library_tests}/under_kwin.sh x11 $<TARGET_FILE:test_shift_and_signs>)
+    set_tests_properties(test_shift_and_signs_x11 PROPERTIES TIMEOUT 60 SKIP_RETURN_CODE 77)
 endif()
-
 add_executable(test_language_editor tests/test_language_editor.cpp tests/theme_editor_fixture.cpp)
 target_compile_options(test_language_editor PRIVATE ${CHRONO_TEXT_WARNINGS})
 target_link_libraries(test_language_editor PRIVATE chrono_text_core Qt6::Test)
